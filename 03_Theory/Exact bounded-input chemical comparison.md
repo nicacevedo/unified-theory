@@ -40,3 +40,21 @@ For an arithmetic check, take u = r = α₀ = β = 1 and g = 1/2, in consistent 
 This example gives both substrates the same bounded signal, task and loss and yields exact capacity for the single-molecule system and exact linear capacity for the ideal RC model. It does not make their decoders or external observation costs physically equivalent; a full RC trajectory or molecular history would define a different task. Neither the input generation, molecular switching work, circuit source work, measurement nor reset is matched or fully accounted for. No device superiority follows from matching a relaxation time or a noise parameter.
 
 This setting has close prior art: [Hu, Kessler, Rappel and Levine (2011), “Effects of input noise on a simple biochemical switch”](https://pmc.ncbi.nlm.nih.gov/articles/PMC4465233/) studies stochastic input and a two-state biochemical switch. We checked its model description, not every derivation or its complete relationship to this example. No originality is claimed.
+
+## Extension: N molecules with a shared input
+
+Let N ≥ 1 be an integer and let P now denote the active fraction. Molecules have the same rates above and switch independently **conditional on the entire input trajectory**. They are generally correlated without that conditioning because they share the same fluctuating signal. The previously derived m and q remain valid for the fraction. Define z = E[P²] and t = E[UP²]. The finite-state Markov generator gives the exact stationary equations
+
+    0 = 2α₀m − 2λz + 2g(q−t)
+        + [α₀ + (β−α₀)m − gq]/N,
+
+    0 = 2α₀q − 2(λ+r)t + 2gS(m−z)
+        + [(β−α₀)q + gS(1−m)]/N.
+
+The terms divided by N are the squared jump contributions: each event changes the fraction by 1/N. Solving these two linear equations gives the exact stationary variance z−m² and the current-observation linear capacity q²/[S(z−m²)]. The chain is finite and irreducible under the positive-rate assumptions. For N = 1, P² = P, so z = m and t = q, recovering the preceding formula. Unlike the binary case, an arbitrary nonlinear function of P need not be affine when N > 1.
+
+For the numerical parameters above, N = 2 gives z = 259/713, t = 45/713, Var(P) = 2854/22103 and capacity 46/1427. These values follow by direct substitution in the two equations. Increasing the number of molecules reduces conditional counting noise, but not the temporal filtering of the shared input. More precisely, if H is the full input history and h(H) is the conditional probability that one molecule is active, then
+
+    Var(P) = Var(h(H)) + E[h(H)(1−h(H))]/N.
+
+This is the law of total variance and conditional independence; it is not a claim that the first term is always measurement error. For these example parameters, the limiting variance is 188/22103 and the limiting current-observation linear capacity is 23/47. Even infinitely many molecules do not give perfect reconstruction here because the current active fraction averages a history of input values. These are exact model predictions, not a general bound on all molecular sensors or observation protocols.
