@@ -344,6 +344,8 @@ Then η < 1, the bit's posterior magnitude is v, its activity is A, and its mode
 
 At r = 1, A = 0.4375 and b ≈ 0.13733, the classification-optimal bit has v = 0.25 and error 0.375; its squared-error capacity is 0.0625. The MSE-optimal gated mixture at the same budgets has capacity ≈ 0.09464 but v ≈ 0.14642 and classification error ≈ 0.42679. Thus each is better for its own loss. The gated optimum is attained in the reducible class and approached by irreducible devices, as described above. These are analytical model predictions with numerical values rounded for illustration.
 
+The standard-library calculator `python3 04_Experiments/tracking_frontier.py --work 0.1373265360835 --activity 0.4375` reproduces this example, using dimensionless b and A/r. It solves the scalar equations numerically and rejects detected floating-point boundary failures; its output is not a certified numerical enclosure or a physical-device prediction.
+
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
 - Compare 400 random passive devices of 2–5 states with the best direct-memory design meeting both budgets (b and A), searched over a γ grid.
