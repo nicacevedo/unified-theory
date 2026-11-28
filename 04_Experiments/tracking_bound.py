@@ -259,6 +259,19 @@ def past_target_checks(seed=3, trials=60):
     return G, worst_lr, worst_strong, C / b / G[h]
 
 
+def quiet_chain(a=7.75, e0=-8.0, k=0.00562, r=1.0):
+    """Passive chain -1 <-> 0 <-> +1 with E = -a x s + e0 1{s=0}: activity-limited tracker."""
+    S = (-1, 0, 1)
+    E = [[-a * xv * s + (e0 if s == 0 else 0.0) for s in S] for xv in (1, -1)]
+    rate = [[[0.0] * 3 for _ in range(3)] for _ in range(2)]
+    work = [[[0.0] * 3 for _ in range(3)] for _ in range(2)]
+    for x in range(2):
+        for i, j in ((0, 1), (1, 2)):
+            dE = E[x][j] - E[x][i]
+            rate[x][i][j], rate[x][j][i] = k * math.exp(-dE / 2), k * math.exp(dE / 2)
+    return analyse(E, rate, work, r)
+
+
 def main():
     best = random_devices()
     print(f"2000 random devices (half with extra work channels): chain and activity bound hold; "
@@ -291,6 +304,13 @@ def main():
         print(f"gamma=r, eta={eta}: b={b:.6f} | RC: l/r={learn:.6f}, F(C)={F(C):.6f}, C={C:.6f}"
               f" | memory: l/r={mem['learning']:.6f}, C={mem['C']:.6f} | bound F^-1(b)={F_inverse(b):.6f}")
     print("Quadrature refinement checked; no rigorous numerical error bound is claimed.")
+
+    res = quiet_chain()
+    check_chain(res)
+    A, C = res['activity'], res['C']
+    assert A <= 0.01 and C / A > 0.9 and C > 10 * (2 * A) ** 2
+    print(f"quiet three-state chain: activity A={A:.5f}, C={C:.6f}, C/A={C/A:.3f}, "
+          f"b={res['heat']:.4f}; direct-memory bound at this activity (2A/r)^2={(2*A)**2:.2e}")
 
     G, worst_lr, worst_strong, single = past_target_checks()
     print("retention frontier G(rh) (grid maximum):", {h: round(v, 6) for h, v in G.items()})

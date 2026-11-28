@@ -227,7 +227,13 @@ Letting H → 0⁺ gives **rC ≤ Σ J|Δm| ≤ 2A**. This holds for any station
 - A three-state device exceeded that memory optimum by a factor of up to 6.9 at low activity (b ≈ 0.0063, A ≈ 0.030); driven devices did so by up to 37.
 - The memory flips at rate at least γ(1−η²q)/2 even when it carries little information. Devices with a quiet state can spend fewer jumps per unit of capacity.
 
-The speed-limited frontier therefore needs a different extremal family. This used scratch scripts, not the repository check.
+The speed-limited frontier therefore needs a different extremal family. This used scratch scripts, not the repository check. The follow-up [activity-limited tracking note](Activity-limited%20tracking.md) identifies the mechanism:
+
+- the direct memory obeys C < (2A/r)²;
+- an idealized quiet-state "sentinel" attains C = A/r, the refined kinetic bound;
+- a passive three-state chain reaches about 0.92·A/r.
+
+Dissipation-limited and activity-limited tracking therefore favor different architectures.
 
 ## Two regimes: what decides between analog and binary states
 

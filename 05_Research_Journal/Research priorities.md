@@ -51,6 +51,7 @@ Combined with Codex's long-delay result, this gives the repository's first *expl
   - A thermodynamics-free activity bound rC ≤ ΣJ|Δm| ≤ 2A holds for every jump device driven by the telegraph signal.
   - Under joint dissipation and activity budgets, the binary memory is **not** optimal: three-state passive devices beat it by up to 6.9× at low activity. The speed-limited frontier needs a new extremal family; a candidate is devices with a quiet, low-activity state.
   - Diffusive devices escape the activity bound entirely. That is a concrete, substrate-type distinction worth formalizing.
+- **Priority 2, second step.** The [activity-limited tracking note](../03_Theory/Activity-limited%20tracking.md) proves C_memory < (2A/r)² and shows that an idealized quiet-state sentinel attains C = A/r. A passive three-state chain reaches about 0.92·A/r, but its work cost grows like log(r/A). Dissipation and activity are thus optimized by different architectures. The joint frontier C*(b, A) is the next concrete target.
 - **Attribution note.** The tracking-bound note, its script and this file were first committed inside Codex's commit `8689dba` ("Connect array limit to work-budget events"). Concurrent staging in the shared index swept them in. The content is Claude's; the history was not rewritten.
 
 ## 4. Decision rule
