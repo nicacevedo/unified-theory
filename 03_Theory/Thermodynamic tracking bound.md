@@ -161,7 +161,31 @@ The proof needs the current target. For a strictly past target X_{t−h}, a devi
 - **Single-mode optimality.** For each fixed finite passive device at weak coupling, cascades, chains and other multi-mode designs cannot beat the best single relaxation mode for any horizon. For h > 0, a two-state memory at an optimal rate γ*(h) attains G(rh)·b to leading order, and so does an RC element. At h = 0 the optimal value is approached as γ → ∞, not attained at a finite rate. These fixed-device limits do not justify interchanging weak coupling with unbounded rates or device size.
 - **Values.** G = 0.8668, 0.6214 and 0.4031 at rh = 0.3, 1 and 2. Adversarial searches over two- and three-bit chains (scratch scripts, few restarts) reached exactly these values.
 - **Cost of retention.** G(u) ∼ 2/(e·u) as u = rh → ∞; numerically the ratio is 1.057 at u = 10 and 1.005 at u = 100. At weak coupling, retaining a target h in the past therefore costs W ≳ (e/2)θr²h·C_h. The cost grows linearly with horizon, not exponentially.
-- **Scope.** The proposition is a leading-order statement for each fixed device. It is not uniform in device size and does not cover driven devices (w ≠ 0). Non-normal driven generators can have oscillatory response kernels, and whether those can beat G is open.
+- **Scope.** The proposition is a leading-order statement for each fixed device, and it is not uniform in device size. The next subsection extends it to driven devices whose uncoupled dynamics is at equilibrium. Driven devices with a nonequilibrium base have O(1) housekeeping dissipation, so their weak-coupling ratio vanishes. Whether non-normal driven generators can beat G at *finite* coupling is open; see the Jeffreys conjecture below.
+
+### Driven devices at weak coupling around equilibrium (derived here, 28 November evening; not independently audited)
+
+The proposition extends to devices whose coupling to x is **not** derived from an energy, provided the uncoupled device is at equilibrium. In that case b counts the **total** work, signal work plus fuel.
+
+**Setup.** Let the device rates be k_x(z→z') = k⁰(z→z') + εx B(z→z') + εD(z→z') + o(ε). Here k⁰ is irreducible and reversible with respect to p₀, while B and D are arbitrary. With one bath at θ, stationary energy balance gives W_tot = Q̇ = θ·Σ_jumps J log(k_f/k_r). Signal jumps contribute nothing to this sum because their forward and reverse rates are both r/2. So r·b_tot is the Schnakenberg entropy-production rate of the joint chain.
+
+**Claim.** lim_{ε→0} J_h/(4b_tot) ≤ G(rh), and the same holds with J_h/4 replaced by F(C_h) or C_h. Equality to leading order requires the x-dependent forcing current to be a gradient (passive) current and the x-independent driving current D to vanish.
+
+**Argument.**
+
+1. *Same response as a passive device.* To first order, the history-conditioned law obeys ṗ₁ = p₁L₀ + x(t)v, where v(z) = Σ_{z'}[p₀(z')B(z'→z) − p₀(z)B(z→z')] has zero total mass. The D term changes only the x-independent part of p₁, which carries no information about the signal and therefore does not enter C_h at order ε². Because L₀ is invertible on p₀-mean-zero functions, v = −p₀L₀φ/θ for some φ. The first-order response, and hence C_h to order ε², therefore equals that of the passive device with coupling φ in the proposition.
+2. *Dissipation is a weighted current norm.* The base fluxes J⁰_e are balanced, so on each unordered edge e the stationary entropy production is Σ_e E[j_e²]/J⁰_e + o(ε²), where j_e = ε(c¹_e + x c²_e + c^D_e) is the net current.
+   - The relaxation current c¹_e comes from p₁. It is a gradient current, J⁰_e times a difference of p₁/p₀.
+   - c²_e is the current produced by the forcing; its divergence is v.
+   - c^D_e is the current from D.
+3. *Cross terms.* E[p₁] = 0 and E[x] = 0, so the cross terms involving c^D vanish. The c¹·c² cross term pairs a gradient with c²; by summation by parts it depends only on the divergence of c², so it is identical for the passive equivalent.
+4. *Thomson's principle.* Among currents with prescribed divergence v, Σ_e (c_e)²/J⁰_e is minimized uniquely by the gradient current. That current is exactly the passive device's forcing current. Hence b_tot ≥ b_passive(φ) + o(ε²), and the bound follows from the proposition.
+
+**What this does and does not show.**
+- *Equilibrium base.* Near equilibrium, a fuel-driven device cannot use driving to beat passive devices at retention per unit total work. Driving adds dissipation without changing the information-bearing first-order response.
+- *Nonequilibrium base.* If the uncoupled device is already out of equilibrium, as with a driven clock or ring, its housekeeping dissipation is O(1). Then J_h/(4b_tot) → 0 as ε → 0.
+- *Where an advantage could appear.* Any advantage of driving for retention would have to appear at **finite** coupling. No such advantage appeared in the adversarial searches reported below.
+- *Unchecked details.* The argument assumes enough smoothness in ε for o(ε²) remainders. It is a leading-order statement and has not been independently audited.
 
 ### Conjectures for all couplings
 
@@ -214,6 +238,54 @@ because |Y₊|,|Y₋| ≤ 1. Product divergences add; joint convexity under the 
 The factor multiplying b is strictly above 1 for η > 0 and tends to 1 as η → 0. At η = 0 both sides vanish. This is a valid bound at finite N but does **not** prove F(C_h) ≤ b for finite coupling. It depends on conditional independence given the whole input history, not independence conditioned merely on the target, and excludes the array's input-generation and observation costs. In the weak-coupling array limit it is consistent with the RC result above.
 
 What the *high-work* retention frontier is remains open.
+
+#### A stronger candidate: the Jeffreys retention conjecture (numerical, 28 November evening)
+
+The quantity that naturally connects to work is not C_h but the Jeffreys divergence between the two delayed conditional laws. Write p_±(z) = P(Z_t = z | X_{t−h} = ±1) and
+
+    J_h/4 = (1/4) Σ_z (p₊ − p₋) log(p₊/p₋) = E[m_h atanh m_h]  ≥  F(C_h),
+
+where the inequality is the posterior Jensen step used throughout. At h = 0, J₀/4 = l_Z/r.
+
+**Conjecture.** For every finite-state device in the theorem's class, passive or driven, and every h ≥ 0,
+
+    J_h/4  ≤  G(rh)·b,        b = W_tot/(rθ).
+
+**Consequences, if true.**
+- *Retention frontier.* C_h ≤ F⁻¹(G(rh)·b) at all couplings. This implies the open weak conjecture above, because G ≤ 1. It is consistent with the refuted strong conjecture: F⁻¹ is concave with F⁻¹(0) = 0, so F⁻¹(Gb) ≥ G·F⁻¹(b).
+- *Two regimes.* The bound matches the leading-order frontier G(rh)·b at low work and tends to 1 at high work.
+- *No advantage from fuel.* Driving would give no retention advantage per unit total work.
+
+**Proved cases.**
+1. *h = 0.* This is the subsystem second law, with G(0) = 1.
+2. *b = 0.* Zero total entropy production makes the stationary joint chain reversible. The signal is then independent of Z_t at every time, so J_h = 0 (observation by the read-only Codex consultation of 28 November).
+3. *Weak coupling.* The proposition above gives the passive case; the driven-device extension above gives the case with an equilibrium base. In both, J_h/4 = C_h + O(m⁴).
+4. *Direct single bit, every coupling and every h.* Its posterior magnitude is constant, so J_h/4 = F(η²f_h²). Because F(v)/v is increasing, F(η²f_h²) ≤ f_h²F(η²) = (f_h²/q)·qη atanh η ≤ G(rh)·b.
+5. *RC element.* Only the weaker J_h/4 ≤ s·E[L²] ≤ sq = b is known. The coupling argument above loses the factor G, because E[L²] ≥ f_h².
+
+**An exact local identity.** For every device in the class, m_h′(0⁺) = r·m₀(z) on the support. Hence
+
+    d(J_h/4)/dh at 0⁺ = r·E[m₀ atanh m₀ + m₀²/(1−m₀²)] > 0.
+
+The delayed information therefore always rises at first. This was derived by Codex and is checked by finite differences in the script below. Since G(u) ≈ 1 − 0.46u for small u, the conjecture at small h requires the device's own entropy production σ_Z to supply the slack. Accordingly, the narrowest numerical margins occur at short delays.
+
+**Numerical evidence.** Hill-climbing adversarial searches maximized J_h/(4G(rh)b) using scratch scripts with several restarts each. None found a value above 1.
+
+| Device family | Delays rh | Maximum found, unconstrained b | Maximum found with b ≥ 0.2–0.3 | with b ≥ 0.6–2 |
+| --- | --- | ---: | ---: | ---: |
+| generic passive, 3–5 states | 0.05–3 | 0.99996–1.00000 (b → 0) | 0.59–0.994 | 0.15–0.98 |
+| generic driven, 3–5 states, arbitrary positive rates | 0.05–3 | 0.95–0.9995 | 0.58–0.994 | 0.94–0.98 |
+| three-unit passive Ising cascades | 2, 4 | 0.997–0.9997 (b → 0) | — | — |
+| N-bit direct arrays, N ≤ 12 (grid, not adversarial) | 1, 3 | 0.97 | 0.89 | 0.70 |
+
+At fixed delay the maximum decreases with b. Near-equality occurs only at weak coupling (the proposition) and at short delays, where the fast bit is close to the h = 0 equality. `python3 04_Experiments/retention_jeffreys_check.py` reproduces a 240-device random sample, the slope identity and the direct-bit case. These are floating-point checks of small devices, not a proof; larger devices or long delay lines may behave differently.
+
+**Why a proof is not immediate.** Three natural routes fail.
+- *Path reversal.* r·b equals the relative-entropy rate between the stationary joint path law and its time reversal. Data processing then gives only I(X_{t−h}; Z_t | X_t) ≤ rh·b, and E KL(m_h ‖ e^{−rh}m₀) ≤ rh·b. These grow with h.
+- *Endpoint information is insufficient.* An endpoint law with m_h = ±(1−ε) and m₀ = e^{−rh}m_h keeps both the path-reversal quantity and the current-target learning rate finite while J_h diverges. This is not itself a device counterexample (Codex).
+- *History coupling.* Joint convexity under history coupling replaces f_h² by E[L²] ≥ f_h², which loses G even in linear response.
+
+A proof will need dynamical information about how the device relaxes, as in the linear-response mode decomposition.
 
 ## An activity constraint is different
 
