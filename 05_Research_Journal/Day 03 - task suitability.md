@@ -25,3 +25,7 @@ The capability profile matters more than a single total, and even a list of indi
 1. Examine the supplementary derivation of Hülser et al. before specifying when its approximation is accurate.
 2. Select a simple physical dynamical model with a justified input, readout and resource boundary. Work out an analytical capability–task relationship and label idealizations; do not infer measured efficiency.
 3. Compare that physical case with the abstract examples and the existing stochastic composition work. Identify what each model includes and omits before claiming a new result.
+
+## Follow-up: an explicit physical model
+
+The [ideal RC example](../03_Theory/RC%20dynamics%20capability%20and%20cost.md) derives a sampled-state memory profile and a resistor-only expected dissipation from a specified circuit model. Its optimal time constant depends on the chosen memory task. The calculation deliberately excludes readout and other costs and assumes exact noiseless measurement; it is a conditional connection to physics, not evidence of real-system superiority.

@@ -20,7 +20,7 @@
 - Distinguish established results, source claims, definitions, conjectures, examples and original arguments. Verify citations; link primary sources and cite specific sections or results.
 - An abstract cost or model is not evidence of a physical device's performance. Include encoding, control, readout and interface costs where relevant, and state the design space for any optimum.
 - Prefer a small verified advance or a useful negative result over broad unsupported formalism. Do not present a task as complete when essential evidence, proof or source reading is missing.
-- Continue within the user's scope; report a concrete blocker or request guidance when needed. Do not create new permissions or publication steps on your own.
+- Continue independently within the user's scope. Report a concrete dead end or blocker, and ask for guidance when a necessary decision cannot reasonably be made from the available context. Do not invent approval or publication steps.
 
 ## Version control
 
