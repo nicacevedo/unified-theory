@@ -342,6 +342,16 @@ def main():
     assert .08466 < gated_work < .08467 and .13732 < direct_work < .13734
     print(f"at equal C and activity: gated b≈{gated_work:.6f}, bit b≈{direct_work:.6f}")
 
+    # The MSE-optimal gate and classification-optimal bit use the same
+    # modeled budgets but have opposite rankings under the two losses.
+    gate_c, gate_v, bit_v = .0946355570433, .146418994817, .25
+    gate_b = gate_v*(math.atanh(gate_c/gate_v)+math.atanh(gate_v/(2*A)))
+    bit_b = bit_v*(math.atanh(bit_v)+math.atanh(bit_v/(2*A)))
+    assert abs(gate_b-bit_b) < 1e-10
+    assert gate_c > bit_v**2 and (1-gate_v)/2 > (1-bit_v)/2
+    print(f"same budgets: gate MSE capacity≈{gate_c:.6f}, classification error≈{(1-gate_v)/2:.6f}; "
+          f"bit MSE capacity={bit_v**2:.6f}, classification error={(1-bit_v)/2:.6f}")
+
     previous_score = 0.0
     for gamma_limit in (10., 100., 1000.):
         eta_limit = math.sqrt(1-1/gamma_limit**2)

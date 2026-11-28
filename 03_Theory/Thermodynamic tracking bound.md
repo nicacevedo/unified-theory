@@ -318,6 +318,21 @@ If work is **not** bounded, the activity-only capacity supremum is exactly min(1
 
 For positive capacity the ceiling is not attained by a finite-rate, finite-work device: finite work gives |m| < 1 almost surely, so E|m| > C, while the divergence bound gives rE|m| ≤ 2A. In the construction the modeled work diverges as the ceiling is approached. This distinguishes a sharp activity-only limit from a complete resource trade-off and does not assign a physical cost to arbitrarily fast rates.
 
+### A different task: classify the current signal
+
+The work–activity optimum depends on the loss function. For the same fair binary target, suppose the task is to choose a sign and minimize the probability of error, with optimal decoding of the current device state. If v = E|m(Z)|, its Bayes error is P_err = (1−v)/2. The same entropy–traffic argument, together with Jensen's inequality for the convex function x atanh(x), gives
+
+    b ≥ v[atanh(v)+atanh(rv/(2A))],
+    0 ≤ v < min(1,2A/r).
+
+Unlike the squared-error case, a **direct passive bit attains this bound for every interior v**. Set
+
+    γ = [2A+rv²]/(1−v²),    q = γ/(γ+r),    η = v/q.
+
+Then η < 1, the bit's posterior magnitude is v, its activity is A, and its modeled work is exactly the right-hand side. The right-hand side increases continuously from zero to infinity on the displayed interval, so its unique root for a given b > 0 gives the exact optimal classification error. The bit is finite-rate and irreducible; when b = 0 the optimal error is 1/2. This result uses the same ideal stationary work and resolved-activity boundary, not complete implementation costs.
+
+At r = 1, A = 0.4375 and b ≈ 0.13733, the classification-optimal bit has v = 0.25 and error 0.375; its squared-error capacity is 0.0625. The MSE-optimal gated mixture at the same budgets has capacity ≈ 0.09464 but v ≈ 0.14642 and classification error ≈ 0.42679. Thus each is better for its own loss. The gated optimum is attained in the reducible class and approached by irreducible devices, as described above. These are analytical model predictions with numerical values rounded for illustration.
+
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
 - Compare 400 random passive devices of 2–5 states with the best direct-memory design meeting both budgets (b and A), searched over a γ grid.
