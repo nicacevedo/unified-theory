@@ -28,3 +28,5 @@ The information-rate sensory capacity of Hartich et al. is not the normalized MS
 ## Follow-up: behavior and resource abstractions
 
 The [joint behavior–resource note](../03_Theory/Joint%20behavior%20resource%20abstraction.md) specifies a one-step interface and shows what exact equality or total-variation closeness of its joint output–cost law preserves under a common downstream kernel. It also demonstrates why unbounded costs and resource–outcome dependence cannot be ignored. This is a restricted probability baseline, not a new compositional result or an assertion that existing frameworks cannot represent the same properties.
+
+The [binary information–estimation note](../03_Theory/Binary%20estimation%20and%20mutual%20information.md) relates instantaneous mutual information to unrestricted MSE capacity for a fair binary target, and gives channels whose rankings differ. It does not identify Hartich's information-rate sensory capacity with either quantity.

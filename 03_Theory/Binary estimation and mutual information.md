@@ -1,0 +1,31 @@
+# Binary estimation and instantaneous mutual information
+
+**Question:** Can an information measure be compared with the normalized estimation score used in the sensor examples? For a fair binary target there is a simple relationship, but it concerns instantaneous mutual information, not Hartich et al.'s sensory-capacity ratio.
+
+## Exact expressions
+
+Let Z ∈ {−1,+1} be a fair target and O any observation. Define m(O) = E[Z | O]. With an unrestricted decoder and squared-error loss, Var(Z) = 1 and the normalized reconstruction capacity is
+
+    C_MSE = E[m(O)²].
+
+Using natural logarithms, instantaneous mutual information is
+
+    I(Z;O) = E[f(m(O))],
+    f(m) = [(1+m)log(1+m) + (1−m)log(1−m)]/2,
+
+where 0 log 0 = 0. This follows from the posterior probabilities P(Z=±1 | O) = (1±m)/2 and the fair prior.
+
+For |m| ≤ 1,
+
+    m²/2 ≤ f(m) ≤ (log 2)m²,
+    C_MSE/2 ≤ I(Z;O) ≤ (log 2) C_MSE.
+
+To see this, expand f(m) = Σ_{n≥1} m^{2n}/[2n(2n−1)] for |m| < 1 and extend by continuity to the endpoints. The first term gives the lower bound; all coefficients are nonnegative and sum to log 2, giving the upper bound. These bounds require a fair binary target and optimal unrestricted squared-error decoding. They are not bounds on linear capacity for an arbitrary observation without further work.
+
+## Different rankings are possible
+
+For a binary symmetric channel that flips Z with probability 0.1, m = ±0.8, so C_MSE = 0.64 and I = log 2 − H_b(0.1) ≈ 0.3681 nats. For a channel that reveals Z with probability 0.6 and otherwise outputs a distinct erasure symbol, m is ±1 or 0, so C_MSE = 0.6 and I = 0.6 log 2 ≈ 0.4159 nats. The first has better squared-error capacity while the second has larger mutual information. The channels, decoders and prior are fully specified; neither ranking implies a physical resource comparison.
+
+This standard probability example demonstrates that a scalar MSE score does not determine instantaneous mutual information or its ranking across arbitrary channels. It does **not** establish any ranking of Hartich et al.'s sensory capacity, which is a ratio of information rates involving a trajectory. Their rate quantities require additional definitions and calculations; see the [literature note](../01_Literature/Hartich%20et%20al%202016.md).
+
+Special channels can have stronger relations: [Guo, Shamai and Verdú (2005)](https://arxiv.org/abs/cs/0412108) derive an information–MMSE identity for additive Gaussian noise channels under their assumptions. That result does not turn the two scores above into interchangeable measures for arbitrary physical models.
