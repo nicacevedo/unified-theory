@@ -97,6 +97,16 @@ For scale only, a continuously powered [TLV3691](../01_Literature/TLV3691%20comp
 
 This example shows why an ideal source-work frontier alone does not determine a practical design ranking. It does not establish which architecture is more efficient after **both** systems' readout and control costs are modeled.
 
+An idealized *static* offset already changes the one-bit task. Let B = 1{V > b}, let Z ∈ {−1,+1} be fair, and define u = Pr(B=1 | Z=+1), v = Pr(B=1 | Z=−1), and p = (u+v)/2. For 0 < p < 1, the optimal current-bit squared-error capacity is
+
+    C_bit = (u−v)²/[4p(1−p)].
+
+This follows by projecting Z on the binary B; it is not the symmetric-threshold formula unless p = 1/2. Since |E[ZB]| ≤ p, it also obeys C_bit ≤ p/(1−p). For the C = 1 pF example, suppose solely for illustration that a fixed uncorrected effective threshold is b = +3 mV relative to the signal center, with all other readout effects ideal. The filtered signal lies within ±A and the independent Gaussian thermal noise has standard deviation 64.4 μV, so
+
+    p ≤ Pr(N > b−A) < 10⁻⁴⁶³,
+
+using the standard Gaussian tail bound. This yields an exceedingly small capacity in **that hypothetical static-offset model**. It does not predict the TLV3691 output: ±3 mV is a typical offset specification, not a guaranteed fixed offset; a reference may compensate it, and the actual comparator has hysteresis and dynamic behavior omitted here. The example demonstrates the need to model threshold relative to signal and noise, not that this part necessarily fails or that every implementation has this cost.
+
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
 
     Pr(B=b | Z=z) = (1+ρbz)/2,    b,z ∈ {−1,+1}.

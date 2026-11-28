@@ -71,4 +71,6 @@ A [datasheet-grounded scale example](../03_Theory/Restricted%20cross-substrate%2
 
 The shared benchmark now derives how an ideal fixed observation delay affects a historical target. A delay can increase performance for one past-target task because it changes which state is observed. A real comparator's delay and hysteresis depend on operating conditions, so this is a timing model rather than a direct prediction from a datasheet.
 
+The comparator scale check now also gives an exact one-bit MSE formula with a fixed offset and an illustrative Gaussian tail bound. This is a simple static threshold model; it does not predict the selected part's hysteretic, calibrated or time-dependent behavior.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
