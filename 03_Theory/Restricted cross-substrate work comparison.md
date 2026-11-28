@@ -363,6 +363,25 @@ To make that distinction concrete, keep the **same** telegraph input with r = 1 
 
 At h = 0 the faster response wins within each substrate; at h = 3 s the slower response wins. The associated matched parameters are s = 0.84 and η ≈ 0.78796 for γ = 0.2, and s = 0.21 and η ≈ 0.44217 for γ = 2. The mechanism is the balance between responsiveness to recent inputs and retention of older ones, with coupling adjusted to the same modeled work budget. This comparison selects only between **two stipulated rates**; it does not locate the global optimum over γ or include full implementation costs. The input generation, decoder access and physical design constraints must still be specified for a real design decision.
 
+### An array of binary memories approaches the RC observation
+
+The single-bit limitation is substantive. Consider N copies of the direct binary memory, each driven by the same exogenous telegraph history X with common response rate γ and coupling η_N. Conditional on the **entire** input history, their transition noises and stationary remote-past initializations are independent. Let Y be the normalized noise-free RC filter driven by that history. Each bit has conditional mean η_N Y.
+
+Choose η_N ∈ (0,1) to keep the sum of the ideal memory input-work rates equal to that of an RC element with signal scale s > 0:
+
+    Nη_N atanh(η_N) = s,
+    W_array/θ = rq Nη_N atanh(η_N) = rq s = W_RC/θ.
+
+The sum is over the ideal memory energy terms; the physical input generator and couplings are still excluded. For the delayed binary target, each bit has covariance η_N f_h with the target. Each has variance 1, while distinct bits have covariance η_N²q because they share the input history. An affine decoder of the sum therefore has exact capacity
+
+    C_array,aff = Nη_N² f_h²/[1+(N−1)η_N²q].
+
+Since Nη_N² → s, this tends to f_h²/(q+1/s), exactly the affine RC capacity at the same γ, target and modeled work. For example, at q = f₀ = 1/2 and s = 1, the array capacities for N = 1, 10, 100 are approximately 0.17370, 0.16844 and 0.16685; the RC value is 1/6. This is an exact finite-N second-moment calculation and a limiting result, not a claim that every finite array has the same behavior as the RC element.
+
+There is also a conditional distributional limit. Given the input history, the bits are independent with mean η_NY. For T_N = N^(-1/2)ΣM_i, Nη_N² → s and the conditional characteristic functions converge to those of √sY+G, where G is standard Gaussian independent of the history. This is the RC voltage Y plus its independent thermal Gaussian noise, scaled by √s. The **full input–target–observation weak law** therefore approaches the RC one for any fixed history-measurable target. The complete vector of bits contains no more information about the input history than their sum: conditional on that sum, all bit permutations have equal probability independently of the history. Raw total-variation convergence cannot hold because the finite-N sum is discrete and the Gaussian limit is continuous; weak convergence alone also does not establish convergence of optimal nonlinear estimation scores. The exact affine-capacity limit above requires neither claim.
+
+The shared behavior does not imply equivalent implementation resources. The total mean bit-flip rate is Nγ(1−η_N²q)/2 ∼ Nγ/2 and diverges, even though the modeled mean input-work rate stays fixed. The number of states, physical couplings, switch and readout costs, and joint work fluctuations are not matched. This ideal array shows how expanding an architecture can change the single-bit comparison; it is not a finite-device equivalence or a claim of a novel central-limit phenomenon. Related resource and sampling issues arise in [Govern and ten Wolde's cellular-sensing analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC4267345/).
+
 ### A delayed task reverses the ideal-family comparison
 
 The global current-target comparison below does not extend to all delays. In fact, for a sufficiently old target, one ideal RC design with an affine decoder can outperform **every** single-bit direct-memory design, even if the latter has no work limit. Let u = rh > 0 and write the common target–filter covariance as

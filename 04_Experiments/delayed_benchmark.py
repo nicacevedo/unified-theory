@@ -129,6 +129,25 @@ def main():
     print(f"delayed task: RC affine={rc_capacity:.9f}, "
           f"all direct-memory upper bound={memory_bound:.9f}")
 
+    # Many weak, conditionally independent bit memories at fixed modeled work.
+    q, f, scale = .5, .5, 1.
+    limiting_rc = f*f/(q+1/scale)
+    scores = []
+    for n in (1, 10, 100, 1000):
+        lo, hi = 0., 1.-1e-15
+        for _ in range(80):
+            eta = (lo+hi)/2
+            if n*eta*math.atanh(eta) < scale:
+                lo = eta
+            else:
+                hi = eta
+        eta = (lo+hi)/2
+        score = n*eta*eta*f*f/(1+(n-1)*eta*eta*q)
+        scores.append(score)
+        assert abs(n*eta*math.atanh(eta)-scale) < 1e-12
+    assert abs(scores[-1]-limiting_rc) < 2e-5
+    print(f"memory-array affine scores={scores}; RC limit={limiting_rc:.9f}")
+
 
 if __name__ == "__main__":
     main()
