@@ -31,6 +31,14 @@ The copy conditional channel is binary symmetric. If the initial copy error is i
 
 This formula requires the assumed independent symmetric hold dynamics. It describes only the copy and hold, not the cost or time of establishing A or of later reading and reusing the memory.
 
+## Information and work in this protocol
+
+Immediately after copying, the mutual information in nats is I(A;M) = H(M)−H_b(e_c). Therefore the same work expression can be decomposed as
+
+    W_copy/(k_B T) = I(A;M) + [log 2 − H(M)].
+
+The first term is correlation with A; the second is the memory marginal's deviation from a uniform distribution. Both are nonnegative. Equality W_copy = k_B T I(A;M) holds when the memory marginal is uniform; an unbiased A is sufficient for that condition when e_c < 1/2. This is a bookkeeping identity for the stated initial equilibrium and protocol, not a claim that work equals information in every measurement process. Memory errors during the hold can reduce the correlation, and the copy's prior work is not automatically recovered.
+
 ## Accounting and literature
 
 The final memory has equal energy levels, but it remains correlated with A. Preparing the next cycle's independent equilibrium memory and accounting for the controller require a specific reuse protocol; no additional fixed reset charge is assumed. [Sagawa and Ueda (2009)](../01_Literature/Sagawa%20and%20Ueda%202009.md) study measurement and erasure in thermodynamic memory models; their published erratum and associated comment are noted there. The present calculation follows directly from the explicitly stated equilibrium free energies, and makes no claim to improve or reproduce their general bounds.

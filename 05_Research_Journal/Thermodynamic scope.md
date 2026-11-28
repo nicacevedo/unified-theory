@@ -67,3 +67,5 @@ The [noisy-retention note](../03_Theory/Noisy%20molecular%20observation%20retent
 The [two-state memory note](../03_Theory/Two-state%20memory%20retention.md) derives that channel from symmetric stochastic flips during the hold stage. It leaves the initial copy and the memory's reuse unspecified; its constant transition rate is a model parameter, not a derived engineering cost.
 
 The [conditional-copy thought experiment](../03_Theory/Ideal%20conditional%20memory%20copy.md) specifies a memory initial state and an ideal quasistatic bias–quench protocol, producing a model-specific copy work and error. The controller must already know and hold the sensor state, and the quasistatic operation takes time; the calculation therefore does not complete a finite-time measurement cycle or resolve controller and reuse costs.
+
+Its work can be decomposed into mutual information and a nonuniform-memory term under the specified initial equilibrium. This identifies why information alone does not equal work in this protocol when the copied source is biased; it does not establish a universal measurement cost.
