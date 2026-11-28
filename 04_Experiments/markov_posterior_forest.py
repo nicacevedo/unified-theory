@@ -90,6 +90,8 @@ def main():
                for x in range(3) for y in range(3) if x != y for i in range(3))
     assert abs(actual_activity-activity) < 1e-12
     assert abs(work-learning-V*math.atanh(z)) < 1e-12
+    inverse_activity = V/(2*math.tanh((work-learning)/V))
+    assert abs(inverse_activity-activity) < 1e-12
     print(f'Passive 3-by-3 forest: V={V:.9f}, A={activity:.9f}, work/theta={work:.9f}')
     print('Stationary posterior ensemble and work–activity equality verified numerically.')
 

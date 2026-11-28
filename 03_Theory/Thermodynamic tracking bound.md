@@ -396,6 +396,16 @@ With the common ratio z = V/(2A), even a cyclic fixed-input graph admits passive
 
 The criterion concerns the indexed law; duplicated posterior vectors can be merged if only the posterior ensemble matters. Neither exact attainment nor the passive approximation includes input-generation, topology-control or readout cost.
 
+For a fixed informative posterior ensemble, the resource frontier can be written in either direction. Put w = W/θ. For A > V/2,
+
+    w_min(A) = ℓ + V atanh[V/(2A)].
+
+Conversely, if w > ℓ, the least activity compatible with the ensemble is
+
+    A_min(w) = V / {2 tanh[(w−ℓ)/V]}.
+
+No finite activity suffices for w ≤ ℓ. The work frontier is strictly decreasing and convex: its first and second derivatives with respect to A are −2V²/(4A²−V²) and 16AV²/(4A²−V²)². As w ↓ ℓ, A_min ∼ V²/[2(w−ℓ)]; as w → ∞, A_min ↓ V/2. The passive construction attains the finite interior boundary when reducible devices are allowed. With irreducibility required, it is attained when the indexed compatibility graph is connected and otherwise is an infimum approached with activity slack. For V = 0 the posterior ensemble is uninformative and zero modeled work and activity are feasible. These are limits of the stated stationary model, not physical total-energy or speed limits.
+
 If V = 0, irreducibility of Q implies p_i = π for every positive-weight i; an input-independent reversible auxiliary can supply any desired activity at zero work. Thus a finite posterior ensemble is achievable under finite work budget W and activity budget A exactly when the displayed inequality holds, with V < 2A for V > 0. The posterior vector is sufficient for every one-time decision about X under the fixed prior π, so this characterizes static decision experiments in this model class. It does not give a scalar performance frontier for an arbitrary loss or preserve temporal and resource trajectories. The modeled signal or channel work is included in W, but the controller, input generation and readout are not modeled. No novelty is claimed for the underlying information-flow, transport or traffic inequalities.
 
 This also gives a finite state-count reduction for a chosen set of tasks. Let the signal have d ≥ 2 states, and fix K one-time losses with finite attainable posterior risks ρ_k(p). Starting with any finite-state device, keep its finite posterior vectors p_i and solve the linear program over new weights w_i that minimizes Σ_iw_iℓ(p_i), while preserving their weighted prior π, the value V = Σ_iw_i||p_iQ||₁, and the K expected risks. Normalization is included in the prior constraint. The original weights are feasible; an optimal extreme point has at most d+K+1 nonzero weights, because there are at most that many independent equalities.
