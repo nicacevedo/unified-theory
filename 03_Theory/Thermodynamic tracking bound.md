@@ -199,6 +199,18 @@ The same weaker bound also holds for the ideal **RC element with an unrestricted
 
 The conditional Gaussian-mixture divergence bound and posterior Jensen inequality established there give F(C_h) ≤ sE[L²] ≤ sq = b. Thus C_h ≤ F⁻¹(b) for every finite h ≥ 0, not only in linear response. This extension uses the RC model's independent Gaussian thermal fluctuations, the autonomous stationary symmetric telegraph and its ideal signal-work boundary. It does not establish the conjecture for general passive jump devices.
 
+For an N-bit direct-memory array with identical coupling η ∈ (0,1), a slightly weaker all-horizon result follows for the **optimal decoder of the entire bit vector**. Conditional on complete coupled input histories, the bits are independent. A single bit's conditional Jeffreys divergence is
+
+    J_bit = η(Y₊−Y₋)[atanh(ηY₊)−atanh(ηY₋)]
+          ≤ η²(Y₊−Y₋)²/(1−η²),
+
+because |Y₊|,|Y₋| ≤ 1. Product divergences add; joint convexity under the same history coupling and E[L²] ≤ q, with Y₊−Y₋ = 2L, give
+
+    F(C_h) ≤ Nη²q/(1−η²)
+           = b · η/[(1−η²)atanh(η)],    b = Nqη atanh(η).
+
+The factor multiplying b is strictly above 1 for η > 0 and tends to 1 as η → 0. At η = 0 both sides vanish. This is a valid bound at finite N but does **not** prove F(C_h) ≤ b for finite coupling. It depends on conditional independence given the whole input history, not independence conditioned merely on the target, and excludes the array's input-generation and observation costs. In the weak-coupling array limit it is consistent with the RC result above.
+
 What the *high-work* retention frontier is remains open.
 
 ## An activity constraint is different
