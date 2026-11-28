@@ -33,3 +33,5 @@ A related primary source, [Hülser et al.](https://doi.org/10.1515/nanoph-2022-0
 ## Next questions
 
 How do target distributions and readout constraints alter capability comparisons? What role do noise, training data and physical readout cost play? Under what assumptions can task performance be inferred from individual capacities? Compare with Hülser et al. before proposing new theory.
+
+**Follow-up:** [Hülser et al. (2023)](Hulser%20et%20al%202023.md) study task-specific error estimates from individual capacities. The [Day 3 example](../05_Research_Journal/Day%2003%20-%20task%20suitability.md) illustrates why a list of individual squared capacities can still omit information needed for a mixed task.
