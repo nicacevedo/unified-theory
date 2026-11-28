@@ -396,6 +396,16 @@ The two global comparisons also imply at least one task-horizon crossover. For f
 
 The bound is uniform over all admissible designs and decoders, so it persists after taking their suprema. Both value functions are therefore continuous. At h = 0 the memory value is strictly higher; for all sufficiently large h the RC value is strictly higher. The intermediate-value theorem guarantees at least one finite h* > 0 at which V_RC(h*) = V_M(h*). Each design and decoder may be chosen for its known horizon; an unknown-horizon task is different. This does not prove a unique crossover, give its location, or require either supremum to be attained. The same unequal observation alphabets and incomplete ideal-work boundary apply throughout.
 
+#### Effect of a bounded RC signal scale
+
+The preceding long-delay advantage depends on increasing the RC coupling s = A²C/θ without bound. To see the effect of excluding that limit, impose 0 < s ≤ s_max < ∞ while retaining the same positive ideal-work budget b and allowing arbitrary positive rates. For any affine RC decoder,
+
+    C_RC,aff = f_h²/(q+1/s) ≤ s_max B(u)² = O(u⁻²).
+
+Conversely, for u ≥ 1 take γ = 1/h and s = s_max. Its normalized work is qs_max = s_max/(1+u), which is within any fixed b > 0 once u is large enough. The convolution lower bound above gives f_h ≥ c/u with c = 2(1−e⁻¹)e⁻² > 0; since q ≤ 1, this design has C_RC,aff ≥ c²/[u²(1+1/s_max)]. Hence the optimized **affine** RC score is Θ(u⁻²) under this additional constraint.
+
+The optimized one-bit memory score is also Θ(u⁻²): its universal upper bound is B(u)², while γ = 1/h and η = 1/2 give at least c²/(4u²), with normalized work qη atanh(η) ≤ b for sufficiently large u. Therefore the previous difference in asymptotic powers no longer proves an RC advantage. These statements do not decide which constrained architecture has the larger constant, bound nonlinear RC decoding, or model the physical origin and cost of s_max. They show that the ideal parameter range is essential to the earlier conclusion.
+
 ### Optimizing response rate under the ideal work budget
 
 The full positive response-rate family admits a limited analytical conclusion. Fix r > 0, h ≥ 0 and a positive modeled mean work budget W. Set w = W/θ, b = w/r > 0 and q = γ/(γ+r). For each γ > 0, both models maximize their stated scores by using the budget, so
