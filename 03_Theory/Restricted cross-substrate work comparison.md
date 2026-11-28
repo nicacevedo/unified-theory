@@ -372,6 +372,12 @@ The full positive response-rate family admits a limited analytical conclusion. F
 
 The RC score is for an affine decoder; the binary memory score is optimal for its current bit. At h = 0, f₀ = q. The RC score q b/(1+b) increases strictly with γ. For memory, η decreases as γ and q increase, while ηq = b/atanh(η) increases; its score also increases strictly. Each approaches a finite supremum as γ → ∞, with no finite optimizer in this ideal family. Infinite speed is a limiting design, not a physical implementation.
 
+Comparing those suprema gives a sharper architecture-level statement **within this ideal family**. If η∞ atanh(η∞) = b, then
+
+    sup_γ C_RC(0;γ) = b/(1+b) < η∞² = sup_γ C_M(0;γ).
+
+The strict inequality follows from atanh(η) < η/(1−η²) for 0 < η < 1, obtainable by integrating 1/(1−t²) over 0 ≤ t ≤ η. Thus the binary-memory supremum is higher than the affine-RC supremum at every positive work budget when either model may choose any positive rate. This is a comparison of two **unattained suprema**, not a finite design or a comparison against the optimal nonlinear voltage decoder. A finite switching-rate or component constraint changes the admissible families and can change the ordering; the source, observation and control exclusions also remain.
+
 For every fixed h > 0, both scores tend to zero as γ → 0⁺ and have finite positive limits as γ → ∞. Let η∞ be the solution of η∞ atanh(η∞) = b. As γ → ∞, q = 1−r/γ+O(γ⁻²), while f_h = exp(−rh)[1+r/γ+O(γ⁻²)] up to an exponentially small term. The memory coupling has η = η∞ + [r b/(γF'(η∞))]+O(γ⁻²), where F(η)=η atanh(η) and F' > 0. Hence each score exceeds its own infinite-speed limit for sufficiently large finite γ. Continuity then implies that each has at least one finite positive global maximizer. This argument does not establish uniqueness or identify the maximizing rate.
 
 The conclusion assumes the same ideal work budget and allows arbitrarily large or small γ with no component, switching-rate, observation or control constraints. In particular the memory's mean flip rate can grow without bound as γ grows. It does not establish the optimum for an unrestricted nonlinear RC decoder or for a real device.

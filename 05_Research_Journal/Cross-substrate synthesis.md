@@ -116,6 +116,8 @@ The equal-work comparison at fixed response rate now has a complete affine-RC ve
 
 At a fixed positive modeled work rate, the same restricted comparison has exactly one ordering reversal as the shared response rate changes. Its implicit crossover equation makes explicit how the ideal work budget and physical timescale ratio jointly determine the decision; it does not compare each substrate at its own optimized rate.
 
+For the current target, allowing each ideal architecture all positive rates changes that question: the binary-memory capacity supremum strictly exceeds the affine-RC supremum at every positive budget. Neither supremum is attained at a finite rate, so this does not establish a practical design winner; speed, switching and decoding constraints matter.
+
 For a declared box of absolute component ranges, the comparison now derives the feasible coupling interval and restricted budget optimum. An explicitly hypothetical range excludes a previously considered ideal budget, illustrating dependence on design assumptions rather than establishing a device ranking.
 
 The target-correlation argument now gives a necessary output-switch-rate condition for any adapted stationary fair binary readout driven by the autonomous telegraph process. It is a task-dependent timing constraint, not an energy bound; a physical mechanism is needed to connect switching to work.
