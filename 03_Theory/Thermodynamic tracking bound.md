@@ -525,6 +525,8 @@ Below the threshold the activity term alone diverges as the LP limit is approach
 
 The explicit rates show what the high-work limit demands physically. If 0<A<c₀, then t→A/c₀<1, α tends to a finite positive value, β→0, and the energy gap θJ diverges. If A≥c₀, then t→1 and α diverges; β tends to zero at A=c₀ and to a positive finite limit for A>c₀. The energy gap diverges in both cases. Thus every interior operating point has finite rates and energy, but the limiting frontier cannot be assumed achievable with a fixed upper rate or energy-gap bound. These statements concern the displayed realization; other architectures require their own constraints and analysis.
 
+For example, put r=dk and impose the engineering restriction α≤K on this realization's mismatch-to-match transition rate. Since z<1, its rate formula gives α>rt/(1−t), hence t<K/(K+r) and R>(d−1)r/[d(K+r)] for t>0. This is a concrete error floor for the specified realization under that rate cap, not a lower bound for every possible physical architecture. A cap on the total exit rate may impose further restrictions.
+
 There is also a conditional large-alphabet comparison. Fix the input relaxation rate r=dk, normalized activity a=A/r, and accuracy advantage t∈(0,1) as d grows. Then the classification accuracy tends to t, and
 
     lim_{d→∞} W*/(rθ log d) = t    if a>t,
