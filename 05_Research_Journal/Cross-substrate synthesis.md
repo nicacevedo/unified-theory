@@ -67,4 +67,6 @@ For the current binary target, the comparison now also gives an analytic suffici
 
 In the opposite, unbounded ideal-work limit, the same current-target one-bit model gives a strict advantage to the RC sign. Thus at least one ordering reversal exists by continuity for fixed response and input rates. Neither the location nor uniqueness is established, and the limit omits the physical cost of the actual readout and controller.
 
+A [datasheet-grounded scale example](../03_Theory/Restricted%20cross-substrate%20work%20comparison.md#what-a-real-comparator-changes) shows that for one deliberately slow, low-signal RC parameter choice, the ideal source-work rate is far below the nominal continuously powered quiescent contribution of one commercial comparator. Its offset and hysteresis also invalidate an unqualified ideal-sign readout. This is an illustrative boundary check, not a built device, lower bound, or comparison with a specified memory readout.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

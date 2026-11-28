@@ -89,6 +89,14 @@ The delayed-posterior script computes this expectation from the same approximate
 
 The comparator, its threshold stability and output reading are idealized and have no assigned resource cost. Matching an output alphabet does not make those costs equal to those of reading the binary memory, or make the two conditional output channels identical. Input control and generation remain excluded as before.
 
+### What a real comparator changes
+
+As a concrete scale check, take the earlier η = 0.5 equal-ideal-work example with γ = r = 1 s⁻¹, T = 300 K, and choose C = 1 pF. Then R = 1 TΩ and s = A²C/(k_B T) ≈ 0.27465 imply A ≈ 33.7 μV and thermal voltage standard deviation √(k_B T/C) ≈ 64.4 μV. The modeled mean electrical source work rate is approximately 5.69 × 10⁻²² W. These values describe the ideal model, not a demonstrated physical circuit; leakage, parasitics, component realizability and source generation require separate investigation.
+
+For scale only, a continuously powered [TLV3691](../01_Literature/TLV3691%20comparator%20example.md) at 1.8 V and the datasheet's 75 nA typical quiescent current would have a nominal quiescent supply contribution of 135 nW, about 2.4 × 10¹⁴ times the modeled source-work rate above. This multiplication assumes the device is powered continuously and that the typical quiescent specification applies; it is not a measured system power, a guaranteed lower bound or a fair comparison with a particular binary-memory readout. Output switching, supply and reference circuitry add further workload-dependent effects. Its typical offset and hysteresis are also much larger than this illustrative input amplitude, while its quoted propagation delay is measured at a different supply and much larger overdrive. Calibration or a different readout could change the result, but cannot be assumed free.
+
+This example shows why an ideal source-work frontier alone does not determine a practical design ranking. It does not establish which architecture is more efficient after **both** systems' readout and control costs are modeled.
+
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
 
     Pr(B=b | Z=z) = (1+ρbz)/2,    b,z ∈ {−1,+1}.
