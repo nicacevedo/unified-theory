@@ -292,6 +292,39 @@ def main():
     print(f"2000 random devices (half with extra work channels): tracking and joint activity bounds hold; "
           f"max tracking efficiency r F(C)/(Qdot/theta) = {best:.6f}")
 
+    # Three-state nonreversible autonomous signal, passive binary device.
+    signal_Q = [[0.0]*3 for _ in range(3)]
+    for x in range(3):
+        signal_Q[x][(x+1)%3], signal_Q[x][(x-1)%3] = 2.0, .5
+        signal_Q[x][x] = -2.5
+    energy_multi = ( -1.0, 0.0, 1.0 )  # device energy at z=1; z=0 has zero energy
+    joint_Q = [[0.0]*6 for _ in range(6)]
+    idx_multi = lambda x, z: 2*x+z
+    for x in range(3):
+        for z in (0, 1):
+            for y in range(3):
+                if y != x:
+                    joint_Q[idx_multi(x, z)][idx_multi(y, z)] = signal_Q[x][y]
+            joint_Q[idx_multi(x, z)][idx_multi(x, 1-z)] = math.exp(
+                -energy_multi[x]/2 if z == 0 else energy_multi[x]/2)
+    for i in range(6):
+        joint_Q[i][i] = -sum(joint_Q[i])
+    pi_multi = stationary(joint_Q)
+    learning_multi = divergence = activity_multi = signal_work_multi = 0.0
+    for z in (0, 1):
+        pz = sum(pi_multi[idx_multi(x, z)] for x in range(3))
+        posterior = [pi_multi[idx_multi(x, z)]/pz for x in range(3)]
+        derivative = [sum(posterior[x]*signal_Q[x][y] for x in range(3)) for y in range(3)]
+        learning_multi -= pz*sum(derivative[x]*math.log(3*posterior[x]) for x in range(3))
+        divergence += pz*sum(abs(d) for d in derivative)
+        for x in range(3):
+            activity_multi += pi_multi[idx_multi(x, z)]*joint_Q[idx_multi(x, z)][idx_multi(x, 1-z)]
+            signal_work_multi += pi_multi[idx_multi(x, z)]*sum(
+                signal_Q[x][y]*z*(energy_multi[y]-energy_multi[x]) for y in range(3) if y != x)
+    assert 0 < divergence < 2*activity_multi and learning_multi >= 0
+    assert signal_work_multi >= learning_multi+divergence*math.atanh(divergence/(2*activity_multi))-1e-12
+    print('Nonreversible three-state signal: work–activity inequality checked.')
+
     calculator = runpy.run_path(str(Path(__file__).with_name('tracking_frontier.py')))
     for work_budget, activity_budget in ((.1373265360835, .4375), (.1, 100.0)):
         c_star, v_star, p_star, gamma_star, eta_star = calculator['mse_frontier'](

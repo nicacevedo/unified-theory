@@ -363,6 +363,25 @@ For the asymmetric telegraph, replace the prior constraint by Σ_iw_i m_i = m₀
 
 `python3 04_Experiments/tracking_bound.py` checks one four-to-three-magnitude example: it preserves E|m| and E|m|³, constructs the compressed branches at the same activity, and verifies that their modeled work decreases. This is a numerical illustration of the finite linear-program argument, not evidence of equivalence for other tasks.
 
+#### General finite-state Markov signals
+
+The work–activity inequality itself is not limited to binary inputs. Let X be an autonomous finite-state continuous-time Markov chain with irreducible generator Q and stationary distribution π, and let the finite-state device Z satisfy the same stationary bipartite, single-bath and resolved-channel assumptions. Write p_z for the row vector P(X=· | Z=z), and define
+
+    ℓ = Σ_z P(z) [−(d/dt)D(p_z e^(tQ) || π)]_{t=0},
+    V = Σ_z P(z) ||p_z Q||₁.
+
+Here ℓ is the current-target information lost per unit time through signal jumps, equal at stationarity to the information gained through device jumps; V is the total absolute signal-induced joint-probability divergence. Relative-entropy contraction under the signal Markov semigroup gives ℓ ≥ 0 even if Q is not reversible. Irreducibility of Q ensures that positive-mass device states have full input support, so these finite-state derivatives are well defined.
+
+If A is the total resolved device-jump rate and W is the mean signal-switch work plus work on resolved device channels, stationary energy balance and the same entropy–traffic argument give
+
+    W/θ ≥ ℓ + V atanh[V/(2A)].
+
+For V > 0, finite reversible fluxes require V < 2A; A = 0 forces V = ℓ = 0. To see the inequality, signal jumps leave P(z) fixed, so their contribution to the derivative of I(X;Z) is Σ_zP(z)(p_zQ)·log(p_z/π) = −ℓ. Stationarity makes the device-jump divergence cancel the signal divergence, giving total absolute device edge current at least V/2. The entropy–traffic inequality then supplies the second term. When X is the binary telegraph, ℓ/r and V/r reduce to the L(ν) and v above.
+
+This is a class-level necessary inequality, not a sharp multi-state frontier or a claim that an arbitrary posterior experiment can be realized at equality. It requires stationary one-time observation and the declared device boundary; it does not cover feedback onto X, non-Markov inputs, device history, multiple baths or total implementation cost. Its ingredients are standard information-flow and thermodynamic speed-limit results; no novelty is claimed.
+
+The repository check `python3 04_Experiments/tracking_bound.py` independently solves a six-state joint generator with a nonreversible three-state signal and a passive binary device, then evaluates both sides of the inequality. That single floating-point example checks the implementation and the nonreversible case; it is not a substitute for the derivation.
+
 #### A family connecting the two losses
 
 The same construction extends to posterior scores S_κ = E|m|^κ for every 1 < κ ≤ 2. For fixed finite budgets b ≥ 0 and A > 0, the exact achievable pairs (S_κ,v), allowing reducible stationary devices, are (0,0) and those satisfying
