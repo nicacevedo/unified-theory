@@ -33,3 +33,7 @@ The [physical observation model](../03_Theory/RC%20physical%20observation%20mode
 ## Follow-up: task-space comparison
 
 The [linear capability note](../03_Theory/Computational%20capability%20operators.md) captures mixed-task performance and explicitly shows how an additional noisy observation can improve the RC estimate. It is a standard population projection calculation, not an originality claim. It keeps observation costs outside the matrix, so a physical resource comparison remains open. The author attribution in the sample-and-hold source note was also corrected against the arXiv record.
+
+## Follow-up: a different physical substrate
+
+[Govern and ten Wolde's sensing model](../01_Literature/Govern%20and%20ten%20Wolde%202014.md) already connects physical kinetics, sensing accuracy and multiple resources in a chemical network. The comparison identifies a strong precedent, not evidence of a new universal principle. The task and resource boundaries differ from the RC example; a meaningful mathematical comparison needs a common input, target, horizon and loss. The paper's supplement and empirical application have not been audited.
