@@ -434,6 +434,26 @@ The forest construction realizes this reduced posterior ensemble with a passive 
 
 For K tasks with finite action counts L₁,…,L_K, there is also a simultaneous **action-tuple compression**. At each original state, select a Bayes-optimal action for each task and retain only the tuple of those actions. Each task can recover its chosen action from the tuple; because the tuple is a coarsening, its optimal risk is exactly the original risk for every task. Its passive realization uses at most ∏ₖLₖ states and no more modeled work or activity. Comparing this construction with the separate linear-program construction gives a realization with at most min{∏ₖLₖ, d+K+1} states. The two constructions need not preserve the same intermediate quantities. Strict improvement of the optimized work frontier follows when the tuple merges distinct posteriors with positive probability; otherwise strictness is not implied. These are simultaneous one-time task guarantees, not preservation of sequential policies or physical readout costs.
 
+#### Convex benchmark for finite-action design
+
+This compression turns the ideal one-time design problem into a finite-dimensional **convex optimization problem**, without first choosing a device topology. Fix A > 0, task loss c(x,a), and acceptable expected loss R. Let uₓₐ ≥ 0 be the stationary joint mass of input state x and the action a reported by the device. Require
+
+    Σₐ uₓₐ = πₓ   for each x,        Σₓ,ₐ uₓₐ c(x,a) ≤ R.
+
+For each action column uₐ, write (uₐQ)ᵧ = Σₓuₓₐqₓᵧ and define
+
+    V(u) = Σₐ ||uₐQ||₁,
+    D(u) = Σₐ Σₓ≠ᵧ πₓqₓᵧ φ(uₓₐ/πₓ, uᵧₐ/πᵧ),
+    φ(s,t) = s log(s/t) − s + t.
+
+Use the standard lower-semicontinuous extension of φ: φ(0,t)=t, φ(0,0)=0 and φ(s,0)=+∞ for s>0. For an irreducible Q, a nonzero column with a zero coordinate has D=+∞. The zero column contributes zero. With g_A(v)=v atanh(v/(2A)) for 0≤v<2A and g_A(v)=+∞ for v≥2A, the exact **ideal infimum** of modeled work at activity budget A is
+
+    W*(R,A)/θ = inf_u { D(u) + g_A(V(u)) : u satisfies the two constraints }.
+
+An empty feasible set or a target attainable only at infinite modeled work has value +∞. Here D is the weighted signal-induced relative-entropy dissipation ℓ of the action posteriors: the linear terms in φ cancel by πQ=0. The perspective φ is jointly convex, V is convex, and g_A is convex and nondecreasing; consequently the displayed program is convex. The same formulation covers several finite-action tasks by indexing a by action tuples and imposing one linear loss constraint per task.
+
+For the lower bound, replace any device output by its chosen optimal action or action tuple; the task risks are preserved and the ideal frontier cannot increase under coarsening. Conversely, every finite-valued feasible u specifies a finite interior posterior ensemble. The passive construction above realizes it within the activity budget at its objective work, except where the stated irreducibility condition permits only an approaching sequence. Thus this is an equality of infima, not a claim that every optimum is attained by a finite-rate irreducible device. At A=0, only the prior posterior is possible: the infimum is zero if a constant action satisfies the loss constraint and +∞ otherwise. This result concerns the declared ideal work and activity only; source generation, readout, switching control, construction, and temporal decisions are excluded. It provides a comparison baseline for concrete implementations, not a demonstrated universal physical optimum or a novelty claim.
+
 The repository check `python3 04_Experiments/tracking_bound.py` independently solves six-state joint generators with a nonreversible three-state signal: first for a passive binary device, then for a device constructed to saturate the bound for a prescribed posterior ensemble. It checks both driven and passive energy assignments for the latter rates. `python3 04_Experiments/markov_posterior_forest.py` additionally checks passive forests, reversible bridges and a cyclic compatibility graph. These floating-point examples check the implementation and the nonreversible case; they are not a substitute for the derivation.
 
 #### A family connecting the two losses
