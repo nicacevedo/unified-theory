@@ -1,0 +1,13 @@
+# Thermodynamic scope of the RC example
+
+**Status:** Initial source comparison. [Wolpert et al. (2024)](../01_Literature/Wolpert%20et%20al%202024.md) is a perspective and does not directly establish the thermodynamics of our analog task. Further primary sources and model-specific derivations are necessary.
+
+The [budgeted RC example](../03_Theory/RC%20source-work%20budget.md) answers a restricted mathematical question: how well can one sampled voltage estimate one delayed input, under a bound on expected signed work delivered by an ideal input source? Its result depends on the specified input distribution, stationary thermal model, readout, and permitted component values.
+
+It does not yet answer how much total heat is dissipated, how much work is needed to generate inputs or read outputs, or what a physical implementation must consume over its full lifecycle. The equilibrium variance k_B T/C is not itself a work or heat cost. A complete analysis would identify the system, source and thermal reservoir; choose sign conventions and a stochastic dynamics; define work and heat along trajectories; include initialization and measurement where relevant; and distinguish expected values from pathwise and tail guarantees.
+
+The broad lesson of Wolpert et al. is that constraints and physical implementation can add costs beyond simplified entropy-change bounds. That is established research motivation, not evidence of a novel gap. The article does not directly validate the RC model, and no Landauer-style bit-erasure claim is made for this continuous-valued task.
+
+## Next step
+
+Study a primary stochastic-thermodynamic treatment of driven RC circuits. Use it to write a first-law accounting for a specified finite protocol and boundary, or explicitly record why its assumptions do not match our idealized task. Compare a noise-free limiting case against the existing source-work derivation before making any claim about total dissipation.

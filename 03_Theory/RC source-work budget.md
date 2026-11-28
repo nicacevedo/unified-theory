@@ -43,3 +43,5 @@ This gives a conditional source-work requirement for the chosen a; it does not e
 ## 4. What remains
 
 A physical design comparison would need realistic feasible ranges, an independently justified readout model and a complete accounting of source, control, sensing and bath interactions. A more general task class or longer observation history changes the problem. The analytical formulas use classical linear estimation and equilibrium RC noise, and no originality claim is made; existing literature on estimation and energy–accuracy trade-offs must be reviewed before proposing a research contribution.
+
+**Thermodynamic context:** [Wolpert et al. (2024)](../01_Literature/Wolpert%20et%20al%202024.md) emphasize the role of physical constraints, entropy production and full process boundaries. They do not turn the source-work quantity in this note into a general thermodynamic bound; applying their results to this analog circuit would require additional assumptions and sources.
