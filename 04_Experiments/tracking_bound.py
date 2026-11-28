@@ -11,6 +11,8 @@ These are floating-point checks of model algebra, not physical validation.
 """
 import math
 import random
+import runpy
+from pathlib import Path
 
 
 def F(v):
@@ -289,6 +291,30 @@ def main():
     best = random_devices()
     print(f"2000 random devices (half with extra work channels): tracking and joint activity bounds hold; "
           f"max tracking efficiency r F(C)/(Qdot/theta) = {best:.6f}")
+
+    calculator = runpy.run_path(str(Path(__file__).with_name('tracking_frontier.py')))
+    for work_budget, activity_budget in ((.1373265360835, .4375), (.1, 100.0)):
+        c_star, v_star, p_star, gamma_star, eta_star = calculator['mse_frontier'](
+            work_budget, activity_budget)
+        bit = binary_memory(gamma_star, eta_star, r=1.0)
+        assert abs(p_star*bit['C']-c_star) < 1e-10
+        assert abs(p_star*bit['activity']-activity_budget) < 1e-9
+        assert abs(p_star*bit['signal_work']-work_budget) < 1e-10
+        assert abs(p_star*math.sqrt(bit['C'])-v_star) < 1e-10
+    class_v, class_error = calculator['classification_frontier'](.1373265360835, .4375)
+    assert abs(class_v-.25) < 1e-10 and abs(class_error-.375) < 1e-10
+    tiny_c, tiny_v, _, _, _ = calculator['mse_frontier'](1e-48, 1.0)
+    assert abs(tiny_c/1e-48-1) < 1e-10
+    assert abs(tiny_v/((2/3)**.25*1e-36)-1) < 1e-8
+    _, _, endpoint_p, _, _ = calculator['mse_frontier'](.31948552471789315, 1527.2528339404842)
+    assert endpoint_p == 1.0
+    try:
+        calculator['mse_frontier'](9.111646371038927e-36, 2.8094271343919323e-37)
+    except ArithmeticError:
+        pass
+    else:
+        raise AssertionError('near-boundary reconstruction should be rejected')
+    print('Frontier calculator reconstruction verified for gated and direct-bit optima.')
 
     for gamma, eta in ((1, .5), (1, .95), (100, .5), (1e4, .5)):
         res = binary_memory(gamma, eta, r=1.0)
