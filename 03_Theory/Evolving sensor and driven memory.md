@@ -16,6 +16,8 @@ For one possible interpretation, take a single memory bath at T > 0 and an inter
 
 The sensor's stipulated flip rates, however, do **not** depend on M. Changing P changes E_int while leaving those rates unchanged. For accounting, explicitly assign the resulting interaction-energy change to an ideal external driver whenever P flips. This is an imposed one-way controller, not evidence of a self-contained passive chemical device. The driver must sense P and update the memory's energy landscape; its internal operation, input generation and sensor driving costs are outside the boundary. A fully autonomous interaction would need thermodynamically consistent sensor transition channels, energy sources and possible back-action.
 
+One-way reduced dynamics do not by themselves require back-action to be physically consistent. The [explicit boundary note](One-way%20sensor%20memory%20thermodynamic%20boundary.md) gives a channel-wise externally driven assignment and includes the additional signal work; a catalytic or driven autonomous realization remains a separate question.
+
 Under this stated boundary, if w_P(U,P) denotes the sensor's flip rate, the mean switching work rate assigned to the ideal driver is
 
     P_int = Δ E[w_P(U,P) (1 − 2·1{P ≠ M})].
