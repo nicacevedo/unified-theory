@@ -104,7 +104,7 @@ def main():
         sum(coarse[i][y]*Q[y][x] for y in range(3))*math.log(coarse[i][x]/prior[x])
         for x in range(3)) for i in range(2))
     coarse_work = coarse_learning+coarse_V*math.atanh(coarse_V/(2*activity))
-    assert coarse_V <= V+1e-12 and coarse_learning <= learning+1e-12 and coarse_work <= work+1e-12
+    assert coarse_V <= V+1e-12 and coarse_learning < learning and coarse_work < work
     print(f'Passive 3-by-3 forest: V={V:.9f}, A={activity:.9f}, work/theta={work:.9f}')
     print(f'Coarsened posterior ensemble: minimum work/theta={coarse_work:.9f}')
     print('Stationary posterior ensemble and work–activity equality verified numerically.')
