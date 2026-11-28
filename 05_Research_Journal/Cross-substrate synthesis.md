@@ -110,6 +110,8 @@ For that model, the stationary energy balance now separates input-source work, s
 
 For fixed resistance and signal amplitude, added ideal input capacitance can initially improve current-target affine accuracy by reducing thermal voltage noise, but eventually worsens it by slowing the circuit. The exact optimum and the signal-work trade-off are derived for this restricted family; neither applies automatically to an optimized complete readout.
 
+Eliminating capacitance gives an explicit feasibility interval for a specified affine-accuracy requirement and mean signal-work budget. This is a concrete example of deriving a design decision from a physical model, while keeping the restricted accounting boundary visible.
+
 For a declared box of absolute component ranges, the comparison now derives the feasible coupling interval and restricted budget optimum. An explicitly hypothetical range excludes a previously considered ideal budget, illustrating dependence on design assumptions rather than establishing a device ranking.
 
 The target-correlation argument now gives a necessary output-switch-rate condition for any adapted stationary fair binary readout driven by the autonomous telegraph process. It is a task-dependent timing constraint, not an energy bound; a physical mechanism is needed to connect switching to work.

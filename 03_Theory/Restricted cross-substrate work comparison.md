@@ -137,6 +137,16 @@ Differentiation shows that capacity rises up to C_T* = 1/√[β(α+β)] and fall
 
 For R = 1 TΩ, r = 1 s⁻¹, T = 300 K and A = 33.7283 μV, C_T* ≈ 0.886 pF. Hypothetically starting with C = 0.2 pF, increasing total capacitance to this value raises affine capacity from 0.03648 to 0.06059 and signal-source power from 0.04578θ/s to 0.12901θ/s. Starting instead with C = 1 pF, every positive addition lowers capacity and raises that power. The example varies the circuit's dynamics and fluctuation scale along with the capacitance; it is not an estimate of a particular comparator.
 
+The same family gives an explicit accuracy–work feasibility test. Put p = P_signal/(A²/R) = βC_T/(1+βC_T), d = β/α > 0, and p₀ = βC/(1+βC). Then 0 < p₀ ≤ p < 1 and
+
+    C_aff(p) = p(1−p)/(p+d).
+
+For required capacity c > 0, define D = (1−c)²−4cd. If c ≥ 1 or D < 0, the requirement is infeasible. Otherwise set p₋,p₊ = [(1−c) ∓ √D]/2. The capacity requirement holds exactly for p ∈ [p₋,p₊]. A signal-power cap W ≥ 0 is feasible precisely when
+
+    max(p₀,p₋) ≤ min(p₊, WR/A²)  and  max(p₀,p₋) < 1.
+
+If feasible, the left-hand endpoint gives the least signal-source power within this family. With the preceding numerical parameters, C = 0.2 pF, c = 0.05 and W = 0.1θ/s, one obtains p₋ ≈ 0.26625 and a minimum C_T ≈ 0.363 pF, with signal power ≈ 0.07313θ/s. This boundary concerns expected signal-source power only: adding fixed DC-source power changes the budget, while capacitance-dependent readout or control costs require a different feasible set. Uncertainties and physical component limits are not included in this illustrative calculation.
+
 This example shows why an ideal source-work frontier alone does not determine a practical design ranking. It does not establish which architecture is more efficient after **both** systems' readout and control costs are modeled.
 
 #### A physical scale ambiguity in the ideal RC frontier
