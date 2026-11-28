@@ -309,7 +309,24 @@ Necessity is the same learning-rate and traffic argument. For sufficiency, pair 
 
 For x = ±1, assign joint stationary masses P(x,+) = w₊(1+xa_i)/2 and P(x,−) = w₋(1−xb_j)/2. Let z = rv/(2A), set j_x = rxt_ij/2 and τ_x = |j_x|/z, and choose the stationary fluxes from − to + and back as (τ_x+j_x)/2 and (τ_x−j_x)/2. Dividing by the corresponding state masses gives finite positive rates. These currents exactly cancel the signal-flip divergence, and each fixed-x two-state branch has passive detailed-balanced rates for suitable energies. The total activity is A, and the device entropy production divided by r is v atanh(z); adding the learning-rate term gives equality in the work expression. An uncoupled bit handles the zero-information case.
 
-For a fixed fair binary target, the posterior m(Z) is a sufficient statistic for every one-time decision about that target: states with the same posterior can be simulated from their conditional distribution without knowing the target. Consequently the constructed passive device and the original device with law ν have the same optimal risk for **every** such loss, including asymmetric losses, provided the branch/state readout and decoder are available. They are equivalent as one-time statistical experiments, but need not have the same temporal behavior, behavior–work joint law, response to intervention or implementation cost. This construction uses prepared reducible branches; no claim is made for a non-fair input prior or for finite-time preparation. The LP reduction below concerns the smaller confidence law when only selected symmetric losses are required.
+For a fixed fair binary target, the posterior m(Z) is a sufficient statistic for every one-time decision about that target: states with the same posterior can be simulated from their conditional distribution without knowing the target. Consequently the constructed passive device and the original device with law ν have the same optimal risk for **every** such loss, including asymmetric losses, provided the branch/state readout and decoder are available. They are equivalent as one-time statistical experiments, but need not have the same temporal behavior, behavior–work joint law, response to intervention or implementation cost. This construction uses prepared reducible branches and does not model finite-time preparation. The next subsection extends it to a non-fair prior.
+
+#### Unequal signal-switching rates
+
+The signed-posterior characterization also holds for an autonomous, asymmetric binary telegraph. Let +1 → −1 occur at rate λ₊ > 0 and −1 → +1 at λ₋ > 0. Put r = λ₊+λ₋ and m₀ = (λ₋−λ₊)/r, the stationary input mean. For a finite-support posterior law ν on (−1,1), the fair-prior condition is replaced by ∫m ν(dm) = m₀. Define
+
+    v = ∫|m−m₀| ν(dm),
+    L(ν) = ∫(m−m₀)[atanh(m)−atanh(m₀)] ν(dm).
+
+Under the same finite-state, stationary, one-bath bipartite assumptions and budgets A > 0 and b = W_tot/(rθ), ν is achievable exactly when it is concentrated at m₀, or
+
+    v > 0,    rv < 2A,    b ≥ L(ν)+v atanh(rv/(2A)).
+
+Indeed, the signal-only probability divergence is −(r/2)x p(z)[m(z)−m₀], so its information flow is −rL(ν), and the same entropy–traffic proof supplies the lower bound. For equality, transport the positive deviations above m₀ to the negative deviations below m₀: a pair m_i > m₀ > m_j carrying mass t has state weights t/(m_i−m₀) and t/(m₀−m_j). Its conditional branch prior is the original non-fair prior. As in the symmetric construction, use net device current rxt/2 between the paired states at input x and a common current-to-traffic ratio rv/(2A). The resulting positive finite two-state rates admit passive energies. Summing branches yields the prescribed ν, activity A and work exactly equal to the displayed bound; posterior mass at m₀ uses a quiet branch. This construction includes the symmetric case when λ₊ = λ₋.
+
+Thus every one-time decision problem about this fixed binary signal can again be evaluated from ν, including asymmetric losses and the non-fair prior. This does not extend the stationary result to a non-Markov input, feedback onto the input, temporal decision protocols or complete physical costs. Branch selection and readout remain idealized, and no novelty is claimed for the underlying information-flow or traffic inequalities.
+
+The check `python3 04_Experiments/tracking_bound.py` constructs a two-state example with λ₊ = 0.3, λ₋ = 0.7, m₀ = 0.4, posterior values 0.8 and −0.2, and A = 0.4. It independently solves the four-state stationary generator and checks the posterior, activity and signal work against this formula. Floating-point agreement is a check of this example, not an exhaustive verification of the proof.
 
 There is also a finite-state reduction for K specified binary losses, including asymmetric losses, with finite attainable posterior Bayes risks. Given a finite-state device, let m_i be its signed posterior values, ρ_k(m_i) the kth loss's posterior risk, v = E|m| and R_k its Bayes risks. Solve the finite linear program
 

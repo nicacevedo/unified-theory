@@ -409,6 +409,45 @@ def main():
     assert abs(asymmetric['signal_work']-expected_work) < 1e-12
     print('Asymmetric signed-posterior construction verified.')
 
+    # Unequal signal-switching rates and a non-fair prior: solve the full
+    # four-state generator independently of the posterior-law calculation.
+    lam_pos, lam_neg = .3, .7
+    prior_mean, high_m, low_m = .4, .8, -.2
+    w_high, w_low, A = .6, .4, .4
+    transported = w_high*(high_m-prior_mean)
+    deviation = 2*transported
+    ratio = deviation/(2*A)
+    Q = [[0.0]*4 for _ in range(4)]
+    energy = [[0.0]*2 for _ in range(2)]
+    idx = lambda x, z: 2*x+z  # x=0 is +1; z=0 is high posterior
+    for i, x in enumerate((1, -1)):
+        p_high = w_high*(1+x*high_m)/2
+        p_low = w_low*(1+x*low_m)/2
+        current = x*transported/2
+        traffic = abs(current)/ratio
+        forward = (traffic+current)/(2*p_low)
+        reverse = (traffic-current)/(2*p_high)
+        energy[i][0] = -math.log(forward/reverse)
+        Q[idx(i, 1)][idx(i, 0)] = forward
+        Q[idx(i, 0)][idx(i, 1)] = reverse
+        for z_state in (0, 1):
+            Q[idx(i, z_state)][idx(1-i, z_state)] = lam_pos if x == 1 else lam_neg
+    for i in range(4):
+        Q[i][i] = -sum(Q[i])
+    pi = stationary(Q)
+    for z_state, expected_m in ((0, high_m), (1, low_m)):
+        plus, minus = pi[idx(0, z_state)], pi[idx(1, z_state)]
+        assert abs((plus-minus)/(plus+minus)-expected_m) < 1e-12
+    actual_A = sum(pi[idx(i, z)]*Q[idx(i, z)][idx(i, 1-z)]
+                   for i in (0, 1) for z in (0, 1))
+    actual_work = sum(pi[idx(i, z)]*(lam_pos if i == 0 else lam_neg)
+                      *(energy[1-i][z]-energy[i][z])
+                      for i in (0, 1) for z in (0, 1))
+    expected = sum(w*(m-prior_mean)*(math.atanh(m)-math.atanh(prior_mean))
+                   for w, m in ((w_high, high_m), (w_low, low_m)))+deviation*math.atanh(ratio)
+    assert abs(actual_A-A) < 1e-12 and abs(actual_work-expected) < 1e-12
+    print('Non-fair telegraph posterior construction verified.')
+
     for exponent in (1.1, 1.5, 2.0):
         score = branch*confidence**exponent
         recovered = (score/v)**(1/(exponent-1))
