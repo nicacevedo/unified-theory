@@ -168,6 +168,20 @@ In the earlier numerical scale example, set h = 0, H = 3 s, γ = r = 1 s⁻¹, a
 
 For the delayed target h = 1 s with the same H = 3 s and all other assumptions unchanged, the same bound gives capacity at most 0.01952. The corresponding ideal binary-memory capacity is approximately 0.07613. Thus the comparison also holds for this selected **past-input** task within the ideal models; the bound is conservative, H is a freely chosen proof parameter, and no optimum over H is claimed.
 
+#### A model-independent switching-rate requirement
+
+The first mixing inequality does not depend on RC dynamics or on thresholds. Let B be any adapted stationary binary readout with a sign-symmetric joint law and finite mean output-switch rate J, driven by the same autonomous telegraph X. Let N_H count its output switches during an interval of length H. Stationarity and Markov's inequality give Pr(N_H ≥ 1) ≤ E[N_H] = JH. Therefore, for H ≥ h and H > 0,
+
+    |E[X_{t−h}B_t]| ≤ min{1, exp[−r(H−h)] + 2JH}.
+
+Because both target and readout are fair bits, their optimal single-bit squared-error capacity is the square of this correlation. If the goal is to match or exceed a comparator design with target correlation magnitude c > 0, a necessary condition for every H ≥ h with H > 0 is
+
+    J ≥ max{0, [c−exp(−r(H−h))]/(2H)}.
+
+For the ideal binary-memory benchmark c = η f_h. With γ = r = 1 s⁻¹, η = 0.5 and the illustrative choice H = 3 s, the necessary rate is approximately 0.03337 s⁻¹ for h = 0 and 0.02343 s⁻¹ for h = 1 s. Choosing a different H can strengthen or weaken these bounds; they are not claimed optimal. They are necessary, not sufficient: frequent switching can still be uninformative.
+
+This result makes output-switch rate an explicit timing requirement for this task without treating it as an energy cost. Converting J into work or power requires a physical switching mechanism and accounting boundary. The result also needs a fair readout and autonomous input; feedback, biased readouts or access to a richer observation history require a different calculation.
+
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
 
     Pr(B=b | Z=z) = (1+ρbz)/2,    b,z ∈ {−1,+1}.
