@@ -18,3 +18,12 @@ These are meaningful existing results directly relevant to our proposed substitu
 - What would a genuinely new result add beyond the existing guarantees, and is it worthwhile?
 
 **Next action:** Work through §§II–IV, the formal definitions and stated assumptions, then inspect the proof sources cited by the authors. Do not use a theorem outside its hypotheses.
+
+## Closer comparison of the stated results
+
+- **Model:** Definition III.1 compares concrete and abstract discrete-time stochastic control systems with common internal-input and output spaces. Their state and external-input spaces can differ. The interconnection in Definition IV.1 connects internal inputs to other subsystems' outputs.
+- **Local condition:** A nonnegative stochastic pseudo-simulation function bounds output discrepancy and obeys a conditional expected-change inequality. Its quantifiers allow a suitable concrete external input to be selected after an abstract input; the authors call the corresponding policy-refinement map an interface function (§III). This is a mathematical control interface, not automatically a physical converter or its cost.
+- **Finite-horizon guarantee:** Theorem III.3 assumes a stochastic simulation function, an additional lower bound on its decrease function, a suitable bound on input-related terms, and an abstract input preserving the Markov property. It bounds the probability that output trajectories differ by at least a chosen threshold at any point up to a finite horizon. The theorem gives a concrete input through the interface under those assumptions; it is not an unrestricted arbitrary-context guarantee.
+- **Composition:** Theorem IV.2 combines local pseudo-simulation functions into a weighted sum under Assumption 1 and a positive-vector small-gain inequality. The paper omits that proof and refers to an earlier related theorem. A complete proof audit requires reading the cited work.
+
+**Comparison with our toy model:** The project's [one-step bound](../03_Theory/Finite%20model%20and%20limitations.md) concerns total variation of finite output distributions and fixed stochastic postprocessing. The paper concerns stateful control systems, output trajectories, policy refinement and interconnections. Neither bound should be presented as an instance of the other without a formal mapping. In particular, “interface” and “composition” mean different specified constructions in each model.
