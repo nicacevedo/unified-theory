@@ -404,6 +404,14 @@ In particular, the nonlinear RC capacity tends to zero as q → 0 and is strictl
 
 This conclusion is conditional on the same stationary symmetric telegraph input, independent ideal thermal noise, fixed positive mean input-source work budget, a single current observation, freely adjustable rates and coupling, and omitted source, measurement, control and memory-implementation costs. It is not a comparison of finite-rate matched architectures, nor a practical cross-substrate energy ranking. Joint convexity and data processing are standard; see [Polyanskiy and Wu's MIT information-theory notes](https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/). The particular model comparison above is a research derivation, with no originality claim and no exhaustive prior-art review.
 
+The bound also gives a constructive certificate for a **specified** RC response rate. Let q_R be the RC response ratio and q_M the memory response ratio. Choose η_M from q_Mη_M atanh(η_M) = b. Since F is increasing, memory certainly beats the optimal single-voltage RC decoder whenever
+
+    (q_Mη_M) atanh(q_Mη_M) > 2bq_R/(1+q_R).
+
+For b = 0.14, q_R = 0.5 and q_M = 0.7, the RC capacity is at most approximately 0.090448, while η_M ≈ 0.432265 gives memory capacity approximately 0.091558. The corresponding rates are γ_R/r = 1 and γ_M/r = 7/3. This deliberately conservative certificate uses different finite rates, the same ideal mean work, and no numerical approximation to the RC posterior. It does not provide the particular finite memory rate that beats **all** RC rates; that existence result used compactness above.
+
+The strict comparison can be verified without relying on rounded roots. The series for F gives F(0.091) > 0.091 + 0.091²/3 > 7/75 = 2bq_R/(1+q_R), so the RC capacity is below 0.091. For x = 0.431², the same series gives F(x) ≤ x+x²/3+x³/[5(1−x)] < 0.2. Thus η_M > 0.431, and its capacity exceeds (0.7 × 0.431)² > 0.091.
+
 For every fixed h > 0, both scores tend to zero as γ → 0⁺ and have finite positive limits as γ → ∞. Let η∞ be the solution of η∞ atanh(η∞) = b. As γ → ∞, q = 1−r/γ+O(γ⁻²), while f_h = exp(−rh)[1+r/γ+O(γ⁻²)] up to an exponentially small term. The memory coupling has η = η∞ + [r b/(γF'(η∞))]+O(γ⁻²), where F(η)=η atanh(η) and F' > 0. Hence each score exceeds its own infinite-speed limit for sufficiently large finite γ. Continuity then implies that each has at least one finite positive global maximizer. This argument does not establish uniqueness or identify the maximizing rate.
 
 The conclusion assumes the same ideal work budget and allows arbitrarily large or small γ with no component, switching-rate, observation or control constraints. In particular the memory's mean flip rate can grow without bound as γ grows. It does not establish the optimum for an unrestricted nonlinear RC decoder or for a real device.

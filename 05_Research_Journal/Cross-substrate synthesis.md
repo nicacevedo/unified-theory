@@ -120,6 +120,8 @@ For the current target, allowing each ideal architecture all positive rates chan
 
 The current-target comparison now extends to an unrestricted nonlinear single-voltage decoder at **all** rates: a coupling and KL bound imply a uniform gap below the ideal binary-memory supremum at the same mean input-source-work budget. Some finite-rate memory therefore exceeds every RC design in this unrestricted-rate ideal family. This is a conditional model result, not a full-device comparison; its source, observation and control costs remain incomplete and prior art has not been exhausted.
 
+The same bound supplies an explicit finite-rate certificate for one RC rate and one memory rate at equal modeled work, even without numerically solving the RC posterior. It remains a sufficient condition, so failure of the certificate does not establish the reverse ordering.
+
 For a declared box of absolute component ranges, the comparison now derives the feasible coupling interval and restricted budget optimum. An explicitly hypothetical range excludes a previously considered ideal budget, illustrating dependence on design assumptions rather than establishing a device ranking.
 
 The target-correlation argument now gives a necessary output-switch-rate condition for any adapted stationary fair binary readout driven by the autonomous telegraph process. It is a task-dependent timing constraint, not an energy bound; a physical mechanism is needed to connect switching to work.
