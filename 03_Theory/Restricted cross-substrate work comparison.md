@@ -330,7 +330,15 @@ This rate increases strictly from zero to infinity as γ runs from 0⁺ to infin
 
 For the monotonicity check, put t(q) = qη(q)². Implicit differentiation of η atanh(η)=b/q gives 0 < t'(q) < η². Since J_M = rq(1−t)/[2(1−q)], its derivative has the sign of 1−t−q(1−q)t', which is greater than 1−q(2−q)η² > 0. Its limits follow from η → 1 as γ → 0⁺ and η → η∞ < 1 as γ → ∞.
 
-For r = 1 s⁻¹, W/θ = 0.14 s⁻¹ and J_max = 0.2 s⁻¹, solving the equations gives γ_J ≈ 0.45443 s⁻¹, η ≈ 0.61917 and current-target capacity ≈ 0.03743. This replaces the earlier unattained infinite-speed optimum with a finite optimum **only inside the specified ideal memory family**. It does not account for peak switching, controller work beyond the assigned signal term, readout, or physical component limits. The past-target optimum under both budgets is not characterized here.
+For r = 1 s⁻¹, W/θ = 0.14 s⁻¹ and J_max = 0.2 s⁻¹, solving the equations gives γ_J ≈ 0.45443 s⁻¹, η ≈ 0.61917 and current-target capacity ≈ 0.03743. This replaces the earlier unattained infinite-speed optimum with a finite optimum **only inside the specified ideal memory family**. It does not account for peak switching, controller work beyond the assigned signal term, readout, or physical component limits. The past-target case requires a separate analysis.
+
+For a fixed h > 0, a global maximum also exists on the feasible interval (0,γ_J]: the work-saturated score is continuous, tends to zero as γ → 0⁺, and is positive at feasible finite γ. An interior maximizer must satisfy
+
+    (∂f_h/∂γ)/f_h = br/[γ²η F'(η)],
+
+with F(η) = η atanh(η); this follows by differentiating η²f_h² while F(η)=b/q. The endpoint γ_J is another candidate. No uniqueness or closed-form optimum follows from this condition.
+
+For the same budgets and h = 3 s, the computed score at γ_J is about 0.02426. A feasible γ = 0.2 s⁻¹ has J_M ≈ 0.08965 s⁻¹ and score ≈ 0.02903. These numerical values indicate that the endpoint is not optimal for this past-target example, unlike for h = 0; therefore the maximum lies in the interior if the displayed inequalities are exact. This is a numerical comparison of candidates, not a certified error bound or a proof of a unique optimum.
 
 For a reproducible numerical check, run `python3 04_Experiments/delayed_benchmark.py`. It checks the response kernel against midpoint integration, the binary memory's current correlation against a four-state stationary master equation in exact rational arithmetic, and the two illustrative ordering reversals. The integration and logarithms use floating point; this checks the formulas, not the physical implementations or all parameter values.
 

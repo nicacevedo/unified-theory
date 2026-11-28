@@ -71,6 +71,8 @@ Within the idealized family that varies all positive response rates at a fixed m
 
 Adding a positive mean memory-switching budget produces a unique finite current-target optimum in the stated direct-memory family: its work-saturated switching rate rises strictly with response rate. This is not an optimum over architectures or an accounting of peak rates and full physical costs.
 
+For a past target under the same two budgets, a constrained optimum exists and any interior optimum satisfies an explicit derivative condition. A candidate comparison suggests the switching boundary is not optimal in one example; uniqueness and numerical certification remain open.
+
 For the current binary target, the comparison now also gives an analytic sufficient condition under which the binary memory's one-bit observation dominates the prescribed zero-threshold RC bit at equal ideal work. It does not order the full analog voltage or establish a complete-device advantage.
 
 In the opposite, unbounded ideal-work limit, the same current-target one-bit model gives a strict advantage to the RC sign. Thus at least one ordering reversal exists by continuity for fixed response and input rates. Neither the location nor uniqueness is established, and the limit omits the physical cost of the actual readout and controller.
