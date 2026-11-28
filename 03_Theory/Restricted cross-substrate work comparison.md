@@ -47,6 +47,8 @@ The equal-work relation extends to the [stationary sign-symmetric binary inputs]
 
 For the memory, the mean energy injected by input jumps is −θ atanh(η) times the mean of M dX; stationarity gives E[M dX]/dt = −E[X dM]/dt = −γη(1−q_X). For the RC element, use its ideal source current and independent thermal noise. Thus, if q_X < 1, equal modeled mean work again means s = η atanh(η), even when X is non-Markovian. This equality is specific to the assumed ideal coupling and energy assignment; it does not include the physical generation or readout of X.
 
+For these inputs and any target with nonzero covariance with Y, the equal-work affine RC score exceeds the memory score exactly when (1−q_Xη²)atanh(η) > η. The target-dependent covariance cancels. At zero covariance both affine scores are zero. This is a restricted information-and-work comparison; the binary-memory decoder is optimal for its one-bit state, but the RC's unrestricted decoder can differ.
+
 For the memory, the ideal-work boundary can be stated more explicitly. Treat (X,M) as a four-state jump model with E = −θ atanh(η)XM. Memory flips exchange heat with one bath and satisfy detailed balance at fixed X. For each symmetric X flip, assume an ideal, state-dependent pure-work channel supplies the change in E; the X-flip rate is r/2 in each direction and its associated bath heat is zero. This reproduces the stipulated one-way rates without claiming an actual actuator or chemical network has been built. The stationary probabilities are
 
     Pr(X=x,M=m) = [1+ηq xm]/4.

@@ -207,3 +207,17 @@ Under the stationary age distribution, the score for estimating X_{t+u} from **c
 Here the normalized MSE capacity again equals the variance of the optimal conditional mean because the target is a fair sign. The stationary run-age density, conditional on either sign, is (k/2) exp(−ka)(1+ka); integrating the conditional mean against it gives E[(1−kA_run)/(1+kA_run)] = 0 and the stated v. At ku = π/2, current sign alone has zero predictive capacity, while sign plus exact age has capacity v exp(−π) ≈ 0.008327.
 
 This compares **ideal information access**, not physical architectures: the age-aware system is supplied with more information, with no cost for detecting transitions or storing time. It demonstrates that the telegraph signal's future-prediction factor is not a general property of binary signals. No novelty or experimentally observed advantage is claimed.
+
+#### Applying the two matched devices to the four-phase input
+
+The four-phase signal also makes a direct, though still idealized, physical-model comparison possible. Its stationary autocorrelation is R_X(v) = exp(−k|v|)cos(kv). Drive the same RC and direct binary-memory filters used above, with device noise independent of the full input path and matched response rate γ. Write D = (γ+k)²+k². Their common signal factor and future-target covariance are
+
+    q_X = γ(γ+k)/D,
+    g_u = Cov(X_{t+u},Y_t)
+        = γ exp(−ku)[(γ+k)cos(ku)−k sin(ku)]/D.
+
+This follows by inserting R_X(u+s) into the filter convolution. Consequently the RC affine future-prediction score is g_u²/(q_X+1/s), and the memory's optimal single-bit score is η²g_u². At ku = π/2, the current input X_t by itself has zero predictive correlation with X_{t+u}, but g_u is nonzero: the filtered state carries information about past input that helps predict the future. The best affine decoder uses a **negative** coefficient at that horizon. Neither filter has been shown to recover the exact run age from the previous example.
+
+For γ = k = 1 s⁻¹, u = π/2 s, q_X = 0.4 and g_u = −exp(−π/2)/5. In the same ideal-work model as before, s = η atanh(η) matches mean source work. At η = 0.5, the work rate divided by θ is approximately 0.16479 s⁻¹, and the RC and memory scores are approximately 0.0004278 and 0.0004321. At η = 0.95, the matched work is approximately 1.0441θ per second and the scores are approximately 0.0017735 and 0.0015600. These are small scores for a specific oscillatory input and affine/current-bit task; they are not complete-device rankings, optimized over γ, or evidence of general superiority.
+
+Run `python3 04_Experiments/four_phase_prediction.py` to check the binary-memory results against an eight-state stationary generator. Stationary probabilities and the current covariance are computed in exact rational arithmetic; the future exponential and work logarithm use floating point. This is a model calculation, not a physical simulation or measurement.

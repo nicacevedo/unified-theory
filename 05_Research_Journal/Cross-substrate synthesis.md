@@ -107,4 +107,8 @@ The four-phase example now also quantifies the ideal predictive gain from knowin
 
 The matched-response benchmark now extends its affine task scores and ideal mean-work matching to stationary sign-symmetric binary inputs with finite jump activity, including non-Markov inputs. For fixed device parameters and input law, the affine ordering is the same for every input-derived target with nonzero correlation with the filtered signal. That invariance exposes a limitation of the restricted architecture, not a universal claim about task-independent suitability.
 
+The two matched devices have now been evaluated on the four-phase input for a future-prediction target. The filtered states can carry predictive information when current sign alone does not, with the sign of the optimal coefficient reversing at the selected horizon. The example uses ideal matched work and does not compare complete physical implementations.
+
+An independent eight-state stationary enumeration checks the four-phase memory's current covariance and selected future-prediction values. It does not establish the accuracy of a physical input or memory model.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
