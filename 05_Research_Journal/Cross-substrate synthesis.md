@@ -24,3 +24,7 @@ The information-rate sensory capacity of Hartich et al. is not the normalized MS
 2. Specify complete, comparable resource boundaries, including the signal source, control, observation, memory and reuse. Until then, report restricted work terms separately and avoid device rankings.
 3. Analyze whether an abstraction preserves the achievable loss–resource region under a precisely declared class of compositions. Compare closely with existing stochastic abstraction and co-design work before proposing a research gap.
 4. If continuing the memory example, investigate task horizon or a channel-resolved autonomous realization only when it resolves a specific general comparison; avoid an open-ended expansion of circuit or biochemical details.
+
+## Follow-up: behavior and resource abstractions
+
+The [joint behavior–resource note](../03_Theory/Joint%20behavior%20resource%20abstraction.md) specifies a one-step interface and shows what exact equality or total-variation closeness of its joint output–cost law preserves under a common downstream kernel. It also demonstrates why unbounded costs and resource–outcome dependence cannot be ignored. This is a restricted probability baseline, not a new compositional result or an assertion that existing frameworks cannot represent the same properties.
