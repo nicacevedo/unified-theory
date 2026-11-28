@@ -118,6 +118,16 @@ With an ideal zero-mean input voltage source and thermal noise independent of X,
 
 For an illustrative—not datasheet-derived—choice C_in = C = 1 pF, with R, A, r and T fixed at the earlier η = 0.5 example, γ falls from 1 to 0.5 s⁻¹. The ideal current-target affine score changes from approximately 0.06037 to 0.05159, while the modeled input-source work rate rises from about 0.13733θ/s to 0.18310θ/s. These changes arise before comparator decoding. They are predictions of the stipulated loading circuit, not measurements of the selected part. If the datasheet's nominal 30 pA bias were naively treated as constant through 1 TΩ, RI_b would be 30 V, outside the example's low-voltage operating range; that inconsistency is a reason not to extrapolate the constant-current model, not a prediction that the actual input voltage becomes 30 V.
 
+For energy accounting in this **constant-current model**, let the physical source be U = U₀+AX relative to ground. At stationarity, E[V] = U₀−RI_b. Define positive P_U as power delivered by the voltage source, positive P_load as power transferred from the node into the current sink, and positive Q̇ as heat transferred from the modeled resistor to its bath. The expected first-law balance gives
+
+    P_U    = U₀I_b + [A²/R](1−q_eff),
+    P_load = I_b(U₀−RI_b),
+    Q̇      = P_U−P_load = [A²/R](1−q_eff)+RI_b².
+
+The thermal-noise contribution is included in the net heat via the stochastic first law; it is not obtained by squaring a white-noise current. The identities assume the stated constant current, independent thermal noise and stationary state. P_load is a **signed interface transfer**, not necessarily dissipation: the sink and its supply are outside this boundary, and its power can be negative. Adding an independently modeled readout-supply cost without accounting for this interface could double-count energy.
+
+For example, use the original C_T = 1 pF parameters, U₀ = 0.9 V and a *hypothetical* I_b = 10 aA, not a datasheet value. The DC source contribution U₀I_b is 9 × 10⁻¹⁸ W, far above the 5.69 × 10⁻²² W ideal signal-work term, but most is transferred across the load interface in this model rather than dissipated in the resistor. This illustrates why a source term, an interface transfer and total implementation dissipation must be distinguished; it does not predict an actual comparator's current, loading or power.
+
 This example shows why an ideal source-work frontier alone does not determine a practical design ranking. It does not establish which architecture is more efficient after **both** systems' readout and control costs are modeled.
 
 #### A physical scale ambiguity in the ideal RC frontier
