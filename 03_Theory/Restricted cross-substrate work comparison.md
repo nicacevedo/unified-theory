@@ -25,3 +25,35 @@ For the molecular family, the corresponding optimum over N is given in the drive
 ## What this does and does not say
 
 Each work–accuracy curve follows from different fixed design choices. Varying R instead of C in the RC circuit changes D; varying molecular rates instead of N changes response, sensitivity, noise and work together. Finite allowed component ranges, readout noise and other control mechanisms also change the feasible sets. A genuine physical comparison needs explicit costs and constraints for signal coupling, observation, control, initialization and any changes of design, as well as a justified common task and parameter ranges. These are not provided by the present model.
+
+## Delayed binary task: a matched ideal-work comparison
+
+The [delayed-input benchmark](Shared%20temporal%20estimation%20baseline.md#common-delayed-binary-input-benchmark) supplies a more directly matched task. It uses the same stationary X ∈ {−1,+1}, switching rate λ = r/2, target X_{t−h}, current-state observation and affine decoder for the RC element and the direct binary memory. Fix the common response rate γ, bath temperature T > 0, input rate r and horizon h. Write θ = k_B T and q = γ/(γ+r).
+
+For the binary memory, assign energy E(M,X) = −θ atanh(η) MX with 0 < η < 1. At each fixed X the specified memory flip rates satisfy detailed balance for this energy. If changes in X are imposed by an ideal external controller, the work on the memory at an X flip is the energy change. Its stationary mean signal-work rate is
+
+    P_M/θ = r q η atanh(η).
+
+For the electrical source V_in = AX, γ = 1/(RC), and s = A²C/θ > 0, the corresponding mean signed source-work rate is
+
+    P_RC/θ = r q s.
+
+The memory formula uses E[MX] = ηq and the input flip rate r/2; the electrical formula follows from E[X V] = Aq. Both are mean work rates delivered into their declared elements. Signal generation, external controller operation, readout, decoding, initialization and reuse remain outside both boundaries. Equal reported rates therefore do not establish equal full-system costs, and the physical input interfaces still differ.
+
+At a positive ideal work-rate budget W, let w = W/θ. Restrict the RC design to varying s and the memory design to varying η, with γ,r,T,h fixed. Both affine scores increase monotonically with their respective design parameter. Thus their restricted budget optima use
+
+    s = w/(rq),       η atanh(η) = w/(rq),
+
+where the latter has one solution η ∈ (0,1). Their optimal normalized errors are 1−C_RC(h) and 1−C_M(h), using the formulas in the shared baseline. These curves are conditional achievable frontiers for these two specified families, not global Pareto frontiers over physical hardware.
+
+For example, choose γ = r = 1, h = 0 and work in units where θ = 1 and the unit of time is fixed. Then q = f₀ = 1/2. At equal work 0.137326536 per unit time, η = 0.5 and s = η atanh η; the optimal affine capacities are approximately 0.060373 for RC and 0.062500 for memory. At equal work 0.870095891, η = 0.95 and the corresponding capacities are approximately 0.232634 for RC and 0.225625 for memory. These are model-conditional reversals for the **affine** comparison, not rankings of complete devices. The memory's single-bit decoder is also Bayes optimal; an unrestricted RC decoder could do better than the affine RC score.
+
+At fixed γ,r and equal work, the common f_h² factor cancels in the ordering for any finite h. The RC affine score is higher exactly when
+
+    (1−qη²) atanh(η) > η.
+
+Different task horizons can still change the preferred response rate if γ is also optimized; that is a separate design problem. This comparison fixes γ and is not evidence of a general horizon-independent ranking.
+
+### What the abstraction results do and do not certify
+
+The examples compare specific task losses and explicitly modeled mean work. They do not supply a common, close joint behavior–resource law or a matched family of all protocols, so the repository's total-variation and achievable-region guarantees cannot be invoked to certify the entire physical comparison. Moreover, the continuous voltage and binary output laws are mutually singular at positive temperature. A physical uncertainty analysis would need justified bounds on task loss and work for each implementation and a policy correspondence; no arbitrary numerical error bars are assumed here.
