@@ -118,6 +118,8 @@ At a fixed positive modeled work rate, the same restricted comparison has exactl
 
 For the current target, allowing each ideal architecture all positive rates changes that question: the binary-memory capacity supremum strictly exceeds the affine-RC supremum at every positive budget. Neither supremum is attained at a finite rate, so this does not establish a practical design winner; speed, switching and decoding constraints matter.
 
+An unrestricted nonlinear voltage decoder is also strictly worse than binary memory in the common infinite-speed current-target limit. The proof uses a convex function of the squared posterior mean; it compares limits only and does not resolve the best nonlinear RC design at finite rate.
+
 For a declared box of absolute component ranges, the comparison now derives the feasible coupling interval and restricted budget optimum. An explicitly hypothetical range excludes a previously considered ideal budget, illustrating dependence on design assumptions rather than establishing a device ranking.
 
 The target-correlation argument now gives a necessary output-switch-rate condition for any adapted stationary fair binary readout driven by the autonomous telegraph process. It is a task-dependent timing constraint, not an energy bound; a physical mechanism is needed to connect switching to work.
