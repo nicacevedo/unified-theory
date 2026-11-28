@@ -409,6 +409,31 @@ def main():
     assert abs(asymmetric['signal_work']-expected_work) < 1e-12
     print('Asymmetric signed-posterior construction verified.')
 
+    # Same one-time law and mean budgets, but different delayed correlations.
+    delayed_scores = []
+    for bit_gamma, bit_eta in ((1.0, .5), (3.0, 1/3)):
+        bit = binary_memory(bit_gamma, bit_eta, r=1.0)
+        bit_q = bit_gamma/(bit_gamma+1)
+        assert abs(bit_eta*bit_q-.25) < 1e-12
+        ring_activity, extra_work = 2-bit['activity'], .2-bit['signal_work']
+        lo, hi = 0.0, 1-1e-15
+        for _ in range(100):
+            t = (lo+hi)/2
+            if 2*ring_activity*t*math.atanh(t) < extra_work:
+                lo = t
+            else:
+                hi = t
+        t = (lo+hi)/2
+        assert abs(bit['activity']+ring_activity-2) < 1e-12
+        assert abs(bit['signal_work']+2*ring_activity*t*math.atanh(t)-.2) < 1e-12
+        f = (1.5/math.e if bit_gamma == 1 else
+             bit_gamma*((math.exp(-1)-math.exp(-bit_gamma))/(bit_gamma-1)
+                        +math.exp(-bit_gamma)/(bit_gamma+1)))
+        delayed_scores.append((bit_eta*f)**2)
+    assert abs(delayed_scores[0]-.07612609682) < 1e-10
+    assert abs(delayed_scores[1]-.02940983310) < 1e-10
+    print(f'Matched one-time bit-and-ring models: delayed capacities={delayed_scores}')
+
     # Unequal signal-switching rates and a non-fair prior: solve the full
     # four-state generator independently of the posterior-law calculation.
     lam_pos, lam_neg = .3, .7
