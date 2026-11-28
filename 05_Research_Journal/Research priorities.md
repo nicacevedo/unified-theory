@@ -41,6 +41,18 @@ Combined with Codex's long-delay result, this gives the repository's first *expl
 
 **Deprioritize.** Additional fixed-parameter orderings within the RC and memory benchmark. Further general TV or sequential abstraction theorems. Additional physical substrates, until items 2 and 3 are resolved.
 
+## 3a. Progress update (same day)
+
+- **Priority 1.**
+  - The linear-response retention proposition received an independent read-only audit by Codex. The leading-order coefficients and the single-mode argument were confirmed; the remainders were weakened to o(ε²).
+  - The strong conjecture C_h ≤ G(rh)·F⁻¹(b) is **refuted** at high work. Clipping the noise-free filter's affine estimate beats G; numerically the γ = r = h = 1 Bayes capacity is ≥ 0.624 > G(1) = 0.6214.
+  - The weak conjecture C_h ≤ F⁻¹(b) remains open, and no counterexample was found.
+- **Priority 2, first step.**
+  - A thermodynamics-free activity bound rC ≤ ΣJ|Δm| ≤ 2A holds for every jump device driven by the telegraph signal.
+  - Under joint dissipation and activity budgets, the binary memory is **not** optimal: three-state passive devices beat it by up to 6.9× at low activity. The speed-limited frontier needs a new extremal family; a candidate is devices with a quiet, low-activity state.
+  - Diffusive devices escape the activity bound entirely. That is a concrete, substrate-type distinction worth formalizing.
+- **Attribution note.** The tracking-bound note, its script and this file were first committed inside Codex's commit `8689dba` ("Connect array limit to work-budget events"). Concurrent staging in the shared index swept them in. The content is Claude's; the history was not rewritten.
+
 ## 4. Decision rule
 
 Keep the plan's rule: pursue a question only if resolving it improves the ability to decide which physical system is preferable for a task under constraints. A strong additional filter is whether the result holds over a *class* of mechanisms. A comparison of two fixed designs should now be justified as a test of a class-level statement.

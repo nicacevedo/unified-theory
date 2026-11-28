@@ -126,7 +126,7 @@ Why the RC learns faster at γ = r is a numerical observation, not a derivation.
 
 The proof needs the current target. For a strictly past target X_{t−h}, a device can be more accurate than it is for the present: the γ = r memory has f_{1/2} = e^{−1/2} > f₀ = 1/2. "Past information ≤ present information" is therefore false and cannot be used.
 
-### Proposition (passive devices, linear response; derived here, not yet audited)
+### Proposition (passive devices, linear response; derived here, leading order independently checked)
 
 **Setup.**
 
@@ -163,23 +163,48 @@ The proof needs the current target. For a strictly past target X_{t−h}, a devi
 - **Cost of retention.** G(u) ∼ 2/(e·u) as u = rh → ∞; numerically the ratio is 1.057 at u = 10 and 1.005 at u = 100. At weak coupling, retaining a target h in the past therefore costs W ≳ (e/2)θr²h·C_h. The cost grows linearly with horizon, not exponentially.
 - **Scope.** The proposition is a leading-order statement for each fixed device. It is not uniform in device size and does not cover driven devices (w ≠ 0). Non-normal driven generators can have oscillatory response kernels, and whether those can beat G is open.
 
-### Conjecture (all couplings)
+### Conjectures for all couplings
 
-**C_h ≤ G(rh)·F⁻¹(b)** for every passive device and every h ≥ 0. At h = 0 this is the theorem; at weak coupling it is the proposition. The evidence:
+**Refuted (revision of 28 November).** The earlier strong conjecture C_h ≤ G(rh)·F⁻¹(b) fails at high work.
 
-- For the direct memory, over γ/r ∈ [10⁻³,10³], η ∈ (0,1) and rh ∈ {0.25, 0.5, 1, 2, 4}, the largest value of C_M(h)/[G·F⁻¹(b)] is 0.99994. It occurs at weak coupling.
-- The weaker statement C_h ≤ F⁻¹(b) held in 800 random generic and chain devices.
+- *Argument.* This is the second read-only Codex audit's argument. At rh = 1 and the optimizing γ, the affine coefficient of the noise-free filter Y is f_h/q ≈ 1.189 > 1. Y has positive probability arbitrarily close to ±1, so clipping the affine estimate strictly lowers the squared error. The unrestricted noise-free capacity therefore exceeds G.
+- *Numerical check, γ = r = h = 1, not optimized over γ.* The repository's finite-volume joint law (`rc_bayes_delayed.py`) gives noise-free Bayes capacities 0.6163, 0.6205, 0.6230 and 0.6243 at 100, 200, 400 and 800 cells, still rising. The exact affine value is 0.6090, and G(1) = 0.6214.
+- *Consequence.* An RC element with large s, or a passive bit array approximating it, therefore exceeds G·F⁻¹(b) < G at large b. A quantitative finite-state counterexample has not been written out. The numbers are uncertified.
+
+**Still open.** **C_h ≤ F⁻¹(b)** for every passive device and every h ≥ 0. It is not affected by the clipping argument, and it held in:
+
+- the direct-memory grid γ/r ∈ [10⁻³,10³], η ∈ (0,1), rh ≤ 10 (largest ratio 0.999, at h = 0);
+- 800 random generic and chain devices;
+- the strong-coupling random passive devices in `tracking_bound.py`.
+
+What the *high-work* retention frontier is remains open.
+
+## An activity constraint is different
+
+Finite-rate devices motivate a second, kinetic resource. Let A be a jump device's mean total jump rate. Write ΔJ for the stationary jump fluxes and Δm for the change in posterior mean across each jump. The signal is exogenous and Markov, so E[X_t | past at t−H] = e^{−rH}X_{t−H}, and
+
+    C(1 − e^{−rH}) = E[X_t (m(Z_t) − m(Z_{t−H}))] ≤ H Σ_jumps J·|Δm| ≤ 2AH.
+
+Letting H → 0⁺ gives **rC ≤ Σ J|Δm| ≤ 2A**. This holds for any stationary jump device driven by the autonomous telegraph, with no thermodynamic assumption. It extends the repository's [binary-readout switching bound](Restricted%20cross-substrate%20work%20comparison.md#stronger-bound-using-stationarity) to multi-state devices and to the posterior itself. It is tight for the idealized B_t = X_t, where C = 1 and A = r/2. It gives nothing for diffusions, whose jump activity is unbounded. Activity limits therefore separate jump-like from diffusive substrates in a way that dissipation limits do not.
+
+**Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
+
+- Compare 400 random passive devices of 2–5 states with the best direct-memory design meeting both budgets (b and A), searched over a γ grid.
+- A three-state device exceeded that memory optimum by a factor of up to 6.9 at low activity (b ≈ 0.0063, A ≈ 0.030); driven devices did so by up to 37.
+- The memory flips at rate at least γ(1−η²q)/2 even when it carries little information. Devices with a quiet state can spend fewer jumps per unit of capacity.
+
+The speed-limited frontier therefore needs a different extremal family. This used scratch scripts, not the repository check.
 
 ## Two regimes: what decides between analog and binary states
 
-Combining the theorem, the proposition and the existing benchmark formulas:
+Combining the theorem, the proposition and the existing benchmark formulas, for these ideal benchmarks:
 
-- **Low work (linear response).** Both benchmark devices are single-mode filters. They reach the same frontier G(rh)·b at their best rate, since C/b → f_h²/q for each. The physical substrate does not matter to leading order; only the relaxation rate does.
-- **Present or near-future targets, beyond linear response.** Saturating states have no confidence dispersion. The fast binary memory reaches the class frontier F⁻¹(b), and every RC design is strictly below it.
-- **Long-horizon targets at high work.** A single bit cannot exploit large work: its capacity is at most f_h², and f_h² = O(1/(rh)²) over all rates; see Codex's [long-delay comparison](Restricted%20cross-substrate%20work%20comparison.md#a-delayed-task-reverses-the-ideal-family-comparison). The affine RC score f_h²/(q+1/s) tends to f_h²/q as s → ∞. At γ*(h) it therefore approaches G(rh), which is the conjectured all-coupling frontier at b → ∞. Example at rh = 10: RC scores 0.0389, 0.0707, 0.0770 and 0.0777 at b = 1, 10, 100 and 1000, against G = 0.0778.
-- **Arrays.** An array of N weakly coupled bits converges to the RC observation, as shown in the [array comparison](Restricted%20cross-substrate%20work%20comparison.md#an-array-of-binary-memories-approaches-the-rc-observation). Aggregation turns constant per-bit confidence into graded, dispersed confidence.
+- **Low work (linear response).** Both benchmark devices are single-mode filters. They have the same leading-order frontier G(rh)·b at their best rate, since C/b → f_h²/q for each. To this order, the relaxation rate decides, not the state geometry.
+- **Present or near-future targets, beyond linear response.** Saturating states have no confidence dispersion. The fast binary memory approaches the class frontier F⁻¹(b), and every RC design is strictly below it.
+- **Long-horizon targets at high work.** A single direct bit cannot exploit large work. Its capacity is at most f_h², and f_h² = O(1/(rh)²) over all rates; see Codex's [long-delay comparison](Restricted%20cross-substrate%20work%20comparison.md#a-delayed-task-reverses-the-ideal-family-comparison). An ideal RC element at the optimizing rate has affine score f_h²/(q+1/s), which tends to G(rh) as s → ∞, and its unrestricted score is higher. Example at rh = 10: affine RC scores 0.0389, 0.0707, 0.0770 and 0.0777 at b = 1, 10, 100 and 1000, against G = 0.0778. The proven comparison is that an ideal RC element outperforms every *single direct bit* at sufficiently long horizons and specified work.
+- **Arrays.** An array of N weakly coupled bits converges to the RC observation in affine score and in distribution ([array comparison](Restricted%20cross-substrate%20work%20comparison.md#an-array-of-binary-memories-approaches-the-rc-observation)). Aggregation turns constant per-bit confidence into graded, dispersed confidence.
 
-So in this class the preferred state geometry depends on the task. Saturating states are best for tracking the present because there is no Jensen loss. Graded states are better for long-horizon retention at high work because they do not saturate. Both statements are conditional on the model class, ideal readout and the modeled work boundary.
+Within these ideal benchmarks the favored state geometry depends on the task. Saturating states are favored for tracking the present, because they have no Jensen loss. A graded RC observation beats every single direct bit for long-horizon retention at high work, because it does not saturate. Neither statement is a claim about all analog or all digital substrates.
 
 ## Relationship to prior work
 

@@ -72,10 +72,19 @@ def analyse(E, rate, work, r, theta=1.0):
                 sigma_Z += J * math.log(p[idx(x, z)] * rate[x][z][zp]
                                         / (p[idx(x, zp)] * rate[x][zp][z]))
     m = [(p[idx(0, z)] - p[idx(1, z)]) / pz[z] for z in range(n)]
+    activity = weighted_activity = 0.0
+    for x in range(2):
+        for z in range(n):
+            for zp in range(n):
+                if zp != z:
+                    J = p[idx(x, z)] * rate[x][z][zp]
+                    activity += J
+                    weighted_activity += J * abs(m[zp] - m[z])
     learning = r * sum(pz[z] * m[z] * math.atanh(m[z]) for z in range(n))
     C = sum(pz[z] * m[z] ** 2 for z in range(n))
     return dict(signal_work=signal_work, extra_work=extra_work, heat=heat,
-                info_flow=info_flow, learning=learning, sigma_Z=sigma_Z, C=C, theta=theta, r=r)
+                info_flow=info_flow, learning=learning, sigma_Z=sigma_Z, C=C, theta=theta, r=r,
+                activity=activity, weighted_activity=weighted_activity)
 
 
 def check_chain(res, tol=1e-9):
@@ -85,6 +94,8 @@ def check_chain(res, tol=1e-9):
     lhs = res['heat'] / res['theta']
     assert abs(lhs - res['learning'] - res['sigma_Z']) < 1e-8 * max(1.0, lhs), "decomposition"
     assert res['sigma_Z'] >= -tol and res['learning'] >= res['r'] * F(res['C']) - tol, "chain"
+    # Kinetic bound (no thermodynamics): r C <= sum J |Delta m| <= 2 A.
+    assert res['r'] * res['C'] <= res['weighted_activity'] + tol <= 2 * res['activity'] + 2 * tol, "activity"
     return res['r'] * F(res['C']) / lhs if lhs > 1e-12 else 0.0
 
 
@@ -250,7 +261,7 @@ def past_target_checks(seed=3, trials=60):
 
 def main():
     best = random_devices()
-    print(f"2000 random devices (half with extra work channels): chain holds; "
+    print(f"2000 random devices (half with extra work channels): chain and activity bound hold; "
           f"max tracking efficiency r F(C)/(Qdot/theta) = {best:.6f}")
 
     for gamma, eta in ((1, .5), (1, .95), (100, .5), (1e4, .5)):
