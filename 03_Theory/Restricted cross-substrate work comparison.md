@@ -111,6 +111,21 @@ A fixed physical readout generally breaks the equivalence. A comparator's thresh
 
 Therefore the ideal loss–source-work frontier alone cannot determine the effect of a fixed readout or the complete implementation cost. A physical comparison must constrain absolute voltage, capacitance, resistance and readout interfaces in addition to the dimensionless s and response rate; it must also justify the circuit model within those ranges.
 
+#### Adding explicit component constraints
+
+One can see how those constraints change feasibility without claiming a particular commercial implementation. At fixed γ and θ, suppose a design family **stipulates** independent positive ranges A ∈ [A_min,A_max], C ∈ [C_min,C_max] and R ∈ [R_min,R_max], with γ = 1/(RC). The capacitance must lie in
+
+    C_L = max(C_min, 1/(γR_max)),
+    C_U = min(C_max, 1/(γR_min)).
+
+If C_L > C_U, no design in this family has the specified response rate. Otherwise the achievable dimensionless coupling s = A²C/θ is the full interval
+
+    s_L = A_min² C_L/θ,     s_U = A_max² C_U/θ.
+
+The interval follows because the admissible rectangle in (A,C) is connected and s is continuous and increasing in both variables. With an ideal-source mean work-rate budget W and w = W/θ, a design is feasible if min(s_U,w/(rq)) ≥ s_L. The best affine score in this restricted family is obtained at s = min(s_U,w/(rq)); its score remains f_h²/(q+1/s). These expressions impose component constraints but still exclude loading, input generation, observation and control costs.
+
+For a scale example, take γ = r = 1 s⁻¹, T = 300 K, A_min = 1 mV, C_min = 1 pF, C_max = 1 nF, R_min = 1 GΩ and R_max = 1 TΩ. These are **hypothetical design constraints**, not limits inferred from a datasheet. They give s_L ≈ 241 and a minimum ideal-source rate w ≈ 121 s⁻¹. The prior η = 0.5 equal-work budget has w ≈ 0.137 s⁻¹, so no RC design in this particular constrained family is feasible at that budget. This does not show that the physical RC technology is generally infeasible, that the binary alternative satisfies comparable constraints, or that the selected amplitude is sufficient for a real comparator.
+
 An idealized *static* offset already changes the one-bit task. Let B = 1{V > b}, let Z ∈ {−1,+1} be fair, and define u = Pr(B=1 | Z=+1), v = Pr(B=1 | Z=−1), and p = (u+v)/2. For 0 < p < 1, the optimal current-bit squared-error capacity is
 
     C_bit = (u−v)²/[4p(1−p)].
