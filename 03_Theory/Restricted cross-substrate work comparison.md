@@ -128,6 +128,15 @@ The thermal-noise contribution is included in the net heat via the stochastic fi
 
 For example, use the original C_T = 1 pF parameters, U₀ = 0.9 V and a *hypothetical* I_b = 10 aA, not a datasheet value. The DC source contribution U₀I_b is 9 × 10⁻¹⁸ W, far above the 5.69 × 10⁻²² W ideal signal-work term, but most is transferred across the load interface in this model rather than dissipated in the resistor. This illustrates why a source term, an interface transfer and total implementation dissipation must be distinguished; it does not predict an actual comparator's current, loading or power.
 
+The added capacitance also has a non-monotone effect on current-target accuracy. Hold R, A, r, θ and the input law fixed, with r,A,θ > 0, and vary C_T ≥ C; assume ideal affine observation of the shifted node voltage and no readout cost. Write α = A²/θ and β = rR. Then q_eff = 1/(1+βC_T), and the normalized affine capacity and signal-source power are
+
+    C_aff(C_T) = αC_T / [(1+βC_T)(1+(α+β)C_T)],
+    P_signal(C_T) = (A²/R) βC_T/(1+βC_T).
+
+Differentiation shows that capacity rises up to C_T* = 1/√[β(α+β)] and falls afterward, whereas signal-source power strictly rises. Thus, within this specific one-parameter family, values C_T > max(C,C_T*) are dominated by max(C,C_T*): they use more modeled signal work and have worse affine accuracy. When C < C_T*, added capacitance can improve accuracy but requires more modeled signal work. This is a restricted family comparison, not an optimum over circuits or over physical readout implementations. The fixed bias-current model adds U₀I_b to source power, independent of C_T, and does not change that conclusion under the same boundary.
+
+For R = 1 TΩ, r = 1 s⁻¹, T = 300 K and A = 33.7283 μV, C_T* ≈ 0.886 pF. Hypothetically starting with C = 0.2 pF, increasing total capacitance to this value raises affine capacity from 0.03648 to 0.06059 and signal-source power from 0.04578θ/s to 0.12901θ/s. Starting instead with C = 1 pF, every positive addition lowers capacity and raises that power. The example varies the circuit's dynamics and fluctuation scale along with the capacitance; it is not an estimate of a particular comparator.
+
 This example shows why an ideal source-work frontier alone does not determine a practical design ranking. It does not establish which architecture is more efficient after **both** systems' readout and control costs are modeled.
 
 #### A physical scale ambiguity in the ideal RC frontier

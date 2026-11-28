@@ -108,6 +108,8 @@ An illustrative capacitive and constant-current loading model now shows how a re
 
 For that model, the stationary energy balance now separates input-source work, signed load-interface transfer and resistor-bath heat. A hypothetical DC-bias example shows why the source term cannot simply be identified with total dissipation or added to a separate readout cost without checking for double counting.
 
+For fixed resistance and signal amplitude, added ideal input capacitance can initially improve current-target affine accuracy by reducing thermal voltage noise, but eventually worsens it by slowing the circuit. The exact optimum and the signal-work trade-off are derived for this restricted family; neither applies automatically to an optimized complete readout.
+
 For a declared box of absolute component ranges, the comparison now derives the feasible coupling interval and restricted budget optimum. An explicitly hypothetical range excludes a previously considered ideal budget, illustrating dependence on design assumptions rather than establishing a device ranking.
 
 The target-correlation argument now gives a necessary output-switch-rate condition for any adapted stationary fair binary readout driven by the autonomous telegraph process. It is a task-dependent timing constraint, not an energy bound; a physical mechanism is needed to connect switching to work.
