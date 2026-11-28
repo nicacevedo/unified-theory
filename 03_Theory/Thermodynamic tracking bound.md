@@ -456,6 +456,13 @@ For the lower bound, replace any device output by its chosen optimal action or a
 
 The nonreversible three-state example in `markov_posterior_forest.py` independently evaluates this action-mass objective, verifies it against constructed physical work, and checks a convex mixture. Those numerical checks do not establish the optimization or the general proof.
 
+The formulation also constrains the **shape of ideal trade-offs**. On A>0, g_A(v) is the perspective A h(v/A) of the convex nondecreasing function h(t)=t atanh(t/2), extended by +∞ outside 0≤t<2. Therefore g_A(V(u)) is jointly convex in u and A. Partial minimization shows that W*(R,A), as an extended-value function, is jointly convex and nonincreasing in the allowed loss R and activity A. Likewise, the infimum of loss under work and activity budgets is jointly convex and nonincreasing in those budgets, on its feasible domain. The same statement holds with a vector of allowed losses. For example, for 0≤s≤1,
+
+    W*(sR₁+(1−s)R₂, sA₁+(1−s)A₂)
+        ≤ sW*(R₁,A₁) + (1−s)W*(R₂,A₂).
+
+This is an ideal design benchmark: the optimization can select different rates and passive architectures, and its resource boundary excludes the physical costs already listed. It does not assert convexity for a restricted topology, discrete component choices, or complete implementation costs. Boundary points may be infima rather than attainable devices; A=0 uses the separate convention above.
+
 The repository check `python3 04_Experiments/tracking_bound.py` independently solves six-state joint generators with a nonreversible three-state signal: first for a passive binary device, then for a device constructed to saturate the bound for a prescribed posterior ensemble. It checks both driven and passive energy assignments for the latter rates. `python3 04_Experiments/markov_posterior_forest.py` additionally checks passive forests, reversible bridges and a cyclic compatibility graph. These floating-point examples check the implementation and the nonreversible case; they are not a substitute for the derivation.
 
 #### A family connecting the two losses
