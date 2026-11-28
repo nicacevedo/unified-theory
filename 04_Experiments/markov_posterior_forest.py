@@ -256,5 +256,50 @@ def main():
     print('Cyclic passive compatibility graph saturates the bound.')
 
 
+def symmetric_classifier_check():
+    d, k, advantage, budget = 3, .7, .4, 1.2
+    Q = [[k if x != y else -(d-1)*k for y in range(d)] for x in range(d)]
+    mass = [[(1-advantage)/(d*d)+(advantage/d if x == a else 0)
+             for a in range(d)] for x in range(d)]
+    V = 2*k*(d-1)*advantage
+    z = V/(2*budget)
+    div = [[sum(mass[y][a]*Q[y][x] for y in range(d))
+            for a in range(d)] for x in range(d)]
+    energy = [[-math.log(mass[x][a])+math.atanh(z)*(1 if div[x][a] > 0 else -1)
+               for a in range(d)] for x in range(d)]
+    rate = [[[0.0]*d for _ in range(d)] for _ in range(d)]
+    for x in range(d):
+        for a in range(d):
+            if a == x:
+                continue
+            current = div[x][a]
+            rate[x][a][x] = current*(1/z+1)/(2*mass[x][a])
+            rate[x][x][a] = current*(1/z-1)/(2*mass[x][x])
+    idx = lambda x, a: d*x+a
+    joint = [[0.0]*(d*d) for _ in range(d*d)]
+    for x in range(d):
+        for a in range(d):
+            for y in range(d):
+                if x != y:
+                    joint[idx(x,a)][idx(y,a)] = Q[x][y]
+            for b in range(d):
+                if a != b:
+                    joint[idx(x,a)][idx(x,b)] = rate[x][a][b]
+    for i, row in enumerate(joint):
+        row[i] = -sum(row)
+    distribution = stationary(joint)
+    assert max(abs(distribution[idx(x,a)]-mass[x][a])
+               for x in range(d) for a in range(d)) < 1e-12
+    measured_A = sum(mass[x][a]*rate[x][a][b]
+                     for x in range(d) for a in range(d) for b in range(d) if a != b)
+    work = sum(mass[x][a]*Q[x][y]*(energy[y][a]-energy[x][a])
+               for x in range(d) for y in range(d) for a in range(d) if x != y)
+    expected = (k*(d-1)*advantage*math.log((1+(d-1)*advantage)/(1-advantage))
+                + V*math.atanh(z))
+    assert abs(measured_A-budget) < 1e-12 and abs(work-expected) < 1e-12
+    print('Three-state symmetric classifier realizes the exact work–activity frontier.')
+
+
 if __name__ == '__main__':
     main()
+    symmetric_classifier_check()

@@ -479,6 +479,25 @@ Then 0<A_min(R)<∞, and a finite-work device in the declared model can meet los
 
 If R≥R_prior, a constant action works with zero work and activity. If R<R_perf, no decision rule can meet the target. At R=R_perf, finite work is possible exactly when one action is optimal for every signal state, in which case R_perf=R_prior and a constant action already suffices. Otherwise perfect loss requires a boundary posterior and is unattainable at finite work. These threshold statements rely on finite actions and losses, finite device rates, and the same stationary autonomous input and ideal resource boundary.
 
+#### Closed-form multi-state classification frontier
+
+For an explicit multi-state benchmark, let the input have d≥2 states, uniform stationary distribution, and transition rate k>0 from each state to every other state. Classify the current state using zero–one loss. Define the normalized accuracy advantage t∈[0,1] by
+
+    R = (d−1)(1−t)/d.
+
+For 0<t<1 and activity budget A>k(d−1)t, the exact minimum modeled work is attained by a finite-rate passive irreducible device and equals
+
+    W*(R,A)/θ = k(d−1)t log[(1+(d−1)t)/(1−t)]
+                   + 2k(d−1)t atanh[k(d−1)t/A].
+
+At t=0 a constant action has zero work and activity. For positive t, finite work is impossible when A≤k(d−1)t; perfect classification t=1 also requires infinite work. The formula also applies to an allowed error R: any better accuracy requires a larger t and strictly more work at fixed A.
+
+To see optimality, jointly permute input and action labels and average the action-mass matrix over all permutations. The prior, generator and classification loss are unchanged, while convexity cannot increase the objective. The resulting channel is uₓₐ=(1−t)/d²+t 1{x=a}/d. Its signal dissipation is the logarithmic term above and V=2k(d−1)t; substituting in the general frontier gives the expression. Its compatibility graph is complete for 0<t<1, so the passive construction attains it irreducibly. This extends the fair binary formula within the same ideal boundary, without asserting novelty or a universal implementation cost.
+
+Consequently the best limiting error at activity A, as work grows, is max{0,(d−1)/d−A/(dk)}. For 0<A<k(d−1), reaching this limiting error requires unbounded work; zero error also remains unattainable at finite work. At A=0 the constant-action baseline is attained. For d=2 the signal correlation decay rate is r=2k, recovering max{0,1/2−A/r}.
+
+`markov_posterior_forest.py` constructs and solves a three-state passive example and checks its stationary law, activity and work against the formula. This finite numerical example complements the symmetry argument; it is not empirical hardware validation.
+
 The repository check `python3 04_Experiments/tracking_bound.py` independently solves six-state joint generators with a nonreversible three-state signal: first for a passive binary device, then for a device constructed to saturate the bound for a prescribed posterior ensemble. It checks both driven and passive energy assignments for the latter rates. `python3 04_Experiments/markov_posterior_forest.py` additionally checks passive forests, reversible bridges and a cyclic compatibility graph. These floating-point examples check the implementation and the nonreversible case; they are not a substitute for the derivation.
 
 #### A family connecting the two losses
