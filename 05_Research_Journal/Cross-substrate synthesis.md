@@ -34,3 +34,5 @@ The [binary information–estimation note](../03_Theory/Binary%20estimation%20an
 The eight-state calculation also checks these bounds for the existing sensor–memory example, using exact stationary probabilities and floating-point logarithms. This is a model check rather than a calculation of information rates or an experimental validation.
 
 The [sequential abstraction note](../03_Theory/Sequential%20behavior%20resource%20abstraction.md) extends the one-step bound to a finite adaptive interaction under uniform conditional-history assumptions. It includes an example where equal one-time marginals fail because of shared state. This is a standard coupling baseline, not an infinite-horizon or general physical-composition result.
+
+The [achievable-region note](../03_Theory/Approximate%20achievable%20regions.md) derives a budget-slack guarantee when every admissible protocol has a matched one with a close bounded transcript law. It explicitly separates expected costs from hard or tail budgets and explains why same-budget optima may be discontinuous under small numerical cost changes.
