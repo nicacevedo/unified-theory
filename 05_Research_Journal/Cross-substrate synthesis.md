@@ -32,3 +32,5 @@ The [joint behavior–resource note](../03_Theory/Joint%20behavior%20resource%20
 The [binary information–estimation note](../03_Theory/Binary%20estimation%20and%20mutual%20information.md) relates instantaneous mutual information to unrestricted MSE capacity for a fair binary target, and gives channels whose rankings differ. It does not identify Hartich's information-rate sensory capacity with either quantity.
 
 The eight-state calculation also checks these bounds for the existing sensor–memory example, using exact stationary probabilities and floating-point logarithms. This is a model check rather than a calculation of information rates or an experimental validation.
+
+The [sequential abstraction note](../03_Theory/Sequential%20behavior%20resource%20abstraction.md) extends the one-step bound to a finite adaptive interaction under uniform conditional-history assumptions. It includes an example where equal one-time marginals fail because of shared state. This is a standard coupling baseline, not an infinite-horizon or general physical-composition result.
