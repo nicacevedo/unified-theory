@@ -193,6 +193,12 @@ For the direct **single-bit** memory, this weaker bound holds analytically at ev
 
 The zero-coupling case follows by continuity. This argument does not prove the conjecture for multi-state devices or arrays: bits driven by the same history are generally dependent when conditioned only on the delayed target, and their capacities cannot simply be added.
 
+The same weaker bound also holds for the ideal **RC element with an unrestricted single-voltage decoder** at every horizon, using the two-sided target-conditioned coupling in the [cross-substrate comparison](Restricted%20cross-substrate%20work%20comparison.md#effect-of-a-bounded-rc-signal-scale). Let D(v) indicate whether the two coupled input histories disagree at elapsed time v from the observation, and set L = ∫₀∞γe^(−γv)D(v)dv. If v,w lie on the same side of the target time h, the joint disagreement probability is e^(−r max(|h−v|,|h−w|)) ≤ e^(−r|v−w|). On opposite sides, independent forward and backward meeting times give equality with e^(−r|v−w|). Therefore
+
+    E[L²] ≤ ∫₀∞∫₀∞ γ²e^(−γ(v+w))e^(−r|v−w|)dv dw = q.
+
+The conditional Gaussian-mixture divergence bound and posterior Jensen inequality established there give F(C_h) ≤ sE[L²] ≤ sq = b. Thus C_h ≤ F⁻¹(b) for every finite h ≥ 0, not only in linear response. This extension uses the RC model's independent Gaussian thermal fluctuations, the autonomous stationary symmetric telegraph and its ideal signal-work boundary. It does not establish the conjecture for general passive jump devices.
+
 What the *high-work* retention frontier is remains open.
 
 ## An activity constraint is different
