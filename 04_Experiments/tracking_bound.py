@@ -341,6 +341,20 @@ def main():
     assert abs(branch*active['signal_work']-exact_bound) < 1e-12
     print(f"prepared gated memory: C={target_c:.6f}, A={activity_budget:.6f}, b={exact_bound:.6f}")
 
+    for exponent in (1.1, 1.5, 2.0):
+        score = branch*confidence**exponent
+        recovered = (score/v)**(1/(exponent-1))
+        assert abs(recovered-confidence) < 1e-12
+        assert abs(v*(math.atanh(recovered)+math.atanh(v/(2*activity_budget)))-exact_bound) < 1e-12
+        posterior = .3
+        def bayes_loss(action):
+            sign = (action > 0)-(action < 0)
+            return (1+(exponent-1)*abs(action)**exponent
+                    -exponent*posterior*sign*abs(action)**(exponent-1))
+        assert abs(bayes_loss(posterior)-(1-posterior**exponent)) < 1e-12
+        assert all(bayes_loss(j/100) >= bayes_loss(posterior)-1e-12 for j in range(-100, 101))
+    print('Posterior-loss family checked for three exponents.')
+
     a = .25  # sqrt(C) for C = 0.0625
     target = a/(1-a*a)-math.atanh(a)
     lo, hi = 0., a

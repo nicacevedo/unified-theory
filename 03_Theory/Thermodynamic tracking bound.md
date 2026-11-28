@@ -282,6 +282,21 @@ Necessity follows from the tilted-Jensen and traffic inequalities, Cauchy–Schw
 
 At equality in the work bound, points requiring a nontrivial gate are approached but not attained when irreducibility is required; the subsequent rare-gate construction specifies the stationary approximation. The region does not include input generation, observation, preparation, finite-time operation or other physical resources, and does not characterize arbitrary losses or device-history readout.
 
+#### A family connecting the two losses
+
+The same construction extends to posterior scores S_κ = E|m|^κ for every 1 < κ ≤ 2. For fixed finite budgets b ≥ 0 and A > 0, the exact achievable pairs (S_κ,v), allowing reducible stationary devices, are (0,0) and those satisfying
+
+    0 < S_κ < v ≤ S_κ^(1/κ),    rv < 2A,
+    b ≥ v[atanh((S_κ/v)^(1/(κ−1))) + atanh(rv/(2A))].
+
+To derive the first term, tilt the stationary law by |m|/v. Under that law, E[|m|^(κ−1)] = S_κ/v. Since t ↦ atanh(t^(1/(κ−1))) is convex and increasing for 1 < κ ≤ 2, Jensen's inequality gives the bound. The gated bit with posterior magnitude a = (S_κ/v)^(1/(κ−1)) and active fraction p = v/a attains it together with the traffic bound. The domain ensures 0 < p ≤ 1 and finite coupling. At κ = 2 this is the MSE region above; the κ = 1 classification endpoint is handled separately.
+
+These scores correspond to a family of explicit decision losses, rather than an assumed universal metric. For action d ∈ [−1,1] and target z ∈ {−1,+1}, define
+
+    ℓ_κ(d,z) = 1 + (κ−1)|d|^κ − κz sign(d)|d|^(κ−1),
+
+with sign(0) = 0. Its Bayes-optimal action is d = m and its Bayes risk is 1−S_κ. At κ = 2 this is the ordinary squared error; the limiting κ = 1 sign decision gives twice the classification error. This family does not cover arbitrary losses, multivalued targets or histories. All resource, irreducibility and finite-time qualifications above remain.
+
 #### Irreducible approximation
 
 For an interior mixture 0 < p < 1, the same frontier is a **supremum** even if the finite-state passive device is required to be irreducible. Put ℓ = atanh(η). Add gate transitions, with δ,α,β > 0,
