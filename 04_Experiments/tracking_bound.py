@@ -376,6 +376,16 @@ def main():
         else:
             hi = z
     assert .910 < a/(lo+hi) < .912
+    a_small = .001
+    target = a_small/(.5*(1-a_small*a_small))-math.atanh(a_small)
+    lo, hi = 0., 1.
+    for _ in range(80):
+        z = (lo+hi)/2
+        if math.atanh(z)+z/(1-z*z) < target:
+            lo = z
+        else:
+            hi = z
+    assert abs(a_small/(lo+hi)-1) < 1e-5  # exponent 1.5: limiting A_crit/r = 1
 
     c, A = a*a, .4375
     def frontier(v):

@@ -304,6 +304,12 @@ For each fixed score S_κ ∈ (0,1), the work-optimal architecture also has a ca
 
 The right-hand side is positive, and the left-hand side increases from zero to infinity. Differentiating the strictly convex objective in v shows that the direct bit is optimal exactly when A ≥ ra/(2z_κ), with equality included. For rS_κ/2 < A < ra/(2z_κ), a nontrivial gate is optimal in the prepared-mixture class; A ≤ rS_κ/2 is infeasible at finite work. At κ = 2 this recovers the squared-error threshold derived below. For fixed a, as κ ↓ 1 the threshold tends to ra/2, the strict activity-feasibility limit, consistent with direct-bit optimality for classification. These are ideal stationary model results; no physical switching, preparation or observation costs are added by varying κ.
 
+The small-score limit makes the loss dependence especially clear. For each **fixed** 1 < κ < 2, expansion at a = S_κ^(1/κ) → 0 gives z_κ = [(2−κ)/(2(κ−1))]a + O(a³), and therefore
+
+    A_crit/r → (κ−1)/(2−κ).
+
+At κ = 2, instead, A_crit/r diverges as 3/(2S₂). Thus, for any fixed finite activity, squared-error tracking eventually favors the gated regime as its required score becomes small; for an intermediate exponent the limiting threshold is finite. This expansion is not uniform as κ approaches 2, where its linear and cubic terms compete. It concerns optimal work within the stated model, not a universal distinction between physical substrates.
+
 #### Irreducible approximation
 
 For an interior mixture 0 < p < 1, the same frontier is a **supremum** even if the finite-state passive device is required to be irreducible. Put ℓ = atanh(η). Add gate transitions, with δ,α,β > 0,
