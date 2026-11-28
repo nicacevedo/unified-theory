@@ -38,6 +38,8 @@ def stationary_correlation(gamma, r, eta):
     pi = solve(a, [F(0)]*3+[F(1)])
     assert all(sum(pi[i]*q[i][j] for i in range(4)) == 0 for j in range(4))
     corr = sum(pi[i]*x*m for i, (x, m) in enumerate(states))
+    flips = sum(pi[i]*gamma*(1-eta*m*x)/2 for i, (x, m) in enumerate(states))
+    assert flips == gamma*(1-eta*eta*gamma/(gamma+r))/2
     sigma = 0.
     for i in range(4):
         for j in range(i+1, 4):
@@ -56,7 +58,7 @@ def main():
         assert abs(exact-numeric) < 2e-6
         print(f"gamma={gamma:g}, r={r:g}, h={h:g}: kernel={exact:.9f}, quadrature={numeric:.9f}")
     assert stationary_correlation(F(1), F(1), F(1, 2)) == F(1, 4)
-    print("Four-state stationary correlation and ideal entropy rate checked.")
+    print("Four-state stationary correlation, flip rate and ideal entropy rate checked.")
     for eta in (.5, .95):
         q = .5
         s = eta*math.atanh(eta)
@@ -66,6 +68,11 @@ def main():
         print(f"eta={eta:.2f}: equal modeled work={work:.9f}, RC={rc:.9f}, memory={mem:.9f}")
     assert .25/(.5+1/(.5*math.atanh(.5))) < .25*.5**2
     assert .25/(.5+1/(.95*math.atanh(.95))) > .25*.95**2
+    eta_min = math.sqrt(.2)
+    required_work = .5*eta_min*math.atanh(eta_min)
+    assert required_work > .10 and required_work < .11
+    assert abs((1-eta_min*eta_min*.5)/2-.45) < 1e-12
+    print(f"Joint constraint example: minimum eta={eta_min:.9f}, work/theta={required_work:.9f}")
 
 
 if __name__ == "__main__":

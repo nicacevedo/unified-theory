@@ -93,4 +93,6 @@ In the ideal direct-memory family, increasing coupling improves the task score w
 
 The same family now has an explicit feasibility test for simultaneous accuracy, mean memory-switching and modeled-work constraints. A worked example shows how the constraints combine; it remains a fixed-architecture ideal model and excludes physical controller and readout costs.
 
+The benchmark check now also verifies the memory flip-rate identity against the exact four-state stationary distribution and checks the numerical joint-constraint example. This tests the stated model algebra, not physical switching or power measurements.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
