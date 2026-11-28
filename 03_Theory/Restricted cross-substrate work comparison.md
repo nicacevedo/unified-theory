@@ -404,7 +404,19 @@ The preceding long-delay advantage depends on increasing the RC coupling s = A²
 
 Conversely, for u ≥ 1 take γ = 1/h and s = s_max. Its normalized work is qs_max = s_max/(1+u), which is within any fixed b > 0 once u is large enough. The convolution lower bound above gives f_h ≥ c/u with c = 2(1−e⁻¹)e⁻² > 0; since q ≤ 1, this design has C_RC,aff ≥ c²/[u²(1+1/s_max)]. Hence the optimized **affine** RC score is Θ(u⁻²) under this additional constraint.
 
-The optimized one-bit memory score is also Θ(u⁻²): its universal upper bound is B(u)², while γ = 1/h and η = 1/2 give at least c²/(4u²), with normalized work qη atanh(η) ≤ b for sufficiently large u. Therefore the previous difference in asymptotic powers no longer proves an RC advantage. These statements do not decide which constrained architecture has the larger constant, bound nonlinear RC decoding, or model the physical origin and cost of s_max. They show that the ideal parameter range is essential to the earlier conclusion.
+The optimized one-bit memory score is also Θ(u⁻²): its universal upper bound is B(u)², while γ = 1/h and η = 1/2 give at least c²/(4u²), with normalized work qη atanh(η) ≤ b for sufficiently large u. Therefore the previous difference in asymptotic powers no longer proves an RC advantage.
+
+The RC upper bound can in fact be extended to **unrestricted nonlinear decoding**. Condition on the delayed target Z = X_{t−h} being ±1. Couple the two telegraph histories separately forward and backward from the target time until they meet, then let them evolve together. Reversibility and the Markov property give independent meeting times T_f,T_b ~ Exp(r). In the convolution over elapsed time v from t, the histories can differ only on (h−T_f,h+T_b) ∩ [0,∞). Let L be the integral of γe^(−γv) over that interval. The coupled filtered voltages differ by at most 2L.
+
+When T_f < h/2, the interval begins at v > h/2, so γe^(−γv) ≤ 2/(eh) and L ≤ 2(T_f+T_b)/(eh). Otherwise L ≤ 1. Since E[(T_f+T_b)²] = 6/r², uniformly over γ,
+
+    E[L²] ≤ e^(−u/2) + 24/(e²u²).
+
+The same Gaussian-mixture KL argument used for the current target bounds each directed divergence by 2s E[L²]. With F(C) ≤ J/4 and F(C) ≥ C, this yields
+
+    C_RC,Bayes ≤ s_max [e^(−u/2) + 24/(e²u²)] = O(u⁻²).
+
+The affine lower bound is available to a nonlinear decoder, so its optimized capacity is also Θ(u⁻²). This does not decide which constrained architecture has the larger constant or model the physical origin and cost of s_max. It shows that the ideal parameter range is essential to the earlier scaling-based conclusion.
 
 ### Optimizing response rate under the ideal work budget
 
