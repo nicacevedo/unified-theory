@@ -300,6 +300,21 @@ def main():
         print(f"memory gamma/r={gamma:g}, eta={eta}: W/(r theta)={res['signal_work']:.6f}, "
               f"l/r=F(C)={F(res['C']):.6f}, C={res['C']:.6f}")
 
+    # Prepared mixture: verify the active branch with the independent
+    # four-state stationary solver, then include the quiet-branch weight.
+    target_c, v, activity_budget = .05, .15, .4
+    branch = v*v/target_c
+    confidence = target_c/v
+    gamma = (2*activity_budget/branch+confidence**2)/(1-confidence**2)
+    q = gamma/(gamma+1)
+    eta = confidence/q
+    active = binary_memory(gamma, eta, r=1.0)
+    exact_bound = v*(math.atanh(confidence)+math.atanh(v/(2*activity_budget)))
+    assert abs(branch*active['C']-target_c) < 1e-12
+    assert abs(branch*active['activity']-activity_budget) < 1e-12
+    assert abs(branch*active['signal_work']-exact_bound) < 1e-12
+    print(f"prepared gated memory: C={target_c:.6f}, A={activity_budget:.6f}, b={exact_bound:.6f}")
+
     res = eight_state()
     check_chain(res)
     assert abs(res['C'] - 0.018127547) < 1e-8

@@ -250,9 +250,26 @@ The dependence on confidence can be retained in a one-variable optimization. For
 
     b ≥ inf_v v[atanh(C/v)+atanh(rv/(2A))],
 
-where v ranges over (C,min(√C,2A/r)), including √C when it is strictly below 2A/r. The objective is strictly convex in v and diverges at the open singular endpoints, so its minimizer is unique, possibly at the included √C endpoint. This necessary bound is stronger than the capacity-only bound above; it does not assert that a physical device realizes the minimizing confidence distribution or saturates the entropy inequality. Numerical minimization for the same r, A and b gives C ≤ approximately 0.09464; that displayed decimal is not a certified enclosure.
+where v ranges over (C,min(√C,2A/r)), including √C when it is strictly below 2A/r. The objective is strictly convex in v and diverges at the open singular endpoints, so its minimizer is unique, possibly at the included √C endpoint. This bound is stronger than the capacity-only bound above. Numerical minimization for the same r, A and b gives C ≤ approximately 0.09464; that displayed decimal is not a certified enclosure.
 
-At fixed A/r and C → 0⁺, choosing v = [2A/(3r)]^(1/4) C^(3/4) and using the preceding lower bound shows that the optimized right-hand side is C + √[2r/(3A)] C^(3/2) + O(C²). This is an asymptotic statement about the **necessary bound**, not an achieved device frontier.
+At fixed A/r and C → 0⁺, choosing v = [2A/(3r)]^(1/4) C^(3/4) and using the preceding lower bound shows that the optimized right-hand side is C + √[2r/(3A)] C^(3/2) + O(C²).
+
+#### Sharpness with a prepared gated memory
+
+The optimized bound is in fact **attainable within the stated finite-state class** if reducible stationary devices and a prepared mixture are allowed. For any feasible C,v,A, set
+
+    p = v²/C,    a = C/v,
+    γ = [2A/p + ra²]/(1−a²),    q = γ/(γ+r),    η = a/q.
+
+Use a quiet state with probability 1−p and an independent active direct binary memory with probability p. There are no transitions between the branches; in the active branch use the passive rates γ(1−ηmX)/2 and energy −θatanh(η)mX. Initialize the branch independently of the stationary input. The condition v < 2A/r gives q > a, hence 0 < η < 1; the included v = √C endpoint gives p = 1 and an ordinary direct bit. All rates are finite for interior parameters.
+
+The posterior means are 0 in the quiet branch and ±a in the active branch. Consequently capacity is pa² = C, E|m| = pa = v, and the total activity is exactly pγ(1−η²q)/2 = A. Moreover, with z = rv/(2A), the construction gives η = (a+z)/(1+az), so its modeled signal-work rate satisfies
+
+    b = v atanh(η) = v[atanh(a)+atanh(z)].
+
+This is exactly the objective in the confidence optimization. Choosing its minimizer therefore attains the minimum work at the declared capacity and activity; with an activity **budget**, the objective decreases as A increases, so using the full budget is optimal within this mathematical class. The C^(3/2) expression above is consequently the leading small-capacity expansion of an achieved class frontier, not merely of a relaxation.
+
+The construction is deliberately nonergodic: its branch occupancy is a prepared stationary mixture and the quiet and active branches never communicate. It assumes free preparation, branch identification and decoding, and excludes source generation, control, hidden hardware and physical switching costs. It does not establish attainment for irreducible devices or for a complete implementation. For r = 1, A = 0.4375 and b ≈ 0.13733, the numerical optimum has C ≈ 0.09464, p ≈ 0.22654, γ ≈ 7.35117 and η ≈ 0.73426; these values are illustrative, not certified decimal enclosures.
 
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
