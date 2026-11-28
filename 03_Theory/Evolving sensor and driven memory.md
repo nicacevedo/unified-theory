@@ -51,6 +51,14 @@ The table is a sample, not a determination of the maximizing λ or a claim that 
 
 The distinction is operational: in this task the current sensor is also observed, so a very fast memory mostly duplicates it, whereas a very slow memory is stale. The result need not hold if the current sensor is unavailable, the task changes, or other memory dynamics are allowed. The observed intermediate optimum is not a general optimal-computing principle.
 
+### Stationary-limit argument
+
+Let s = (U,P), let Q₀ be the irreducible generator of s acting independently at each fixed M, and let Q₁ flip M conditional on P with rates 1/10 and 9/10. The full generator is Q(λ) = Q₀ + λQ₁. For every λ > 0 it has a unique stationary distribution π_λ, and its s-marginal is the unique stationary distribution μ of Q₀ because memory does not affect s.
+
+As λ → 0⁺, every convergent subsequence of π_λ satisfies πQ₀ = 0. Irreducibility of Q₀ makes each memory block proportional to μ, so π(s,m) = μ(s)v(m). The stationary balance of memory flips, divided by λ before taking the limit, uniquely fixes v(1) = 1/10 + (4/5)μ(P=1). Thus all subsequences have the same limit: M is independent of the current s. At λ = 0 itself there are multiple stationary distributions, so this limit must not be replaced by an arbitrary stationary distribution of Q(0).
+
+As λ → ∞, divide the stationary equation by λ. Every limit satisfies πQ₁ = 0: conditional on each fixed s, the unique memory equilibrium has probability 9/10 of matching P. Since the s-marginal is always μ, the limit is uniquely μ(s)ν(m | P). Consequently U and M are conditionally independent given P. In both limits the posterior E[U | P,M] equals E[U | P], so the incremental unrestricted squared-error capacity tends to zero. The limits use strictly positive transition rates in Q₁ and irreducibility of the autonomous input–sensor chain; changing those assumptions can invalidate them.
+
 ## Relationship to prior work
 
 [Ouldridge, Govern and ten Wolde (2017)](https://doi.org/10.1103/PhysRevX.7.021004) analyze the thermodynamics of computational copying in biochemical systems, including persistent correlations and energy dissipation. We checked the abstract and source description, not the full derivations or exact relationship to this example. The present construction is a small illustrative Markov model, not a claimed new copying principle.
