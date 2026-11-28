@@ -48,3 +48,5 @@ The shared baseline also shows a qualitative horizon dependence for the binary m
 The standard-library check `04_Experiments/delayed_benchmark.py` independently integrates the response kernel, solves a four-state stationary model and reproduces the two displayed work-budget examples. It checks selected mathematical predictions and does not validate either physical implementation.
 
 The work comparison now applies explicit hypothetical loss and work intervals to its two fixed-design examples. It gives sufficient conditions for a robust ordering and notes that nominal budget saturation gives no feasibility margin under nonzero symmetric work uncertainty. No physical uncertainty bounds have been inferred from the idealized models.
+
+The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
