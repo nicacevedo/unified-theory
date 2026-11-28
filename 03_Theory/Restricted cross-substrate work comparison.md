@@ -59,3 +59,14 @@ For a reproducible numerical check, run `python3 04_Experiments/delayed_benchmar
 ### What the abstraction results do and do not certify
 
 The examples compare specific task losses and explicitly modeled mean work. They do not supply a common, close joint behavior–resource law or a matched family of all protocols, so the repository's total-variation and achievable-region guarantees cannot be invoked to certify the entire physical comparison. Moreover, the continuous voltage and binary output laws are mutually singular at positive temperature. A physical uncertainty analysis would need justified bounds on task loss and work for each implementation and a policy correspondence; no arbitrary numerical error bars are assumed here.
+
+### Decision under declared uncertainty
+
+For a comparison of two **fixed candidate designs**, suppose independently justified deterministic bounds give L_i ∈ [L̂_i−ε_i,L̂_i+ε_i] for their expected losses and W_i ∈ [Ŵ_i−ζ_i,Ŵ_i+ζ_i] for their modeled mean work rates. Here the hats are predictions, not necessarily unbiased estimates, and all intervals share the same task and chosen accounting boundary. At budget B:
+
+- Candidate i is guaranteed feasible if Ŵ_i+ζ_i ≤ B, and guaranteed infeasible if Ŵ_i−ζ_i > B. Otherwise feasibility is unresolved by these bounds.
+- If both are guaranteed feasible and L̂_1+ε_1 < L̂_2−ε_2, candidate 1 has lower loss for all values within the intervals. This conclusion concerns these two candidates only, not all architectures.
+
+In the first illustrative example above, memory's predicted capacity advantage is about 0.0021275, so equal absolute loss-error bounds ε must satisfy 2ε < 0.0021275 to certify that ordering under these interval assumptions. In the second, the RC advantage is about 0.0070090 and the analogous condition is 2ε < 0.0070090. No such error bounds have been established for the physical models. Both examples set nominal work exactly equal to the nominal budget; any positive symmetric work uncertainty then prevents guaranteed feasibility at that same budget. This is a direct example of the [budget-slack issue](Approximate%20achievable%20regions.md), not a calculation of experimental error.
+
+These interval tests only apply to the reported mean work and loss. They neither bound peak power or budget-violation probability nor cover unspecified omitted costs. Different designs may have correlated uncertainty, and tighter joint bounds may improve a decision; the simple sufficient tests above do not assume or exploit such correlations.

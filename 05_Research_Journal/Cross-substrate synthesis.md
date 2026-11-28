@@ -46,3 +46,5 @@ The [restricted work comparison](../03_Theory/Restricted%20cross-substrate%20wor
 The shared baseline also shows a qualitative horizon dependence for the binary memory when γ varies without a work constraint: no finite optimum for the current target, but at least one finite optimum for every strictly past target. This should not be confused with the earlier intermediate-speed result, which additionally observes the current sensor and optimizes a different task.
 
 The standard-library check `04_Experiments/delayed_benchmark.py` independently integrates the response kernel, solves a four-state stationary model and reproduces the two displayed work-budget examples. It checks selected mathematical predictions and does not validate either physical implementation.
+
+The work comparison now applies explicit hypothetical loss and work intervals to its two fixed-design examples. It gives sufficient conditions for a robust ordering and notes that nominal budget saturation gives no feasibility margin under nonzero symmetric work uncertainty. No physical uncertainty bounds have been inferred from the idealized models.
