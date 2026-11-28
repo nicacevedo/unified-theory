@@ -84,7 +84,8 @@ def analyse(E, rate, work, r, theta=1.0):
     C = sum(pz[z] * m[z] ** 2 for z in range(n))
     return dict(signal_work=signal_work, extra_work=extra_work, heat=heat,
                 info_flow=info_flow, learning=learning, sigma_Z=sigma_Z, C=C, theta=theta, r=r,
-                activity=activity, weighted_activity=weighted_activity)
+                activity=activity, weighted_activity=weighted_activity,
+                mean_abs_m=sum(pz[z]*abs(m[z]) for z in range(n)))
 
 
 def check_chain(res, tol=1e-9):
@@ -94,6 +95,11 @@ def check_chain(res, tol=1e-9):
     lhs = res['heat'] / res['theta']
     assert abs(lhs - res['learning'] - res['sigma_Z']) < 1e-8 * max(1.0, lhs), "decomposition"
     assert res['sigma_Z'] >= -tol and res['learning'] >= res['r'] * F(res['C']) - tol, "chain"
+    if res['activity'] > 0:
+        traffic = res['r']*res['mean_abs_m']/(2*res['activity'])
+        assert traffic < 1, "finite reversible traffic"
+        lower = res['learning'] + res['r']*res['mean_abs_m']*math.atanh(traffic)
+        assert lhs + 1e-8*max(1.0, lhs) >= lower, "joint work–activity bound"
     # Kinetic bound (no thermodynamics): r C <= sum J |Delta m| <= 2 A.
     assert res['r'] * res['C'] <= res['weighted_activity'] + tol <= 2 * res['activity'] + 2 * tol, "activity"
     return res['r'] * F(res['C']) / lhs if lhs > 1e-12 else 0.0
@@ -274,7 +280,7 @@ def quiet_chain(a=7.75, e0=-8.0, k=0.00562, r=1.0):
 
 def main():
     best = random_devices()
-    print(f"2000 random devices (half with extra work channels): chain and activity bound hold; "
+    print(f"2000 random devices (half with extra work channels): tracking and joint activity bounds hold; "
           f"max tracking efficiency r F(C)/(Qdot/theta) = {best:.6f}")
 
     for gamma, eta in ((1, .5), (1, .95), (100, .5), (1e4, .5)):

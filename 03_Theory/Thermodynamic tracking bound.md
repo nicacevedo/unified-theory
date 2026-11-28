@@ -221,6 +221,25 @@ Finite-rate devices motivate a second, kinetic resource. Let A be a jump device'
 
 Letting H → 0⁺ gives **rC ≤ Σ J|Δm| ≤ 2A**. This holds for any stationary jump device driven by the autonomous telegraph, with no thermodynamic assumption. It extends the repository's [binary-readout switching bound](Restricted%20cross-substrate%20work%20comparison.md#stronger-bound-using-stationarity) to multi-state devices and to the posterior itself. It is tight for the idealized B_t = X_t, where C = 1 and A = r/2. It gives nothing for diffusions, whose jump activity is unbounded. Activity limits therefore separate jump-like from diffusive substrates in a way that dissipation limits do not.
 
+### A joint work–activity capacity bound
+
+Under the finite-state, one-bath bipartite assumptions of the tracking theorem, the two resources also constrain capacity **jointly**. Let A > 0 count all actual resolved device-transition channels, including hidden ones; write v = E|m(Z)| and C = E[m(Z)²]. For finite b = W_tot/(rθ),
+
+    b ≥ E[F(m²)] + v atanh(rv/(2A))
+      ≥ F(C) + C atanh(rC/(2A)).
+
+For C > 0 the inverse-hyperbolic-tangent arguments are strictly below one. If A = 0, stationarity forces C = 0. The second inequality is a necessary bound determined only by the observed capacity, work and total activity; it is strictly stronger than the work-only bound at positive C and finite A.
+
+To prove it, resolve each unordered device-transition channel at fixed X into stationary forward and reverse fluxes a_e,b_e, and write j_e = a_e−b_e, J = Σ_e|j_e| and A = Σ_e(a_e+b_e). Stationarity makes the device-jump divergence cancel the signal-jump divergence. The latter has total absolute mass rE|m|; every device edge contributes at most 2|j_e| to the divergence's absolute mass. Hence J ≥ rv/2. The device entropy production satisfies
+
+    σ_Z = 2Σ_e |j_e| atanh(|j_e|/(a_e+b_e))
+        ≥ 2J atanh(J/A)
+        ≥ rv atanh(rv/(2A)),
+
+where the first inequality is Jensen's inequality applied with weights (a_e+b_e)/A. Terms with zero traffic are omitted, and the limiting infinite value is used for a one-way flux. Combine this with b = E[F(m²)]+σ_Z/r, the convexity of F, and v ≥ C because |m| ≤ 1. Finite positive reversible rates exclude the singular endpoint when C > 0.
+
+For given A and b, the right-hand side H(c) = F(c)+c atanh(rc/(2A)) is strictly increasing from zero to infinity on 0 ≤ c < min(1,2A/r), so its unique root H(c)=b is an explicit-to-compute upper bound on C. For example, r = 1, A = 0.4375 and b ≈ 0.13733 give C ≤ 0.11677; the work-only bound is approximately 0.13110. The inequality is necessary, not shown sharp, and activity is not itself energy. Dynamical-activity and dissipation bounds are established subjects of thermodynamic speed-limit theory; compare [Shiraishi, Funo and Saito (2018)](https://arxiv.org/abs/1802.06554). No novelty or complete-device resource claim is made here.
+
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
 - Compare 400 random passive devices of 2–5 states with the best direct-memory design meeting both budgets (b and A), searched over a γ grid.
