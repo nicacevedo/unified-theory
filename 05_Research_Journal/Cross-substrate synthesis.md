@@ -89,4 +89,6 @@ Optimizing the freely chosen history window produces a unique scalar equation fo
 
 A subsequent stationarity argument gives a stronger rate-only condition, J ≥ c/[2(h+1/r)], for a fair binary readout to achieve target correlation c. It improves the two illustrative requirements while retaining the earlier threshold-crossing bound for situations where a direct crossing probability is known. Neither rate bound gives a work cost or a sufficient design condition.
 
+In the ideal direct-memory family, increasing coupling improves the task score while reducing the mean memory-flip rate and increasing modeled signal work. This explicit counterexample shows that a switching-rate requirement is not itself an energy requirement; it depends on the chosen physical transition and work model.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

@@ -207,6 +207,17 @@ This is stronger than the preceding rate-only examples: with the same η = 0.5 b
 
 For h = 0 the coefficient is sharp over this broad mathematical class: the ideal readout B_t = X_t has correlation 1 and J = r/2. This assumes direct instantaneous input access and does not establish a physically feasible implementation under the benchmark's observation constraints. For comparison, the direct binary-memory model has J_M = γ(1−η²q)/2, obtained by averaging its transition rate. In the numerical example J_M = 0.4375 s⁻¹, satisfying both necessary bounds. At η = 0 the memory still switches at rate γ/2 but carries no signal information, illustrating why switching fast enough is not sufficient for computational suitability.
 
+#### Switching activity is not the same as energy
+
+Within the existing ideal four-state memory model, fix γ,r,T and increase η from 0 toward 1. Its mean memory-flip rate and modeled signal-work rate are
+
+    J_M(η) = γ(1−η²q)/2,
+    P_M(η) = θ r q η atanh(η),       q = γ/(γ+r).
+
+The first strictly **decreases** for η > 0; the second strictly **increases** and diverges as η → 1⁻. Meanwhile its delayed-target capacity η²f_h² increases. This is possible because the modeled energy gap per input-driven change increases with η: fewer memory flips need not mean lower work supplied by the signal controller.
+
+For γ = r = 1 s⁻¹, q = 1/2: at η = 0.5 the model has J_M = 0.4375 s⁻¹ and P_M/θ ≈ 0.1373 s⁻¹; at η = 0.95 it has J_M = 0.2744 s⁻¹ and P_M/θ ≈ 0.8701 s⁻¹. These are expectations in one idealized family. They do not say all memory technologies exhibit this trade-off, or account for controller, readout or fuel-generation costs. They show why the necessary output-switching bound cannot be converted into an energy bound without a separate physical mechanism and a justified accounting rule.
+
 This result makes output-switch rate an explicit timing requirement for this task without treating it as an energy cost. Converting J into work or power requires a physical switching mechanism and accounting boundary. The result also needs a fair readout and autonomous input; feedback, biased readouts or access to a richer observation history require a different calculation.
 
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
