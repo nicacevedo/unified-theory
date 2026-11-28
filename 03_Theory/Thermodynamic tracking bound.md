@@ -187,6 +187,12 @@ The proof needs the current target. For a strictly past target X_{t−h}, a devi
 - 800 random generic and chain devices;
 - the strong-coupling random passive devices in `tracking_bound.py`.
 
+For the direct **single-bit** memory, this weaker bound holds analytically at every horizon. Cauchy–Schwarz gives f_h² ≤ q, so C_h = η²f_h² ≤ η²q. Because atanh(x)/x is increasing on (0,1),
+
+    F(C_h) ≤ F(η²q) = η√q atanh(η√q) ≤ qη atanh(η) = b.
+
+The zero-coupling case follows by continuity. This argument does not prove the conjecture for multi-state devices or arrays: bits driven by the same history are generally dependent when conditioned only on the delayed target, and their capacities cannot simply be added.
+
 What the *high-work* retention frontier is remains open.
 
 ## An activity constraint is different
