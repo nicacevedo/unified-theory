@@ -95,6 +95,17 @@ Thus an observer given Y_t can generate a synthetic bit by drawing m with this p
 
 For the delayed squared-error target, a stronger simple check holds. From Y_t alone an affine decoder achieves capacity f_h²/q; the binary memory has capacity η²f_h². Since 0 < η < 1 and 0 < q < 1, the former is strictly larger at every finite h ≥ 0. This comparison uses an ideal noiseless mathematical state Y_t. The physical RC observation is Y_t plus thermal noise; it cannot in general generate the same bit channel by the rule above. Implementing randomized postprocessing also has unspecified costs. Therefore this dominance is neither a finite-temperature hardware ranking nor a contradiction of the equal-ideal-work examples.
 
+### Observation latency changes a temporal task
+
+As a separate idealization, suppose the readout delivers the *analog* voltage V_{t−d} at time t, for a fixed known delay d ≥ 0, and no other observations. The target remains Z = X_{t−h}. Set q = γ/(γ+r). The covariance divided by A is
+
+    G(h,d) = f_{h−d}                  if h ≥ d,
+             q exp[−r(d−h)]           if h < d.
+
+For h ≥ d the target is h−d into the past relative to the observed voltage, giving the earlier f formula. For h < d the target lies d−h in the future of that voltage; the telegraph Markov property gives the exponential factor. The optimal affine score is G(h,d)²/[q+θ/(A²C)]. An analogous formula for a delayed binary-memory state replaces the score by η²G(h,d)². Each statement assumes a perfectly delayed, costless, non-loading observation and excludes any other timing information.
+
+Delay is not automatically harmful for a *past* target. For γ = r = h = 1, f₁ = 3/(2e), while a delay d = 1/2 yields f_{1/2} = exp(−1/2); the affine score is larger by a factor of approximately 1.208 under the same denominator. This is a consequence of observing an earlier state that happens to better match the target; it is not a claim that delay improves current-state estimation or that any specific hardware implements a fixed delay. Real comparator delay depends on overdrive, thresholds, supply and load, and its hysteresis makes the output history-dependent. The [datasheet example](../01_Literature/TLV3691%20comparator%20example.md) records these limitations.
+
 ### How the target horizon affects memory speed
 
 For the binary memory, fix η ∈ (0,1) and r > 0, and vary γ > 0 without imposing a work constraint. At h = 0, f₀ = γ/(γ+r) increases strictly toward 1, so the capacity increases toward η² and has no finite maximizing γ. For any h > 0, f_h tends to 0 as γ → 0⁺ and to exp(−rh) as γ → ∞. Moreover, for large γ,
