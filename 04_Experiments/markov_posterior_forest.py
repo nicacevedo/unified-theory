@@ -300,6 +300,30 @@ def symmetric_classifier_check():
     print('Three-state symmetric classifier realizes the exact work–activity frontier.')
 
 
+def rate_cap_check():
+    d, k, cap = 3, .7, .8
+    for beta in (.1, .01, .001):
+        idx = lambda x, a: d*x+a
+        Q = [[0.0]*(d*d) for _ in range(d*d)]
+        for x in range(d):
+            for a in range(d):
+                for y in range(d):
+                    if x != y:
+                        Q[idx(x,a)][idx(y,a)] = k
+                for b in range(d):
+                    if a != b:
+                        Q[idx(x,a)][idx(x,b)] = beta if x == a else (cap if x == b else 0)
+        for i, row in enumerate(Q):
+            row[i] = -sum(row)
+        p = stationary(Q)
+        accuracy = sum(p[idx(x,x)] for x in range(d))
+        expected = (k+cap)/(d*k+cap+(d-1)*beta)
+        assert abs(accuracy-expected) < 1e-12
+        assert 1-accuracy >= k*(d-1)/(d*k+cap)-1e-12
+    print('Rate-capped classifier approaches the universal error floor.')
+
+
 if __name__ == '__main__':
     main()
     symmetric_classifier_check()
+    rate_cap_check()

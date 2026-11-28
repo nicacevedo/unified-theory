@@ -525,7 +525,15 @@ Below the threshold the activity term alone diverges as the LP limit is approach
 
 The explicit rates show what the high-work limit demands physically. If 0<A<c₀, then t→A/c₀<1, α tends to a finite positive value, β→0, and the energy gap θJ diverges. If A≥c₀, then t→1 and α diverges; β tends to zero at A=c₀ and to a positive finite limit for A>c₀. The energy gap diverges in both cases. Thus every interior operating point has finite rates and energy, but the limiting frontier cannot be assumed achievable with a fixed upper rate or energy-gap bound. These statements concern the displayed realization; other architectures require their own constraints and analysis.
 
-For example, put r=dk and impose the engineering restriction α≤K on this realization's mismatch-to-match transition rate. Since z<1, its rate formula gives α>rt/(1−t), hence t<K/(K+r) and R>(d−1)r/[d(K+r)] for t>0. This is a concrete error floor for the specified realization under that rate cap, not a lower bound for every possible physical architecture. A cap on the total exit rate may impose further restrictions.
+For example, put r=dk and impose the engineering restriction α≤K on this realization's mismatch-to-match transition rate. Since z<1, its rate formula gives α>rt/(1−t), hence t<K/(K+r) and R>(d−1)r/[d(K+r)] for t>0. A closely related floor holds much more generally:
+
+**Per-state rate-cap bound.** Consider any stationary finite-state bipartite device, with arbitrary topology and driving, observing the same autonomous symmetric d-state signal. Its decoder a(Z) is a fixed function of device state and has no direct input access. Suppose the total device exit rate is at most K whenever a(Z)≠X. Then its current-state classification error satisfies
+
+    R ≥ k(d−1)/(dk+K).
+
+To prove it, let p=Pr[a(Z)=X]. Input jumps contribute k(1−dp) to the stationary derivative of p. Device jumps can increase correctness only in an incorrect state, where the increase rate is at most K, so their contribution is at most K(1−p). Therefore 0≤k(1−dp)+K(1−p), which gives the result. The rate bound may be imposed only on joint states of positive stationary probability. It is a per-state transition-rate cap, not an average-activity or work bound; it applies to the current target and fixed decoder, not automatically to temporal observations or input-dependent readout.
+
+The floor is sharp as an infimum for K>0. Use d device states; when incorrect, jump directly to the matching state at rate K, and when correct jump to each mismatched state at rate β>0. Then p=(k+K)/[dk+K+(d−1)β], approaching the bound as β→0. For each β>0, the channels satisfy detailed balance at fixed input with matching state lower in energy by θ log(K/β), and the joint process is irreducible. The limiting one-way model attains equality as a Markov chain but has infinite affinity; finite thermodynamic work is not implied at that limit. For K=0, the constant-action baseline attains the bound. Source generation and readout costs remain excluded.
 
 There is also a conditional large-alphabet comparison. Fix the input relaxation rate r=dk, normalized activity a=A/r, and accuracy advantage t∈(0,1) as d grows. Then the classification accuracy tends to t, and
 
