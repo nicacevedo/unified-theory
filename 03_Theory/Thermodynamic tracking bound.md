@@ -406,6 +406,20 @@ Conversely, if w > ℓ, the least activity compatible with the ensemble is
 
 No finite activity suffices for w ≤ ℓ. The work frontier is strictly decreasing and convex: its first and second derivatives with respect to A are −2V²/(4A²−V²) and 16AV²/(4A²−V²)². As w ↓ ℓ, A_min ∼ V²/[2(w−ℓ)]; as w → ∞, A_min ↓ V/2. The passive construction attains the finite interior boundary when reducible devices are allowed. With irreducibility required, it is attained when the indexed compatibility graph is connected and otherwise is an infimum approached with activity slack. For V = 0 the posterior ensemble is uninformative and zero modeled work and activity are feasible. These are limits of the stated stationary model, not physical total-energy or speed limits.
 
+#### Coarsening and the ideal resource frontier
+
+The sharp frontier respects one-time statistical coarsening. Suppose a finite readout O is obtained from Z by a target-independent randomized map, so X → Z → O. For each output, its posterior vector is the conditional mean of the original posterior vectors: p_O = E[p_Z | O]. Both components of the frontier obey Jensen's inequality:
+
+    ℓ_O ≤ ℓ_Z,    V_O ≤ V_Z.
+
+Convexity of p ↦ ||pQ||₁ gives the second inequality. For the first, put u_x = p_x/π_x. Stationarity of π gives
+
+    ℓ(p) = Σ_{x≠y} π_x Q_xy [u_x log(u_x/u_y)−u_x+u_y].
+
+Each bracket is a convex relative-entropy perspective in (u_x,u_y), so ℓ(p) is convex even when Q is nonreversible. Since V atanh[V/(2A)] increases with V on 0 ≤ V < 2A, the minimum modeled work at fixed activity A cannot increase when the one-time experiment is coarsened. The passive construction realizes the coarser finite posterior ensemble at that minimum, subject to the same attainability qualifications.
+
+This is a comparison between **optimized model realizations**. It does not say that physically attaching a postprocessor is free, that a particular implementation's actual work decreases, or that temporal, intervention or joint work laws are preserved. It connects statistical decision coarsening to the declared physical boundary without claiming a general implementation-cost theorem.
+
 If V = 0, irreducibility of Q implies p_i = π for every positive-weight i; an input-independent reversible auxiliary can supply any desired activity at zero work. Thus a finite posterior ensemble is achievable under finite work budget W and activity budget A exactly when the displayed inequality holds, with V < 2A for V > 0. The posterior vector is sufficient for every one-time decision about X under the fixed prior π, so this characterizes static decision experiments in this model class. It does not give a scalar performance frontier for an arbitrary loss or preserve temporal and resource trajectories. The modeled signal or channel work is included in W, but the controller, input generation and readout are not modeled. No novelty is claimed for the underlying information-flow, transport or traffic inequalities.
 
 This also gives a finite state-count reduction for a chosen set of tasks. Let the signal have d ≥ 2 states, and fix K one-time losses with finite attainable posterior risks ρ_k(p). Starting with any finite-state device, keep its finite posterior vectors p_i and solve the linear program over new weights w_i that minimizes Σ_iw_iℓ(p_i), while preserving their weighted prior π, the value V = Σ_iw_i||p_iQ||₁, and the K expected risks. Normalization is included in the prior constraint. The original weights are feasible; an optimal extreme point has at most d+K+1 nonzero weights, because there are at most that many independent equalities.

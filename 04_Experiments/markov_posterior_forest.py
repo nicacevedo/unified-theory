@@ -92,7 +92,21 @@ def main():
     assert abs(work-learning-V*math.atanh(z)) < 1e-12
     inverse_activity = V/(2*math.tanh((work-learning)/V))
     assert abs(inverse_activity-activity) < 1e-12
+    merged_weight = weights[0]+weights[1]
+    merged = tuple((weights[0]*posteriors[0][x]+weights[1]*posteriors[1][x])/merged_weight
+                   for x in range(3))
+    coarse = (merged, posteriors[2])
+    coarse_weights = (merged_weight, weights[2])
+    coarse_d = [[coarse_weights[i]*sum(coarse[i][y]*Q[y][x] for y in range(3))
+                 for x in range(3)] for i in range(2)]
+    coarse_V = sum(abs(value) for row in coarse_d for value in row)
+    coarse_learning = -sum(coarse_weights[i]*sum(
+        sum(coarse[i][y]*Q[y][x] for y in range(3))*math.log(coarse[i][x]/prior[x])
+        for x in range(3)) for i in range(2))
+    coarse_work = coarse_learning+coarse_V*math.atanh(coarse_V/(2*activity))
+    assert coarse_V <= V+1e-12 and coarse_learning <= learning+1e-12 and coarse_work <= work+1e-12
     print(f'Passive 3-by-3 forest: V={V:.9f}, A={activity:.9f}, work/theta={work:.9f}')
+    print(f'Coarsened posterior ensemble: minimum work/theta={coarse_work:.9f}')
     print('Stationary posterior ensemble and work–activity equality verified numerically.')
 
     # A separate ensemble with an isolated prior-posterior state; a reversible
