@@ -167,10 +167,19 @@ The proof needs the current target. For a strictly past target X_{t−h}, a devi
 
 **Refuted (revision of 28 November).** The earlier strong conjecture C_h ≤ G(rh)·F⁻¹(b) fails at high work.
 
-- *Argument.* This is the second read-only Codex audit's argument. At rh = 1 and the optimizing γ, the affine coefficient of the noise-free filter Y is f_h/q ≈ 1.189 > 1. Y has positive probability arbitrarily close to ±1, so clipping the affine estimate strictly lowers the squared error. The unrestricted noise-free capacity therefore exceeds G.
+- *Analytical argument.* Set r = h = 1, write q = γ/(γ+1), f = f₁(γ) and g = f²/q. A maximizing rate exists: g → 0 as γ → 0, g → e⁻² as γ → ∞, and g(1) = (9/2)e⁻². It lies at γ ≤ 1. Indeed, for t = γ−1 > 0, differentiating g shows that the sign of g′ is the opposite of the sign of
+
+      P(t) = (3t²+10t+8)eᵗ − (4t³+16t²+18t+8).
+
+  Using eᵗ ≥ 1+t+t²/2+t³/6 gives P(t) ≥ t²+(16/3)t³+(19/6)t⁴+t⁵/2 > 0. For 0 < γ ≤ 1,
+
+      f/q = (γ+1)e⁻¹ ∫₀¹ e^((1−γ)v)dv + e^(−γ)
+          ≥ (γ+1)/e + e^(−γ) ≥ 3/e > 1.
+
+  At a maximizing rate, the affine estimator (f/q)Y therefore exceeds 1 in magnitude on a positive-probability set: the stationary noise-free filtered telegraph signal Y has support throughout (−1,1). Clipping that estimator to [−1,1] strictly reduces its squared error for a ±1 target. The unrestricted noiseless capacity is consequently strictly greater than g = G(1). This proof does not depend on a numerical optimizer.
 - *Numerical check, γ = r = h = 1, not optimized over γ.* The repository's finite-volume joint law (`rc_bayes_delayed.py`) gives noise-free Bayes capacities 0.6163, 0.6205, 0.6230 and 0.6243 at 100, 200, 400 and 800 cells, still rising. The exact affine value is 0.6090, and G(1) = 0.6214.
 - *Independent numerical projection.* `python3 04_Experiments/retention_conjecture_check.py` uses moment ODEs and the arcsine-law orthogonality of T₁,T₃,T₅,T₇,T₉ to obtain the explicit polynomial decoder's capacity ≈ 0.623592286 at γ = r = h = 1. Its separate grid search finds G(1) ≈ 0.621427411. Both computations use floating point and are not certified upper or lower bounds; this supports, but is not itself a formal certificate of, the separation.
-- *Consequence.* An RC element with large s, or a passive bit array approximating it, therefore exceeds G·F⁻¹(b) < G at large b. A quantitative finite-state counterexample has not been written out. The numbers are uncertified.
+- *Consequence.* A sufficiently low-noise RC element, or a sufficiently large finite passive bit array approximating it, exceeds G·F⁻¹(b) < G at large finite b. To see existence without exchanging limits, first choose finite s large enough that the same bounded clipped estimator still exceeds G after adding Gaussian thermal noise. Then, at that fixed s, choose finite N large enough for the [array's joint weak limit](Restricted%20cross-substrate%20work%20comparison.md#an-array-of-binary-memories-approaches-the-rc-observation) to preserve that estimator's strictly bounded continuous loss. The N independent bits form a finite-state passive device with additive energies and finite modeled work b = qs. This proves existence but does not specify numerical finite N or b. The numerical values above are not used in the proof.
 
 **Still open.** **C_h ≤ F⁻¹(b)** for every passive device and every h ≥ 0. It is not affected by the clipping argument, and it held in:
 
