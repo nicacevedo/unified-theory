@@ -19,3 +19,7 @@ The [finite-interval calculation](../03_Theory/RC%20finite%20interval%20energy.m
 ## Follow-up: observations are resources
 
 The [two-sample RC analysis](../03_Theory/RC%20observation%20history.md) shows that access to an earlier observation improves the one-step task in the specific linear model. It also exposes a missing boundary: acquiring and storing observations can have physical costs. No universal measurement-energy formula is assumed.
+
+## Follow-up: measurement and retention
+
+The [observation-protocol note](../03_Theory/RC%20observation%20protocol%20costs.md) separates the benefit of the earlier sample from the cost of retaining it. [Sagawa and Ueda (2009)](../01_Literature/Sagawa%20and%20Ueda%202009.md) show why measurement and reset costs depend on the memory and protocol; their results do not assign a universal cost to the ideal analog observation used here.

@@ -41,3 +41,5 @@ The two comparisons use different observation resources. The result is not a fre
 ## Next step
 
 Specify an observation protocol and a concrete analytical cost model for acquiring or retaining samples before discussing a task–energy frontier. Check primary literature on measurement and information thermodynamics; avoid inventing a universal measurement-energy formula.
+
+**Protocol clarification:** The zero coefficient on y_n means the optimal two-sample linear estimator is the same as an estimator using y_{n−1} alone. At time n, accessing that value requires an earlier observation and retention. The [protocol-cost note](RC%20observation%20protocol%20costs.md) compares those alternatives without asserting an inherent energy price per observation.
