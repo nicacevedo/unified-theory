@@ -311,15 +311,15 @@ For x = ±1, assign joint stationary masses P(x,+) = w₊(1+xa_i)/2 and P(x,−)
 
 For a fixed fair binary target, the posterior m(Z) is a sufficient statistic for every one-time decision about that target: states with the same posterior can be simulated from their conditional distribution without knowing the target. Consequently the constructed passive device and the original device with law ν have the same optimal risk for **every** such loss, including asymmetric losses, provided the branch/state readout and decoder are available. They are equivalent as one-time statistical experiments, but need not have the same temporal behavior, behavior–work joint law, response to intervention or implementation cost. This construction uses prepared reducible branches; no claim is made for a non-fair input prior or for finite-time preparation. The LP reduction below concerns the smaller confidence law when only selected symmetric losses are required.
 
-There is also a finite-state reduction for any **one specified** label-symmetric binary loss with finite, attainable posterior Bayes risks. Given a finite-state device, let μ have support x_i, let ρ(x_i) be the loss's optimal posterior risk, and denote v = Σ_i μ_i x_i and R = Σ_i μ_iρ(x_i). Solve the finite linear program
+There is also a finite-state reduction for K specified binary losses, including asymmetric losses, with finite attainable posterior Bayes risks. Given a finite-state device, let m_i be its signed posterior values, ρ_k(m_i) the kth loss's posterior risk, v = E|m| and R_k its Bayes risks. Solve the finite linear program
 
-    minimize   Σ_i w_i x_i atanh(x_i)
-    subject to w_i ≥ 0,  Σ_i w_i = 1,
-               Σ_i w_i x_i = v,  Σ_i w_iρ(x_i) = R.
+    minimize   Σ_i w_i m_i atanh(m_i)
+    subject to w_i ≥ 0,  Σ_i w_i = 1,  Σ_i w_i m_i = 0,
+               Σ_i w_i|m_i| = v,  Σ_i w_iρ_k(m_i) = R_k  for each k.
 
-The original weights are feasible. A minimizing extreme point has at most three nonzero weights, because there are at most three independent equality constraints. The branch construction above realizes those magnitudes with at most six states, preserves the specified Bayes risk **and** v (hence classification error), matches the original total resolved activity, and uses no more modeled work. For v = 0 an uncoupled bit can match positive activity with zero work; if activity is zero a frozen state suffices. All these statements assume the corresponding stationary ideal model and free observation of the prepared branch label.
+The original weights are feasible. A minimizing extreme point has at most K+3 nonzero weights. Greedily pairing its positive and negative posterior masses requires at most n₊+n₋−1 two-state branches, plus at most one zero-posterior state; this yields at most 2(K+2) states. The passive branch construction preserves all K specified Bayes risks and v (hence classification error), matches the original total resolved activity, and uses no more modeled work. For v = 0 an uncoupled bit can match positive activity with zero work; if activity is zero a frozen state suffices.
 
-More generally, preserving v and K specified finite symmetric-loss risks requires at most K+2 confidence magnitudes and therefore at most 2(K+2) states by the same finite linear-program argument. This is a decision-specific reduction, not a general equivalence of output laws, temporal dynamics, adaptive interactions, joint work fluctuations or implementation cost. It gives an existence bound, not necessarily a unique or smallest architecture, and does not imply that an optimum over an unlimited device class is attained.
+For K = 1 this gives at most six states. These are decision-specific reductions with free observation of a prepared branch label, not general equivalences of output laws, temporal dynamics, adaptive interactions, joint work fluctuations or implementation cost. The bounds are existential, not necessarily minimal, and do not imply that an optimum over an unlimited device class is attained.
 
 `python3 04_Experiments/tracking_bound.py` checks one four-to-three-magnitude example: it preserves E|m| and E|m|³, constructs the compressed branches at the same activity, and verifies that their modeled work decreases. This is a numerical illustration of the finite linear-program argument, not evidence of equivalence for other tasks.
 
