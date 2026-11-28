@@ -56,3 +56,13 @@ A combined substitution guarantee would need both a behavioral statement such as
 3. Behavioral approximation and resource feasibility are distinct guarantees; neither automatically implies the other.
 4. Compare any stronger claim against established probabilistic simulation and compositional abstraction literature, including [Lavaei et al.](../01_Literature/Lavaei et al 2017.md), and against [Censi](../01_Literature/Censi%202016.md) for design-level resource relations.
 5. Before claiming physical relevance, specify how observed physical systems, encoding and decoding, control, interface cost and uncertainty support the chosen mathematical model.
+
+## 6. Worst-case interpretation of the one-step bound
+
+Under the assumptions of §3, and allowing all input distributions, all finite-output stochastic postprocessing contexts including the identity on Y, and all losses taking values in [0,1], the earlier bound is tight:
+
+    sup_{μ,K,ℓ} |L(P,K) − L(Q,K)| = max_{x∈X} TV(P(·|x), Q(·|x)).
+
+The upper bound is the argument in §3 with δ equal to the right-hand side. For the reverse inequality, choose an input x* attaining the maximum and put all input probability on x*. Choose K to be the identity and choose loss ℓ(x,z) = 1 when P(z|x*) > Q(z|x*) and 0 otherwise. The difference of expected losses is then the sum of the positive differences P(z|x*) − Q(z|x*), which equals their total-variation distance. Thus equality holds.
+
+This is a standard finite-probability observation, not a novel result. It relies on a maximization over every bounded loss and a context that can expose all outputs. For a restricted task or context family the supremum may be smaller; total variation need not equal its task-specific difference.
