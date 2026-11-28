@@ -49,4 +49,6 @@ The standard-library check `04_Experiments/delayed_benchmark.py` independently i
 
 The work comparison now applies explicit hypothetical loss and work intervals to its two fixed-design examples. It gives sufficient conditions for a robust ordering and notes that nominal budget saturation gives no feasibility margin under nonzero symmetric work uncertainty. No physical uncertainty bounds have been inferred from the idealized models.
 
+For the current-input task at γ = r, the [restricted work comparison](../03_Theory/Restricted%20cross-substrate%20work%20comparison.md#optimal-rc-decoding-for-the-current-target) now derives the unrestricted RC posterior and evaluates it numerically. Both illustrative budget orderings persist for that current task; the delayed-task unrestricted RC ordering is still unresolved. Quadrature convergence is checked, but no certified numerical error bound or physical cost validation is claimed.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

@@ -50,6 +50,19 @@ For example, choose γ = r = 1, h = 0 and work in units where θ = 1 and the uni
 
 For an explicitly delayed target with the same parameters but h = 1, f₁ = 3/(2e). At the first work rate the capacities become approximately 0.073535 for RC and 0.076126 for memory; at the second they become 0.283352 and 0.274815. The ordering is the same here because γ is held fixed in both systems. The two physical observations need not contain the same information despite yielding comparable scores on this one target.
 
+### Optimal RC decoding for the current target
+
+For h = 0 and γ = r, the unrestricted current-voltage decoder can be computed without assuming Gaussian signal statistics. Write Y for the normalized **noise-free** filtered signal V_signal/A and N for independent thermal voltage noise normalized by A. The observed voltage is V/A = Y+N, with Var(N) = 1/s. In the stationary telegraph model, Y has the arcsine density ρ(y) = 1/[π√(1−y²)] on (−1,1), and E[X_t | Y=y] = y. One way to derive this is to solve the stationary two-state transport equations: zero net probability flux gives P(X=+1 | Y=y) = (1+y)/2, and the remaining equation gives the arcsine density when λ/γ = 1/2. Related stationary distributions for telegraph-driven harmonic systems are established in the literature; see, for example, [Frydel (2022)](https://arxiv.org/abs/2207.08695). We have not reproduced that paper's full results.
+
+Consequently, with φ_σ the Gaussian density of variance σ² = 1/s,
+
+    D(v) = ∫₋₁¹ ρ(y)φ_σ(v−y)dy,
+    N(v) = ∫₋₁¹ y ρ(y)φ_σ(v−y)dy,
+    E[X_t | V/A=v] = N(v)/D(v),
+    C_RC,Bayes(0) = ∫ N(v)²/D(v) dv.
+
+The decoder is generally nonlinear. The standard-library calculation `python3 04_Experiments/rc_bayes_current.py` evaluates these integrals using the substitution y = cos(φ) and midpoint quadrature. At η = 0.5 it gives RC Bayes capacity ≈ 0.060641 versus binary-memory capacity 0.062500; at η = 0.95 it gives RC Bayes ≈ 0.242055 versus memory 0.225625. Thus both selected current-target orderings persist when **both** single-observation decoders are unrestricted. The integrals are approximate; grid refinement and captured mass were checked, but no rigorous numerical error bound has been established. This calculation does not determine the unrestricted RC decoder or the ordering for h > 0, other parameters or full implementation costs.
+
 At fixed γ,r and equal work, the common f_h² factor cancels in the ordering for any finite h. The RC affine score is higher exactly when
 
     (1−qη²) atanh(η) > η.
