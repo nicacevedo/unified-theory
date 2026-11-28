@@ -99,6 +99,18 @@ The datasheet also lists a 30 pA typical input-bias current at 25 °C under its 
 
 This example shows why an ideal source-work frontier alone does not determine a practical design ranking. It does not establish which architecture is more efficient after **both** systems' readout and control costs are modeled.
 
+#### A physical scale ambiguity in the ideal RC frontier
+
+The ideal comparison has a useful scale invariance. At fixed θ, γ and telegraph input, transform the circuit parameters for any k > 0 as
+
+    A' = kA,     C' = C/k²,     R' = k²R.
+
+Then R'C' = RC, s' = A'²C'/θ = s, and both the ideal signal-work rate and all affine target capacities in this benchmark are unchanged. Indeed, if the same input and Brownian path are used, the stationary voltage transforms as V'_t = kV_t; an ideal decoder can undo that scale change. This is a mathematical equivalence within the noise model, not evidence that the transformed components exist or have equal implementation costs.
+
+A fixed physical readout generally breaks the equivalence. A comparator's threshold, offset, input current, capacitance, supply and switching behavior do not automatically scale with k. For example, multiplying A by 1000 in the earlier illustrative C = 1 pF, R = 1 TΩ circuit changes the ideal parameters to A ≈ 33.7 mV, C = 1 aF and R = 10¹⁸ Ω, while keeping the ideal source-work and normalized accuracy fixed. The nominal thermal voltage standard deviation scales from 64.4 μV to 64.4 mV, changing the ratio of a fixed 8.5 mV illustrative threshold to that noise scale by a factor of 1000. The transformed extreme component values are an algebraic example, not a feasible design or a prediction for the cited comparator.
+
+Therefore the ideal loss–source-work frontier alone cannot determine the effect of a fixed readout or the complete implementation cost. A physical comparison must constrain absolute voltage, capacitance, resistance and readout interfaces in addition to the dimensionless s and response rate; it must also justify the circuit model within those ranges.
+
 An idealized *static* offset already changes the one-bit task. Let B = 1{V > b}, let Z ∈ {−1,+1} be fair, and define u = Pr(B=1 | Z=+1), v = Pr(B=1 | Z=−1), and p = (u+v)/2. For 0 < p < 1, the optimal current-bit squared-error capacity is
 
     C_bit = (u−v)²/[4p(1−p)].

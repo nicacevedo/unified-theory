@@ -79,4 +79,6 @@ The same comparison now bounds a hysteretic relay's target correlation using bot
 
 The mixing bound also applies to a selected delayed target: with the same hypothetical relay, its capacity upper bound is below the ideal binary-memory capacity at h = 1 s. This is an analytical comparison of the stipulated models, not empirical evidence about the comparator.
 
+The RC comparison now identifies a scaling ambiguity: changing amplitude, resistance and capacitance together can leave ideal response, normalized accuracy and source work unchanged while changing the readout's absolute voltage scales. Thus an ideal frontier cannot by itself establish physical feasibility or readout cost; absolute component and interface constraints matter.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
