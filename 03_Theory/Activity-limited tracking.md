@@ -2,6 +2,12 @@
 
 **Question:** The [thermodynamic tracking bound](Thermodynamic%20tracking%20bound.md) shows that a fast binary memory approaches the best current-target capacity per unit dissipation. Real devices also have limited switching activity. Does the same architecture remain best when activity is the scarce resource? This note gives a counterexample: a device with a quiet state and brief informative excursions can outperform the direct binary memory. The results are conditional model calculations for the symmetric telegraph benchmark and do not rank physical devices or establish a universal optimal architecture.
 
+> **Revision, 28 November 2026 (evening).** The qualitative conclusion below stands: the direct binary memory is not optimal when activity is scarce. The sentinel is **not** the optimal activity-limited architecture, though. The exact joint work–activity region, derived later in the [tracking-bound note](Thermodynamic%20tracking%20bound.md#a-joint-workactivity-capacity-bound), shows the following.
+> - **Activity-only ceiling.** Without a work limit, the best achievable capacity is min(1, 2A/r), not A/r. A prepared mixture of a quiet state and a strongly coupled direct bit approaches it. That bit makes the |Δm| ≈ 2 jumps described below, so it reaches 2A/r rather than A/r.
+> - **Joint budgets.** The minimum-work frontier at given capacity and activity is attained by a gated memory, which is a quiet branch mixed with one direct bit. A single irreducible device can only approach it, not attain it. The direct bit is work-optimal only above an explicit activity threshold A_crit(C) ∼ 3r/(2C).
+>
+> The sentinel calculation is kept as a correct but suboptimal example. It shows that a quiet state makes capacity linear in activity. The constant is A/r, against the attainable 2A/r.
+
 ## Setting
 
 The signal is the stationary symmetric telegraph X_t, flipping at rate r/2 in each direction. The device Z_t is a stationary jump process that does not influence X. The task is the current target X_t under MSE, with capacity C = E[m(Z_t)²] where m = E[X_t | Z_t]. The activity A is the device's mean total jump rate. Write J for the stationary flux of each jump and Δm for the change in posterior mean across it.
@@ -60,7 +66,7 @@ The resource vector (dissipation, activity) has **no single best architecture** 
 - **Dissipation-limited:** use fast, saturating binary switching, which has no lag and no dispersion.
 - **Activity-limited:** sparse, event-like excursions from a quiet state can provide a linear rather than quadratic dependence of capacity on activity, with modeled work per unit capacity growing logarithmically in 1/A in the stated limit.
 
-The joint frontier C*(b, A) is not yet derived. Earlier random searches show that three-state passive devices exceed the best memory design under joint budgets, so the memory family is not extremal there.
+*Superseded:* the joint frontier C*(b, A) has since been derived exactly; see the revision note at the top. Its extremal family is a gated direct memory, not the three-state sentinel chain.
 
 Here b/C, the modeled work rate per unit capacity, grows roughly logarithmically as the activity is reduced; the total work rate b itself can tend to zero. This resembles familiar engineering intuitions about event-driven sensing and sparse codes, but the resemblance is only an analogy. No biological or neuromorphic claim follows from this toy model.
 
