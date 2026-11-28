@@ -67,6 +67,8 @@ The same note now gives an analytic non-garbling argument for the full noisy RC 
 
 For one telegraph input and the same ideal-work budget, the cross-substrate comparison now contrasts two allowed response rates. Both models prefer the faster rate for the current target and the slower rate for a three-second-old target. This compares two fixed candidates, not globally optimized or complete devices.
 
+Within the idealized family that varies all positive response rates at a fixed modeled work budget, the affine RC and single-bit memory scores have no finite maximizing rate for the current target, but each has at least one finite maximizer for any strictly past target. This existence result does not establish uniqueness and can change under component, switching or control constraints.
+
 For the current binary target, the comparison now also gives an analytic sufficient condition under which the binary memory's one-bit observation dominates the prescribed zero-threshold RC bit at equal ideal work. It does not order the full analog voltage or establish a complete-device advantage.
 
 In the opposite, unbounded ideal-work limit, the same current-target one-bit model gives a strict advantage to the RC sign. Thus at least one ordering reversal exists by continuity for fixed response and input rates. Neither the location nor uniqueness is established, and the limit omits the physical cost of the actual readout and controller.

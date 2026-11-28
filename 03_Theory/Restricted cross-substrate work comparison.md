@@ -307,6 +307,19 @@ To make that distinction concrete, keep the **same** telegraph input with r = 1 
 
 At h = 0 the faster response wins within each substrate; at h = 3 s the slower response wins. The associated matched parameters are s = 0.84 and η ≈ 0.78796 for γ = 0.2, and s = 0.21 and η ≈ 0.44217 for γ = 2. The mechanism is the balance between responsiveness to recent inputs and retention of older ones, with coupling adjusted to the same modeled work budget. This comparison selects only between **two stipulated rates**; it does not locate the global optimum over γ or include full implementation costs. The input generation, decoder access and physical design constraints must still be specified for a real design decision.
 
+### Optimizing response rate under the ideal work budget
+
+The full positive response-rate family admits a limited analytical conclusion. Fix r > 0, h ≥ 0 and a positive modeled mean work budget W. Set w = W/θ, b = w/r > 0 and q = γ/(γ+r). For each γ > 0, both models maximize their stated scores by using the budget, so
+
+    s = b/q,    η atanh(η) = b/q,
+    C_RC(h;γ) = f_h²/[q(1+1/b)],    C_M(h;γ) = η²f_h².
+
+The RC score is for an affine decoder; the binary memory score is optimal for its current bit. At h = 0, f₀ = q. The RC score q b/(1+b) increases strictly with γ. For memory, η decreases as γ and q increase, while ηq = b/atanh(η) increases; its score also increases strictly. Each approaches a finite supremum as γ → ∞, with no finite optimizer in this ideal family. Infinite speed is a limiting design, not a physical implementation.
+
+For every fixed h > 0, both scores tend to zero as γ → 0⁺ and have finite positive limits as γ → ∞. Let η∞ be the solution of η∞ atanh(η∞) = b. As γ → ∞, q = 1−r/γ+O(γ⁻²), while f_h = exp(−rh)[1+r/γ+O(γ⁻²)] up to an exponentially small term. The memory coupling has η = η∞ + [r b/(γF'(η∞))]+O(γ⁻²), where F(η)=η atanh(η) and F' > 0. Hence each score exceeds its own infinite-speed limit for sufficiently large finite γ. Continuity then implies that each has at least one finite positive global maximizer. This argument does not establish uniqueness or identify the maximizing rate.
+
+The conclusion assumes the same ideal work budget and allows arbitrarily large or small γ with no component, switching-rate, observation or control constraints. In particular the memory's mean flip rate can grow without bound as γ grows. It does not establish the optimum for an unrestricted nonlinear RC decoder or for a real device.
+
 For a reproducible numerical check, run `python3 04_Experiments/delayed_benchmark.py`. It checks the response kernel against midpoint integration, the binary memory's current correlation against a four-state stationary master equation in exact rational arithmetic, and the two illustrative ordering reversals. The integration and logarithms use floating point; this checks the formulas, not the physical implementations or all parameter values.
 
 ### What the abstraction results do and do not certify
