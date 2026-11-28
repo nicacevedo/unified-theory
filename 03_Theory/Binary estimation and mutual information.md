@@ -20,7 +20,7 @@ For |m| ≤ 1,
     m²/2 ≤ f(m) ≤ (log 2)m²,
     C_MSE/2 ≤ I(Z;O) ≤ (log 2) C_MSE.
 
-To see this, expand f(m) = Σ_{n≥1} m^{2n}/[2n(2n−1)] for |m| < 1 and extend by continuity to the endpoints. The first term gives the lower bound; all coefficients are nonnegative and sum to log 2, giving the upper bound. These bounds require a fair binary target and optimal unrestricted squared-error decoding. They are not bounds on linear capacity for an arbitrary observation without further work.
+To see this, expand f(m) = Σ_{n≥1} m^{2n}/[2n(2n−1)] for |m| < 1 and extend by continuity to the endpoints. The first term gives the lower bound; all coefficients are nonnegative and sum to log 2, giving the upper bound. These two-sided bounds require a fair binary target and optimal unrestricted squared-error decoding. Since optimal linear capacity cannot exceed unrestricted capacity, the lower bound I ≥ C_linear/2 also holds. The corresponding upper bound in terms of C_linear need not hold for arbitrary observations.
 
 ## Different rankings are possible
 
