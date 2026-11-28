@@ -23,3 +23,5 @@ The [two-sample RC analysis](../03_Theory/RC%20observation%20history.md) shows t
 ## Follow-up: measurement and retention
 
 The [observation-protocol note](../03_Theory/RC%20observation%20protocol%20costs.md) separates the benefit of the earlier sample from the cost of retaining it. [Sagawa and Ueda (2009)](../01_Literature/Sagawa%20and%20Ueda%202009.md) show why measurement and reset costs depend on the memory and protocol; their results do not assign a universal cost to the ideal analog observation used here.
+
+A further calculation in the [protocol-cost note](../03_Theory/RC%20observation%20protocol%20costs.md) adds stipulated independent retention noise. The earlier sample is no longer always more accurate: a simple threshold compares its added noise variance with the stationary sampled-voltage variance. It remains a model comparison, not a measured device result.

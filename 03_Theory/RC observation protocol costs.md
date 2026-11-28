@@ -29,3 +29,19 @@ If E_src is signed work and m values are actual consumption, summing them is mea
 ## What would make this physical
 
 Specify an actual non-loading sampling/readout mechanism; finite precision and noise; how the stored value survives until use; the probability distribution of memory states; initialization and reuse/reset; and the work, heat and source boundaries. Derive or source costs for that particular protocol. If sampling alters the circuit, recalculate its dynamics and task error rather than adding a cost to the old formula. No universal energy-per-sample or energy-per-bit claim follows from the present model.
+
+## An imperfect retained sample
+
+To see how an ideal retention assumption can affect the comparison, suppose that retaining the earlier sample gives r = y_{n−1}+e, where e is independent of the inputs and thermal circuit noise, has mean zero and variance ρ² ≥ 0. The late measurement remains y_n without additional instrument noise. Both protocols use a single linear readout at time n, and the estimator knows the model parameters. This is a stipulated retention-noise model, not a derived physical storage mechanism.
+
+Write V = Var(y_n) = σ²[(1−a)/(1+a)+η] > 0. The early protocol's normalized error reduction is
+
+    C_early,noisy = (1−a)² σ²/(V+ρ²).
+
+The late protocol's is C_late = a²(1−a)²σ²/V. Therefore early-and-retain is more accurate precisely when
+
+    ρ² < V(1/a² − 1),
+
+and both are equally accurate at equality. Above the threshold, the later noiseless-instrument sample is better under the stated model. The result follows by comparing the two positive denominators; it does not require Gaussian noise. The notation “noiseless-instrument” does not remove the circuit's thermal noise.
+
+This threshold quantifies a benefit that can disappear if retention is sufficiently noisy. It assumes the late sample is available without an analogous instrument-noise penalty, so it is not a fair complete device comparison by itself. Neither retention energy nor accuracy–energy relationships are specified; those require a concrete physical mechanism.
