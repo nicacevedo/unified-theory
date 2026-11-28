@@ -546,6 +546,12 @@ where qₓₓ is the negative diagonal of Q. Minimizing e subject to these linea
 
 Indeed, the input contribution is at most −λ_min(1−e)+q_max e. This recovers the sharp symmetric formula when all off-diagonal rates equal k. The same per-incorrect-state cap and observation restrictions apply; a cap only on expected activity is insufficient for this derivation.
 
+The rate argument also extends beyond classification. Let c(x,a) be any finite loss on finite signal and action sets, c_min(x)=minₐc(x,a), and let a(Z) be a fixed input-blind decoder. Suppose the device's total exit rate is at most K whenever c(X,a(Z))>c_min(X). Write cₐ(x)=c(x,a) and (Qcₐ)(x)=Σᵧqₓᵧc(y,a). Stationarity implies the linear constraint
+
+    Σₓ,ₐuₓₐ(Qcₐ)(x) ≤ K Σₓ,ₐuₓₐ[c(x,a)−c_min(x)].
+
+The proof is pointwise: a device jump cannot decrease the loss by more than its current gap above c_min(x), so the device generator contributes at least minus K times that gap; at an already optimal action it cannot decrease the loss at all. Minimize Σuₓₐc(x,a) subject to this constraint, u≥0 and row sums π to obtain an architecture-independent LP lower bound under the rate cap. It need not be tight. Zero–one classification has (Qcₐ)(x)=−qₓₐ and gap 1{x≠a}, recovering the preceding LP. This result uses stationary finite-state jump dynamics and does not impose or estimate a work budget.
+
 There is also a conditional large-alphabet comparison. Fix the input relaxation rate r=dk, normalized activity a=A/r, and accuracy advantage t∈(0,1) as d grows. Then the classification accuracy tends to t, and
 
     lim_{d→∞} W*/(rθ log d) = t    if a>t,
