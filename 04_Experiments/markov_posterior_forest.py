@@ -90,6 +90,15 @@ def main():
                for x in range(3) for y in range(3) if x != y for i in range(3))
     assert abs(actual_activity-activity) < 1e-12
     assert abs(work-learning-V*math.atanh(z)) < 1e-12
+    flow_entropy = 0.0
+    for x in range(3):
+        for i in range(3):
+            for j in range(3):
+                if rates[x][i][j] > 0:
+                    fwd = pi[index(x,i)]*rates[x][i][j]
+                    rev = pi[index(x,j)]*rates[x][j][i]
+                    flow_entropy += fwd*math.log(fwd/rev)
+    assert abs(work-learning-flow_entropy) < 1e-12
     # Independently evaluate the convex action-mass formulation, including
     # its nonreversible-signal divergence and a convex-mixture check.
     def objective(mass, budget=activity):  # rows are signal states; columns are actions

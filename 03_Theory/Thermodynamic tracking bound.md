@@ -564,6 +564,19 @@ This is a finite linear program. Its value is the **exact infimum** of the task 
 
 An optimum can lie on a boundary or have one-way action fluxes. For K>0 and L>1 actions, mix any feasible solution with weight ε of the independent uniform action law u⁰ₓₐ=πₓ/L and zero action flux. Then add the same small flux δπₓ/L in each direction between each action pair at fixed x, taking 0<δ≤εK/(L−1). Balance is preserved, every u and paired flux is positive, and the cap still holds. The resulting finite-rate joint process is irreducible; its loss tends to the LP value as ε→0. Finite transition affinities can be supplied by resolved driving channels, which may require work: the LP does **not** bound that work or establish passivity. With K=0 the best constant action is optimal; L=1 is trivial. Input generation, driving, observation and decoding costs are outside this rate-only comparison.
 
+#### Combining work, activity and a rate cap
+
+The stationary-flow representation also gives a joint **convex** benchmark when the modeled work is charged. Retain the preceding balance, prior and uniform rate-cap constraints, add Σₓ,ₐ≠ᵦfₓₐᵦ≤A and Σₓ,ₐuₓₐc(x,a)≤R, and minimize
+
+    W/θ = D(u) + Φ(f),
+    Φ(f) = Σₓ Σₐ≠ᵦ fₓₐᵦ log[fₓₐᵦ/fₓᵦₐ],
+
+where D(u) is the signal-dissipation function in the finite-action benchmark above. Use 0 log(0/0)=0 and assign +∞ if a positive flux has zero reverse flux. The directed sum Φ counts both directions, equivalently one net-current times log flux ratio per undirected edge. Joint convexity of relative-entropy perspectives makes D+Φ convex in (u,f), while all constraints are linear.
+
+Under the same single-temperature, stationary bipartite boundary and allowing prescribed stationary distributions of reducible devices, this program gives the exact ideal work infimum. Necessity follows by coarsening hidden device states to their chosen actions: signal dissipation cannot increase under coarsening, and log-sum cannot increase device entropy production when channels and states are aggregated; action-preserving transitions may be discarded. Conversely, finite D and irreducible Q make each action column either zero or strictly positive in every input state; finite Φ pairs every positive flux with a positive reverse. Remove zero columns and set rates kₓₐᵦ=fₓₐᵦ/uₓₐ. With zero state energies and resolved channel work θ log(kₓₐᵦ/kₓᵦₐ), their stationary joint law and both rate budgets are exactly those specified, and mean work equals θ(D+Φ). Driven cycles are permitted. Thus hidden states cannot improve this ideal one-time work–activity–rate trade-off.
+
+For irreducible devices, the boundary requires care: adding small bridging flux can increase the loss. If A,K>0 and a finite-objective feasible point has loss **strictly below** R, mix toward it and then apply the bridging construction above, choosing the added flux small enough to preserve both budgets and loss≤R. This approaches the same infimum with irreducible, finite-affinity devices. At a boundary target without such slack, irreducible attainability or equality of infima requires separate analysis; relaxing the loss is not the same guarantee. As elsewhere, the result excludes input generation and the physical cost of the decoder and controls, and it does not preserve temporal tasks or claim passivity of driven cycles.
+
 There is also a conditional large-alphabet comparison. Fix the input relaxation rate r=dk, normalized activity a=A/r, and accuracy advantage t∈(0,1) as d grows. Then the classification accuracy tends to t, and
 
     lim_{d→∞} W*/(rθ log d) = t    if a>t,
