@@ -26,3 +26,5 @@ The article offers a perspective, examples and a proposed direction for formaliz
 ## Extended version: a point for follow-up
 
 The separately identified [extended preprint](https://arxiv.org/html/2307.15408) develops fluent computing in §7. Sections 7.2–7.3 distinguish binding and coupling and use modeled observers to describe relationships within and across abstraction levels. This initial examination is not a verification of its complete formalism or theorems; check those sections in detail before comparing its abstraction guarantees with a proposed finite-state model.
+
+The extended preprint §7.3 explicitly calls its cross-level update schema incomplete with respect to synchronizing temporal progressions, leaving additional specifications to the modeler. It is a limitation acknowledged in that source, not a demonstrated gap in the subsequent literature. The formal observer is a modeling construct and should not automatically be identified with Horsman et al.'s computational entity.

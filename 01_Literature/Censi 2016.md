@@ -21,3 +21,7 @@ The project's proposed task–resource feasibility relation and composition idea
 ## Specific comparison point
 
 In §III, Definition 10 specifies ordered functionality and resource spaces, an implementation set, and maps assigning each implementation its provided functionality and required resources. In §III-3, an interconnected design problem retains only implementation tuples satisfying the connection constraints. Thus, describing task feasibility with resource budgets and then composing such descriptions is not, by itself, a new contribution. What additional behavioral or representation-preservation guarantee a stochastic physical-computation model might provide remains an open comparison, not a demonstrated gap.
+
+## Further result checked
+
+Section VII, Theorem 1 states that monotone co-design problems are closed under interconnection. Its proof uses parallel, series and loop operators and the paper's specific definitions of monotonicity. Section III-3 cautions that its diagrams represent design constraints, not signal-flow diagrams. This is a precise reason to avoid claiming compositional resource design as new while also avoiding an unsupported identification with physical dynamical feedback.
