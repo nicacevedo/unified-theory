@@ -328,7 +328,7 @@ Thus every one-time decision problem about this fixed binary signal can again be
 
 The check `python3 04_Experiments/tracking_bound.py` constructs a two-state example with λ₊ = 0.3, λ₋ = 0.7, m₀ = 0.4, posterior values 0.8 and −0.2, and A = 0.4. It independently solves the four-state stationary generator and checks the posterior, activity and signal work against this formula. Floating-point agreement is a check of this example, not an exhaustive verification of the proof.
 
-There is also a finite-state reduction for K specified binary losses, including asymmetric losses, with finite attainable posterior Bayes risks. Given a finite-state device, let m_i be its signed posterior values, ρ_k(m_i) the kth loss's posterior risk, v = E|m| and R_k its Bayes risks. Solve the finite linear program
+For the fair-prior signal, there is also a finite-state reduction for K specified binary losses, including asymmetric losses, with finite attainable posterior Bayes risks. Given a finite-state device, let m_i be its signed posterior values, ρ_k(m_i) the kth loss's posterior risk, v = E|m| and R_k its Bayes risks. Solve the finite linear program
 
     minimize   Σ_i w_i m_i atanh(m_i)
     subject to w_i ≥ 0,  Σ_i w_i = 1,  Σ_i w_i m_i = 0,
@@ -337,6 +337,8 @@ There is also a finite-state reduction for K specified binary losses, including 
 The original weights are feasible. A minimizing extreme point has at most K+3 nonzero weights. Greedily pairing its positive and negative posterior masses requires at most n₊+n₋−1 two-state branches, plus at most one zero-posterior state; this yields at most 2(K+2) states. The passive branch construction preserves all K specified Bayes risks and v (hence classification error), matches the original total resolved activity, and uses no more modeled work. For v = 0 an uncoupled bit can match positive activity with zero work; if activity is zero a frozen state suffices.
 
 For K = 1 this gives at most six states. These are decision-specific reductions with free observation of a prepared branch label, not general equivalences of output laws, temporal dynamics, adaptive interactions, joint work fluctuations or implementation cost. The bounds are existential, not necessarily minimal, and do not imply that an optimum over an unlimited device class is attained.
+
+For the asymmetric telegraph, replace the prior constraint by Σ_iw_i m_i = m₀, preserve v = Σ_iw_i|m_i−m₀|, and minimize Σ_iw_i(m_i−m₀)[atanh(m_i)−atanh(m₀)]. The same linear-program and transport arguments give at most 2(K+2) states while preserving the K chosen risks, the prior and modeled activity, with no more modeled work. Classification error is (1−E|m|)/2; if it is not among the K losses and must also be preserved, impose E|m| as one additional constraint, giving at most 2(K+3) states. For a fair prior this extra moment equals v and is already preserved. The same branch-preparation, readout and temporal limitations apply.
 
 `python3 04_Experiments/tracking_bound.py` checks one four-to-three-magnitude example: it preserves E|m| and E|m|³, constructs the compressed branches at the same activity, and verifies that their modeled work decreases. This is a numerical illustration of the finite linear-program argument, not evidence of equivalence for other tasks.
 
