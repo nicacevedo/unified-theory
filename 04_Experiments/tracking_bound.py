@@ -325,6 +325,48 @@ def main():
     assert signal_work_multi >= learning_multi+divergence*math.atanh(divergence/(2*activity_multi))-1e-12
     print('Nonreversible three-state signal: work–activity inequality checked.')
 
+    # Construct a driven device saturating the same inequality for a chosen
+    # two-posterior ensemble; solve its six-state stationary law independently.
+    desired = ((.5, .3, .2), (1/6, 11/30, 7/15))
+    weights, budget_activity = (.5, .5), 1.0
+    d = [[weights[i]*sum(desired[i][y]*signal_Q[y][x] for y in range(3))
+          for x in range(3)] for i in range(2)]
+    variation = sum(abs(value) for row in d for value in row)
+    flow_ratio = variation/(2*budget_activity)
+    assert 0 < flow_ratio < 1
+    saturated_Q = [[0.0]*6 for _ in range(6)]
+    for x in range(3):
+        current = d[0][x]  # device current from state 0 to state 1
+        traffic = abs(current)/flow_ratio
+        forward = (traffic+current)/(2*weights[0]*desired[0][x])
+        reverse = (traffic-current)/(2*weights[1]*desired[1][x])
+        saturated_Q[idx_multi(x, 0)][idx_multi(x, 1)] = forward
+        saturated_Q[idx_multi(x, 1)][idx_multi(x, 0)] = reverse
+        for z in (0, 1):
+            for y in range(3):
+                if y != x:
+                    saturated_Q[idx_multi(x, z)][idx_multi(y, z)] = signal_Q[x][y]
+    for i in range(6):
+        saturated_Q[i][i] = -sum(saturated_Q[i])
+    pi_saturated = stationary(saturated_Q)
+    for x in range(3):
+        for i in (0, 1):
+            assert abs(pi_saturated[idx_multi(x, i)]-weights[i]*desired[i][x]) < 1e-12
+    learned = -sum(weights[i]*sum(
+        sum(desired[i][y]*signal_Q[y][x] for y in range(3))*math.log(3*desired[i][x])
+        for x in range(3)) for i in (0, 1))
+    observed_A = observed_work = 0.0
+    for x in range(3):
+        k01 = saturated_Q[idx_multi(x, 0)][idx_multi(x, 1)]
+        k10 = saturated_Q[idx_multi(x, 1)][idx_multi(x, 0)]
+        forward = pi_saturated[idx_multi(x, 0)]*k01
+        reverse = pi_saturated[idx_multi(x, 1)]*k10
+        observed_A += forward+reverse
+        observed_work += (forward-reverse)*math.log(k01/k10)
+    assert abs(observed_A-budget_activity) < 1e-12
+    assert abs(observed_work-learned-variation*math.atanh(flow_ratio)) < 1e-12
+    print('Driven multi-state posterior ensemble saturates the bound.')
+
     calculator = runpy.run_path(str(Path(__file__).with_name('tracking_frontier.py')))
     for work_budget, activity_budget in ((.1373265360835, .4375), (.1, 100.0)):
         c_star, v_star, p_star, gamma_star, eta_star = calculator['mse_frontier'](
