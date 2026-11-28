@@ -72,6 +72,12 @@ def main():
         assert linear <= bayes <= 1
         print(f"{n:<3} {float(linear):.9f}         {float(bayes):.9f}                    {float(bayes-linear):.9f}")
     print("All stationary equations and analytic linear results verified exactly.")
+    print("\nN=5 parameter examples: coupling, input rate, linear, optimal, gap")
+    for coupling, rate in ((F(1, 2), F(1)), (F(9, 10), F(1, 10))):
+        p = stationary(5, F(1), F(1), coupling, F(1), rate)
+        _, _, _, linear, bayes = capacities(5, p, F(1))
+        assert linear <= bayes <= 1
+        print(f"{float(coupling):.1f}  {float(rate):.1f}  {float(linear):.9f}  {float(bayes):.9f}  {float(bayes-linear):.9f}")
 
 
 if __name__ == "__main__":
