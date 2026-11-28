@@ -20,6 +20,9 @@ def main():
     assert max(abs(p-1/3) for p in prior) < 1e-12
     divergence = [[weights[i]*sum(posteriors[i][y]*Q[y][x] for y in range(3))
                    for x in range(3)] for i in range(3)]
+    compatibility = {(i, j) for i in range(3) for j in range(i+1, 3)
+                     if any(divergence[i][x]*divergence[j][x] < -1e-14 for x in range(3))}
+    assert compatibility == {(0, 1), (0, 2), (1, 2)}
     V = sum(abs(value) for row in divergence for value in row)
     activity = V  # z = V/(2A) = 1/2
     z = V/(2*activity)
@@ -96,6 +99,7 @@ def main():
     post_b = (posteriors[0], (1/6, 11/30, 7/15), (1/3, 1/3, 1/3))
     d_b = [[weights_b[i]*sum(post_b[i][y]*Q[y][x] for y in range(3))
             for x in range(3)] for i in range(3)]
+    assert max(abs(value) for value in d_b[2]) < 1e-14  # isolated compatibility vertex
     V_b = sum(abs(value) for row in d_b for value in row)
     A_b = 1.0
     l_b = -sum(weights_b[i]*sum(
