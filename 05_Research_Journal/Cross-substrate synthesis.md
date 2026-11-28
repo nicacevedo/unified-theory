@@ -95,4 +95,6 @@ The same family now has an explicit feasibility test for simultaneous accuracy, 
 
 The benchmark check now also verifies the memory flip-rate identity against the exact four-state stationary distribution and checks the numerical joint-constraint example. This tests the stated model algebra, not physical switching or power measurements.
 
+The shared benchmark now treats an uncertain target horizon using one fixed decoder and a minimax MSE criterion. For the stated telegraph models, the worst horizon on a bounded interval occurs at an endpoint; an example shows that covering a range can require more modeled work than a single known horizon. No complete physical resource claim follows.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

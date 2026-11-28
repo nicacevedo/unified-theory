@@ -113,3 +113,20 @@ For the binary memory, fix η ∈ (0,1) and r > 0, and vary γ > 0 without impos
     f_h = exp(−rh)[1+r/γ+O(γ⁻²)] + O(exp(−γh)/γ),
 
 so f_h is strictly larger than its infinite-speed limit for sufficiently large finite γ. Continuity then implies that at least one finite positive γ maximizes f_h, and hence C_M(h). No uniqueness is asserted. The result is specific to a **past** target and current memory observation under this model. Varying γ also changes the memory's signal-work rate, so this is not an optimum at fixed work.
+
+### A task with an uncertain memory horizon
+
+Fix γ,r > 0 and suppose the target horizon h lies in a known finite interval I = [h_min,h_max] ⊂ [0,∞), but the decoder must use **one fixed current-state affine rule** without being told which h will be scored. Minimize the worst population MSE over h ∈ I. Let f_min = min_{h∈I} f_h. Then the minimax scores for the two benchmark observations are
+
+    C_RC,robust = f_min²/[q+θ/(A²C)],
+    C_M,robust  = η² f_min².
+
+For example, a binary-memory decoder aM has loss 1+a²−2aηf_h. Its worst loss for a ≥ 0 occurs at f_min, and a = ηf_min minimizes that worst loss. A negative coefficient cannot improve the worst loss because f_h > 0. An intercept only adds its square under the stationary sign symmetry. The voltage calculation is identical with its own observation variance and covariance. Thus these are single-decoder minimax results, not an assumption that the decoder is told h for free. They use the same single-state and affine-readout restrictions as the benchmark; the memory result is also minimax over all functions of its binary state.
+
+For γ ≠ r, f_h has one peak at
+
+    h_peak = log[2γ/(γ+r)]/(γ−r),
+
+and when γ = r the peak is 1/(2γ). This follows by differentiating the displayed f_h formula; f_h increases before the peak and decreases afterward. Therefore its minimum on a closed interval occurs at an endpoint: f_min = min(f_{h_min},f_{h_max}). If all h ≥ 0 are allowed, f_h → 0 as h → ∞ and the best worst-case score is zero for either one-state affine decoder.
+
+For γ = r = 1 s⁻¹, h ∈ [0,2] s gives f_min = f₂ = 2.5 exp(−2) ≈ 0.33834. Requiring robust memory capacity at least 0.04 needs η ≥ 0.2/f₂ ≈ 0.5911 and modeled work P_M/θ ≥ 0.2008 s⁻¹. For the single known horizon h = 1 s, the same accuracy needs only η ≈ 0.3624 and modeled work ≈ 0.06881θ per second. These are fixed-γ ideal-memory calculations; the source and readout boundaries remain incomplete and no general resource optimum is implied.
