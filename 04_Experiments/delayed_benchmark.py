@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Independent checks of the delayed RC/binary-memory benchmark."""
+import math
+import runpy
+from fractions import Fraction as F
+from pathlib import Path
+
+solve = runpy.run_path(str(Path(__file__).with_name("molecular_stationary.py")))["solve"]
+
+
+def kernel(gamma, r, h):
+    if gamma == r:
+        return math.exp(-gamma*h) * (gamma*h + .5)
+    return gamma * ((math.exp(-r*h)-math.exp(-gamma*h))/(gamma-r)
+                    + math.exp(-gamma*h)/(gamma+r))
+
+
+def quadrature(gamma, r, h):
+    # Midpoint quadrature of the original convolution; omitted tail < exp(-40).
+    end = h + 40/min(gamma, r)
+    n = 80000
+    ds = end/n
+    return sum(gamma * math.exp(-gamma*(i+.5)*ds-r*abs(h-(i+.5)*ds))
+               for i in range(n))*ds
+
+
+def stationary_correlation(gamma, r, eta):
+    # States (X,M) = (-1,-1),(-1,+1),(+1,-1),(+1,+1).
+    states = [(x, m) for x in (-1, 1) for m in (-1, 1)]
+    lookup = {s: i for i, s in enumerate(states)}
+    q = [[F(0) for _ in states] for _ in states]
+    for i, (x, m) in enumerate(states):
+        for nxt, rate in (((-x, m), r/2), ((x, -m), gamma*(1-eta*m*x)/2)):
+            q[i][lookup[nxt]] += rate
+            q[i][i] -= rate
+    a = [[q[j][i] for j in range(4)] for i in range(4)]
+    a[-1] = [F(1)]*4
+    pi = solve(a, [F(0)]*3+[F(1)])
+    assert all(sum(pi[i]*q[i][j] for i in range(4)) == 0 for j in range(4))
+    return sum(pi[i]*x*m for i, (x, m) in enumerate(states))
+
+
+def main():
+    for gamma, r, h in ((1., 1., 0.), (1., 1., .7), (2., 1., .7), (.5, 2., 1.)):
+        exact = kernel(gamma, r, h)
+        numeric = quadrature(gamma, r, h)
+        assert abs(exact-numeric) < 2e-6
+        print(f"gamma={gamma:g}, r={r:g}, h={h:g}: kernel={exact:.9f}, quadrature={numeric:.9f}")
+    assert stationary_correlation(F(1), F(1), F(1, 2)) == F(1, 4)
+    print("Four-state stationary correlation verified in exact arithmetic.")
+    for eta in (.5, .95):
+        q = .5
+        s = eta*math.atanh(eta)
+        work = .5*s
+        rc = .25/(q+1/s)
+        mem = .25*eta*eta
+        print(f"eta={eta:.2f}: equal modeled work={work:.9f}, RC={rc:.9f}, memory={mem:.9f}")
+    assert .25/(.5+1/(.5*math.atanh(.5))) < .25*.5**2
+    assert .25/(.5+1/(.95*math.atanh(.95))) > .25*.95**2
+
+
+if __name__ == "__main__":
+    main()

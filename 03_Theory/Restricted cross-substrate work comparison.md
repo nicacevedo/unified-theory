@@ -54,6 +54,8 @@ At fixed γ,r and equal work, the common f_h² factor cancels in the ordering fo
 
 Different task horizons can still change the preferred response rate if γ is also optimized; that is a separate design problem. This comparison fixes γ and is not evidence of a general horizon-independent ranking.
 
+For a reproducible numerical check, run `python3 04_Experiments/delayed_benchmark.py`. It checks the response kernel against midpoint integration, the binary memory's current correlation against a four-state stationary master equation in exact rational arithmetic, and the two illustrative ordering reversals. The integration and logarithms use floating point; this checks the formulas, not the physical implementations or all parameter values.
+
 ### What the abstraction results do and do not certify
 
 The examples compare specific task losses and explicitly modeled mean work. They do not supply a common, close joint behavior–resource law or a matched family of all protocols, so the repository's total-variation and achievable-region guarantees cannot be invoked to certify the entire physical comparison. Moreover, the continuous voltage and binary output laws are mutually singular at positive temperature. A physical uncertainty analysis would need justified bounds on task loss and work for each implementation and a policy correspondence; no arbitrary numerical error bars are assumed here.
