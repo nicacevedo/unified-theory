@@ -240,6 +240,12 @@ where the first inequality is Jensen's inequality applied with weights (a_e+b_e)
 
 For given A and b, the right-hand side H(c) = F(c)+c atanh(rc/(2A)) is strictly increasing from zero to infinity on 0 ≤ c < min(1,2A/r), so its unique root H(c)=b is an explicit-to-compute upper bound on C. For example, r = 1, A = 0.4375 and b ≈ 0.13733 give C ≤ 0.11677; the work-only bound is approximately 0.13110. The inequality is necessary, not shown sharp, and activity is not itself energy. Dynamical-activity and dissipation bounds are established subjects of thermodynamic speed-limit theory; compare [Shiraishi, Funo and Saito (2018)](https://arxiv.org/abs/1802.06554). No novelty or complete-device resource claim is made here.
 
+The same proof also gives a complementary bound that is stronger at sufficiently small positive C for fixed finite A/r:
+
+    b ≥ C + √[2r/(3A)] C^(3/2).
+
+Indeed, for X = |m| and v = E[X] > 0, two Cauchy–Schwarz inequalities give E[X⁴] ≥ C³/v². The series for F yields E[F(m²)] ≥ C+E[X⁴]/3, while atanh(rv/(2A)) ≥ rv/(2A). Combining these estimates with the stronger v-dependent inequality and applying the arithmetic–geometric mean inequality gives the displayed result. For the preceding numerical parameters it gives C ≤ 0.09893. Both bounds are necessary and may be used together; neither is shown sharp. The stronger small-C term does not imply a universal linear efficiency gap.
+
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
 - Compare 400 random passive devices of 2–5 states with the best direct-memory design meeting both budgets (b and A), searched over a γ grid.

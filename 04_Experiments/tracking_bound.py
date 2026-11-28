@@ -100,6 +100,8 @@ def check_chain(res, tol=1e-9):
         assert traffic < 1, "finite reversible traffic"
         lower = res['learning'] + res['r']*res['mean_abs_m']*math.atanh(traffic)
         assert lhs + 1e-8*max(1.0, lhs) >= lower, "joint work–activity bound"
+        explicit = res['r']*(res['C'] + math.sqrt(2*res['r']/(3*res['activity']))*res['C']**1.5)
+        assert lhs + 1e-8*max(1.0, lhs) >= explicit, "low-capacity activity bound"
     # Kinetic bound (no thermodynamics): r C <= sum J |Delta m| <= 2 A.
     assert res['r'] * res['C'] <= res['weighted_activity'] + tol <= 2 * res['activity'] + 2 * tol, "activity"
     return res['r'] * F(res['C']) / lhs if lhs > 1e-12 else 0.0
