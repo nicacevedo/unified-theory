@@ -271,6 +271,17 @@ This is exactly the objective in the confidence optimization. Choosing its minim
 
 The construction is deliberately nonergodic: its branch occupancy is a prepared stationary mixture and the quiet and active branches never communicate. It assumes free preparation, branch identification and decoding, and excludes source generation, control, hidden hardware and physical switching costs. For r = 1, A = 0.4375 and b ≈ 0.13733, the numerical optimum has C ≈ 0.09464, p ≈ 0.22654, γ ≈ 7.35117 and η ≈ 0.73426; these values are illustrative, not certified decimal enclosures.
 
+#### Exact joint estimation–classification region
+
+The same calculation characterizes both losses simultaneously. For finite work budget b ≥ 0 and resolved-activity budget A > 0, define C = E[m²] and v = E|m|. In the stated finite-state class, allowing reducible stationary devices, the achievable pairs consist exactly of (0,0) and the points satisfying
+
+    C > 0,    C < v ≤ √C,    rv < 2A,
+    v[atanh(C/v)+atanh(rv/(2A))] ≤ b.
+
+Necessity follows from the tilted-Jensen and traffic inequalities, Cauchy–Schwarz, and finite work. Sufficiency follows from the gated-bit construction: set p = v²/C and a = C/v, then choose its rates as above to use activity A and work equal to the left-hand side. The pair (0,0) is achievable even at b = 0. The optimal squared-error loss is 1−C, while optimal binary-classification error is (1−v)/2. Thus this region preserves both criteria instead of assigning each device one universal capability score.
+
+At equality in the work bound, points requiring a nontrivial gate are approached but not attained when irreducibility is required; the subsequent rare-gate construction specifies the stationary approximation. The region does not include input generation, observation, preparation, finite-time operation or other physical resources, and does not characterize arbitrary losses or device-history readout.
+
 #### Irreducible approximation
 
 For an interior mixture 0 < p < 1, the same frontier is a **supremum** even if the finite-state passive device is required to be irreducible. Put ℓ = atanh(η). Add gate transitions, with δ,α,β > 0,
