@@ -298,6 +298,18 @@ All these rates and couplings are finite. The activity of branch j is r p_j a_j/
 
 For any specified label-symmetric binary decision loss, its optimal current-state Bayes risk is an integral of its posterior-risk function against μ. The exact device-class optimization can therefore be posed over the finite-support laws satisfying this condition, rather than over every physical generator. This is a task-dependent decision reduction: it does not by itself prove that an optimizer exists for an arbitrary loss, handle asymmetric losses or input priors, remove the reducible-mixture assumption, or account for omitted physical resources. The two-moment and κ-family regions are special cases.
 
+There is also a finite-state reduction for any **one specified** label-symmetric binary loss with finite, attainable posterior Bayes risks. Given a finite-state device, let μ have support x_i, let ρ(x_i) be the loss's optimal posterior risk, and denote v = Σ_i μ_i x_i and R = Σ_i μ_iρ(x_i). Solve the finite linear program
+
+    minimize   Σ_i w_i x_i atanh(x_i)
+    subject to w_i ≥ 0,  Σ_i w_i = 1,
+               Σ_i w_i x_i = v,  Σ_i w_iρ(x_i) = R.
+
+The original weights are feasible. A minimizing extreme point has at most three nonzero weights, because there are at most three independent equality constraints. The branch construction above realizes those magnitudes with at most six states, preserves the specified Bayes risk **and** v (hence classification error), matches the original total resolved activity, and uses no more modeled work. For v = 0 an uncoupled bit can match positive activity with zero work; if activity is zero a frozen state suffices. All these statements assume the corresponding stationary ideal model and free observation of the prepared branch label.
+
+More generally, preserving v and K specified finite symmetric-loss risks requires at most K+2 confidence magnitudes and therefore at most 2(K+2) states by the same finite linear-program argument. This is a decision-specific reduction, not a general equivalence of output laws, temporal dynamics, adaptive interactions, joint work fluctuations or implementation cost. It gives an existence bound, not necessarily a unique or smallest architecture, and does not imply that an optimum over an unlimited device class is attained.
+
+`python3 04_Experiments/tracking_bound.py` checks one four-to-three-magnitude example: it preserves E|m| and E|m|³, constructs the compressed branches at the same activity, and verifies that their modeled work decreases. This is a numerical illustration of the finite linear-program argument, not evidence of equivalence for other tasks.
+
 #### A family connecting the two losses
 
 The same construction extends to posterior scores S_κ = E|m|^κ for every 1 < κ ≤ 2. For fixed finite budgets b ≥ 0 and A > 0, the exact achievable pairs (S_κ,v), allowing reducible stationary devices, are (0,0) and those satisfying

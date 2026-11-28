@@ -358,6 +358,30 @@ def main():
     assert abs(total_work-law_bound) < 1e-12
     print('Two-magnitude confidence-law construction verified.')
 
+    # A concrete three-support compression preserves classification and a
+    # cubic posterior score, while lowering the modeled work at fixed activity.
+    original = ((.25, .1), (.25, .3), (.25, .6), (.25, .9))
+    compressed = ((.3765625, .1), (.4125, .6), (.2109375, .9))
+    moment = lambda law, k: sum(weight*x**k for weight, x in law)
+    assert abs(moment(original, 1)-moment(compressed, 1)) < 1e-14
+    assert abs(moment(original, 3)-moment(compressed, 3)) < 1e-14
+    activity = .4
+    common_v = moment(original, 1)
+    common_z = common_v/(2*activity)
+    def modeled_work(law):
+        return sum(weight*x*math.atanh(x) for weight, x in law)+common_v*math.atanh(common_z)
+    assert modeled_work(compressed) < modeled_work(original)
+    new_activity = new_work = 0.0
+    for weight, a in compressed:
+        eta_c = (a+common_z)/(1+a*common_z)
+        q_c = a/eta_c
+        bit = binary_memory(q_c/(1-q_c), eta_c, r=1.0)
+        new_activity += weight*bit['activity']
+        new_work += weight*bit['signal_work']
+    assert abs(new_activity-activity) < 1e-12
+    assert abs(new_work-modeled_work(compressed)) < 1e-12
+    print('Three-magnitude task-specific compression verified.')
+
     for exponent in (1.1, 1.5, 2.0):
         score = branch*confidence**exponent
         recovered = (score/v)**(1/(exponent-1))
