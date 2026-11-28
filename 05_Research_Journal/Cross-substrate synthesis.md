@@ -73,4 +73,6 @@ The shared benchmark now derives how an ideal fixed observation delay affects a 
 
 The comparator scale check now also gives an exact one-bit MSE formula with a fixed offset and an illustrative Gaussian tail bound. This is a simple static threshold model; it does not predict the selected part's hysteretic, calibrated or time-dependent behavior.
 
+An ideal two-threshold relay now makes hysteresis an explicit readout state. Its risk difference from an instantaneous sign bit is bounded by the probability of lying inside the threshold band, but the bound is uninformative for the low-signal scale example. Band occupancy alone does not determine capacity because the relay stores its previous crossing.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

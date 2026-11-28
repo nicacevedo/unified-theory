@@ -109,6 +109,18 @@ This follows by projecting Z on the binary B; it is not the symmetric-threshold 
 
 using the standard Gaussian tail bound. This yields an exceedingly small capacity in **that hypothetical static-offset model**. It does not predict the TLV3691 output: ±3 mV is a typical offset specification, not a guaranteed fixed offset; a reference may compensate it, and the actual comparator has hysteresis and dynamic behavior omitted here. The example demonstrates the need to model threshold relative to signal and noise, not that this part necessarily fails or that every implementation has this cost.
 
+### Hysteresis is an additional state
+
+As a separate idealization, model a symmetric hysteresis relay with thresholds ±a, a > 0: it sets B = +1 after V crosses +a, sets B = −1 after V crosses −a, and retains its previous value inside the band. Assume continuous V, instantaneous transitions and a consistent initialized state. This captures the two-threshold principle described in [TI's comparator application note](https://www.ti.com/document-viewer/lit/html/SNOA997A/GUID-D384924B-32F9-4B99-8510-F82DAD094594); it is not a complete TLV3691 model.
+
+Unlike sign(V_t), B_t depends on voltage history. Let S_t = sign(V_t) and p_band = Pr(|V_t| < a). Outside the band B_t = S_t, up to zero-probability threshold conventions for this continuous voltage, so
+
+    Pr(B_t ≠ S_t) ≤ p_band.
+
+For any binary target Z ∈ {−1,+1}, the optimal single-bit squared-error risks satisfy |L*(B)−L*(S)| ≤ 4 p_band. To prove it, clip either estimator to [−1,1], use the same decision rule on the other bit, and note that the losses differ only when the bits differ and are at most 4. This is an accuracy bound, not a cost or hardware guarantee. Actual propagation delay, loading, asymmetric thresholds or extra readout noise can invalidate its premise.
+
+For scale only, impose a symmetric total hysteresis width of 17 mV, so a = 8.5 mV, on the preceding C = 1 pF ideal-voltage example. Since the bounded signal is within ±A and thermal voltage is Gaussian, a Gaussian tail bound gives Pr(|V| ≥ a) < 10⁻³⁷⁵⁹. Thus the bound based on p_band is essentially vacuous. It is **not** valid to conclude that the hysteretic bit carries no information: while V is in the band, B retains information about prior crossings. Predicting its capacity requires the joint dynamics and initialization, not just the stationary voltage marginal. These symmetric ideal thresholds are illustrative; the actual device's threshold, offset, delay, loading and calibration need not match them.
+
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
 
     Pr(B=b | Z=z) = (1+ρbz)/2,    b,z ∈ {−1,+1}.
