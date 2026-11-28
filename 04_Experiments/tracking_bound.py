@@ -365,7 +365,16 @@ def main():
         observed_work += (forward-reverse)*math.log(k01/k10)
     assert abs(observed_A-budget_activity) < 1e-12
     assert abs(observed_work-learned-variation*math.atanh(flow_ratio)) < 1e-12
-    print('Driven multi-state posterior ensemble saturates the bound.')
+    # The two-device-state graph is a forest, so the same rates admit passive
+    # potentials; their signal-switch work must equal the former driven work.
+    passive_energy = [[0.0, -math.log(
+        saturated_Q[idx_multi(x, 0)][idx_multi(x, 1)]
+        / saturated_Q[idx_multi(x, 1)][idx_multi(x, 0)])] for x in range(3)]
+    passive_work = sum(pi_saturated[idx_multi(x, i)]*signal_Q[x][y]
+                       *(passive_energy[y][i]-passive_energy[x][i])
+                       for x in range(3) for y in range(3) if y != x for i in (0, 1))
+    assert abs(passive_work-observed_work) < 1e-12
+    print('Driven and passive multi-state posterior realizations saturate the bound.')
 
     calculator = runpy.run_path(str(Path(__file__).with_name('tracking_frontier.py')))
     for work_budget, activity_budget in ((.1373265360835, .4375), (.1, 100.0)):
