@@ -57,3 +57,5 @@ The [restricted cross-substrate comparison](../03_Theory/Restricted%20cross-subs
 The [stationary master-equation experiment](../04_Experiments/Molecular%20stationary%20check.md) checks four finite population cases in exact arithmetic and compares linear and optimal current-count decoders. For the selected parameters the nonlinear decoder improves the N > 1 results slightly; this is a model-specific calculation, not empirical validation or a general bound.
 
 A second parameter choice in the same experiment gives a larger decoding gap, about 0.053 in normalized capacity. The exact projection identity explains why nonlinear current-count estimation is at least as good as linear estimation, while the example cautions against generalizing the size of the gap.
+
+A separate [history experiment](../04_Experiments/Molecular%20observation%20history.md) finds that retaining one earlier molecule state improves current-input estimation for a specified lag and parameter set. This adds an information-access comparison; the memory and observation costs are still excluded.
