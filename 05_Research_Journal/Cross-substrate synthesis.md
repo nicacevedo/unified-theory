@@ -1,0 +1,26 @@
+# Cross-substrate synthesis: current status
+
+## Question
+
+What can the electrical RC and discrete sensor–memory examples jointly establish about physical computational suitability? The examples can be organized by a common specification of dynamics, observation, task, protocol and resources. They do not yet provide a resource-matched ranking of physical architectures or evidence of a novel unified theory.
+
+## Results that have been established within declared models
+
+1. The [common framework](../02_Concepts/Common%20computational%20framework.md) makes the task, observation, admissible designs and accounting boundary explicit. The achievable-set notation is established decision-theory structure, not itself a contribution.
+2. The [incremental-capability identities](../03_Theory/Incremental%20computational%20capability.md) quantify when an additional observable reduces linear or unrestricted squared-error loss. More information is weakly beneficial for accuracy when the decoder can ignore it; it may consume additional resources.
+3. The RC example gives restricted estimation and source-work expressions. The [shared bounded-input comparison](../03_Theory/Restricted%20cross-substrate%20work%20comparison.md) matches a specific input and loss, but not the complete physical resource boundaries.
+4. The [sensor–memory model](../03_Theory/Evolving%20sensor%20and%20driven%20memory.md) has exact finite-state numerical checks. Its additional memory improves the declared estimation score for one parameter set, and a stationary-limit argument establishes at least one finite speed optimum within the specified family. This is not an optimum over architectures or substrates.
+5. A [resolved-channel energy assignment](../03_Theory/One-way%20sensor%20memory%20thermodynamic%20boundary.md) makes the one-way model consistent with local detailed balance under an ideal external driver and includes signal work. The work required to implement and maintain those external mechanisms is not accounted for.
+
+## Prior work and interpretation
+
+[Hartich et al.](../01_Literature/Hartich%20et%20al%202016.md) already study information-rate sensory capacity, memory and thermodynamic efficiency, including an example with an optimal memory timescale. [Ouldridge, Govern and ten Wolde](../03_Theory/Evolving%20sensor%20and%20driven%20memory.md#relationship-to-prior-work) study physical copying and dissipation. [Mulder et al.](../03_Theory/Finite-time%20conditional%20memory%20copy.md#prior-work-and-boundary) study optimized finite-time copying. These overlap substantially with the current examples; source analyses have the reading-depth limits noted in each file. No originality or literature gap has been established.
+
+The information-rate sensory capacity of Hartich et al. is not the normalized MSE score used in the current examples. Their equality, ordering or connection would require explicit assumptions and calculations; neither follows from sharing the word capacity.
+
+## Next high-value questions
+
+1. Choose a single task and identical admissible observation and decoding classes for both systems. Preserve their actual input–output statistics, not just a common scalar score.
+2. Specify complete, comparable resource boundaries, including the signal source, control, observation, memory and reuse. Until then, report restricted work terms separately and avoid device rankings.
+3. Analyze whether an abstraction preserves the achievable loss–resource region under a precisely declared class of compositions. Compare closely with existing stochastic abstraction and co-design work before proposing a research gap.
+4. If continuing the memory example, investigate task horizon or a channel-resolved autonomous realization only when it resolves a specific general comparison; avoid an open-ended expansion of circuit or biochemical details.
