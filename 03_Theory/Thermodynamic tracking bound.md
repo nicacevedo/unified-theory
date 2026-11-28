@@ -11,7 +11,7 @@ This note derives such a constraint for the current binary target, with a linear
 - the future-target frontier;
 - the accounting-boundary wording.
 
-The linear-response proposition was added after that pass and has **not yet** been independently audited.
+The later linear-response proposition has also received an independent read-only audit. That audit confirmed its leading coefficients and identified the remainder and zero-horizon qualifications stated below; it did not establish the all-coupling conjecture.
 
 ## Model class
 
@@ -137,8 +137,8 @@ The proof needs the current target. For a strictly past target X_{t−h}, a devi
 
 **Claims.** If φ is not constant,
 
-    b   = (ε/θ)² Σ_k c_k² q(λ_k) + O(ε³),
-    C_h = (ε/θ)² Σ_k c_k² f_h(λ_k)² + O(ε³),
+    b   = (ε/θ)² Σ_k c_k² q(λ_k) + o(ε²),
+    C_h = (ε/θ)² Σ_k c_k² f_h(λ_k)² + o(ε²),
 
     lim_{ε→0} C_h/b  ≤  max_k f_h(λ_k)²/q(λ_k)  ≤  G(rh) := sup_{γ>0} f_h(γ)²/q(γ)  ≤ 1.
 
@@ -147,10 +147,10 @@ The proof needs the current target. For a strictly past target X_{t−h}, a devi
 1. *Forcing term.* Differentiate the forward generator in εx at ε = 0 and use detailed balance of L₀. The κ' terms cancel, leaving the forcing −p₀(L₀φ)/θ. The first-order response is therefore independent of how the rates are split.
 2. *Conditional law.* Since e^{sL₀†}(p₀g) = p₀e^{sL₀}g for reversible L₀, the stationary law of Z_t given the input history is
 
-       p₀(z)[1 + (ε/θ)Σ_k c_k v_k(z) Y_t^{(k)} + O(ε²)],
+       p₀(z)[1 + (ε/θ)Σ_k c_k v_k(z) Y_t^{(k)} + o(ε)],
 
    where Y^{(k)}_t = λ_k∫₀^∞e^{−λ_ks}X_{t−s}ds is the noise-free exponential filter at rate λ_k.
-3. *Capacity.* m_h(z) = (ε/θ)Σ_k c_k v_k(z) f_h(λ_k) + O(ε²), because E[X_{t−h}Y^{(k)}_t] = f_h(λ_k). Orthonormality gives C_h.
+3. *Capacity.* m_h(z) = (ε/θ)Σ_k c_k v_k(z) f_h(λ_k) + o(ε), because E[X_{t−h}Y^{(k)}_t] = f_h(λ_k). Orthonormality gives C_h. The differentiability assumed for κ supports these little-o remainders; stronger smoothness would be needed to assert the previously stated O(ε³) score remainders.
 4. *Work.* Exactly, W = rεE[X_tφ(Z_t)], which gives b at h = 0, where f₀ = q.
 5. *Ratio.* C_h/b is thus, to leading order, a weighted average of f_h²/q over relaxation modes, with weights c_k²q(λ_k). It cannot exceed the best single mode.
 6. *G ≤ 1.* By Cauchy–Schwarz, f_h(γ) = E[X_{t−h}Y_t^{(γ)}] ≤ √E[Y²] = √q.
@@ -158,7 +158,7 @@ The proof needs the current target. For a strictly past target X_{t−h}, a devi
 
 **Consequences, if the proposition holds.**
 
-- **Single-mode optimality.** For passive devices at weak coupling, cascades, chains and other multi-mode designs cannot beat the best single relaxation mode for any horizon. A two-state memory at the optimal rate γ*(h) attains G(rh)·b to leading order, and so does an RC element.
+- **Single-mode optimality.** For each fixed finite passive device at weak coupling, cascades, chains and other multi-mode designs cannot beat the best single relaxation mode for any horizon. For h > 0, a two-state memory at an optimal rate γ*(h) attains G(rh)·b to leading order, and so does an RC element. At h = 0 the optimal value is approached as γ → ∞, not attained at a finite rate. These fixed-device limits do not justify interchanging weak coupling with unbounded rates or device size.
 - **Values.** G = 0.8668, 0.6214 and 0.4031 at rh = 0.3, 1 and 2. Adversarial searches over two- and three-bit chains (scratch scripts, few restarts) reached exactly these values.
 - **Cost of retention.** G(u) ∼ 2/(e·u) as u = rh → ∞; numerically the ratio is 1.057 at u = 10 and 1.005 at u = 100. At weak coupling, retaining a target h in the past therefore costs W ≳ (e/2)θr²h·C_h. The cost grows linearly with horizon, not exponentially.
 - **Scope.** The proposition is a leading-order statement for each fixed device. It is not uniform in device size and does not cover driven devices (w ≠ 0). Non-normal driven generators can have oscillatory response kernels, and whether those can beat G is open.
@@ -205,7 +205,7 @@ Targeted search, 28 November 2026; reading depth is recorded in the session repo
 ## Limitations
 
 - **Model class.** Exogenous symmetric telegraph signal; bipartite finite-state device with local detailed balance and one bath. The RC voltage is covered through the repository's coupling bound. Non-Markov or asymmetric signals, feedback onto the signal, simultaneous signal–device jumps, quantum devices and multiple baths are excluded.
-- **Task.** Current and future targets are covered by the theorem; past targets by the unaudited linear-response proposition and an unproven conjecture. The task is MSE capacity from one current state. Other losses, or access to the device history, need different conversion steps.
+- **Task.** Current and future targets are covered by the theorem; past targets by the independently checked leading-order linear-response proposition and an unproven conjecture. The task is MSE capacity from one current state. Other losses, or access to the device history, need different conversion steps.
 - **Cost.** W_tot is the work at the device boundary, equal to the heat into the device's bath. It excludes generating X, reading and decoding, construction and reset. It bounds device dissipation from below; it does not estimate total implementation energy.
 - **Physical evidence.** Applying the bound to hardware would need evidence for:
   - bipartite coupling;
