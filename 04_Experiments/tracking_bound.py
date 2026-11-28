@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Numerical checks of the thermodynamic tracking bound (standard library only).
+
+Claim checked (see 03_Theory/Thermodynamic tracking bound.md):
+    Qdot/theta >= l_Z = r E[m atanh m] >= r F(C),   F(v) = sqrt(v) atanh(sqrt(v)),
+for a device Z driven by an exogenous symmetric telegraph X (flip rate r/2 each way),
+with Z transitions obeying local detailed balance in one bath.  At stationarity Qdot
+equals the total work supplied (signal work plus any declared extra work channels).
+
+These are floating-point checks of model algebra, not physical validation.
+"""
+import math
+import random
+
+
+def F(v):
+    return math.sqrt(v) * math.atanh(math.sqrt(v)) if v > 0 else 0.0
+
+
+def F_inverse(b):
+    lo, hi = 0.0, 1.0 - 1e-16
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if F(mid) < b else (lo, mid)
+    return lo
+
+
+def stationary(Q):
+    n = len(Q)
+    M = [[Q[j][i] for j in range(n)] + [0.0] for i in range(n)]
+    M[-1] = [1.0] * n + [1.0]
+    for c in range(n):
+        piv = max(range(c, n), key=lambda i: abs(M[i][c]))
+        M[c], M[piv] = M[piv], M[c]
+        for i in range(n):
+            if i != c and M[i][c] != 0.0:
+                f = M[i][c] / M[c][c]
+                M[i] = [a - f * b for a, b in zip(M[i], M[c])]
+    return [M[i][n] / M[i][i] for i in range(n)]
+
+
+def analyse(E, rate, work, r, theta=1.0):
+    """E[x][z]: energy, x index 0 <-> X=+1, 1 <-> X=-1.
+    rate[x][z][z']: Z transition rate at fixed x; work[x][z][z']: extra work on that jump.
+    Returns a dictionary of stationary quantities."""
+    n = len(E[0])
+    idx = lambda x, z: x * n + z
+    Q = [[0.0] * (2 * n) for _ in range(2 * n)]
+    for x in range(2):
+        for z in range(n):
+            Q[idx(x, z)][idx(1 - x, z)] += r / 2
+            for zp in range(n):
+                if zp != z:
+                    Q[idx(x, z)][idx(x, zp)] += rate[x][z][zp]
+    for i in range(2 * n):
+        Q[i][i] = -sum(Q[i][j] for j in range(2 * n) if j != i)
+    p = stationary(Q)
+    signal_work = sum(p[idx(x, z)] * (r / 2) * (E[1 - x][z] - E[x][z])
+                      for x in range(2) for z in range(n))
+    extra_work = heat = info_flow = sigma_Z = 0.0
+    pz = [p[idx(0, z)] + p[idx(1, z)] for z in range(n)]
+    for x in range(2):
+        for z in range(n):
+            for zp in range(n):
+                if zp == z or rate[x][z][zp] == 0.0:
+                    continue
+                J = p[idx(x, z)] * rate[x][z][zp]
+                extra_work += J * work[x][z][zp]
+                heat += J * (work[x][z][zp] - (E[x][zp] - E[x][z]))
+                info_flow += J * (math.log(p[idx(x, zp)] / pz[zp])
+                                  - math.log(p[idx(x, z)] / pz[z]))
+                sigma_Z += J * math.log(p[idx(x, z)] * rate[x][z][zp]
+                                        / (p[idx(x, zp)] * rate[x][zp][z]))
+    m = [(p[idx(0, z)] - p[idx(1, z)]) / pz[z] for z in range(n)]
+    learning = r * sum(pz[z] * m[z] * math.atanh(m[z]) for z in range(n))
+    C = sum(pz[z] * m[z] ** 2 for z in range(n))
+    return dict(signal_work=signal_work, extra_work=extra_work, heat=heat,
+                info_flow=info_flow, learning=learning, sigma_Z=sigma_Z, C=C, theta=theta, r=r)
+
+
+def check_chain(res, tol=1e-9):
+    total = res['signal_work'] + res['extra_work']
+    assert abs(total - res['heat']) < tol * max(1.0, abs(total)), "energy balance"
+    assert abs(res['info_flow'] - res['learning']) < tol * max(1.0, res['learning']), "l_Z identity"
+    lhs = res['heat'] / res['theta']
+    assert abs(lhs - res['learning'] - res['sigma_Z']) < 1e-8 * max(1.0, lhs), "decomposition"
+    assert res['sigma_Z'] >= -tol and res['learning'] >= res['r'] * F(res['C']) - tol, "chain"
+    return res['r'] * F(res['C']) / lhs if lhs > 1e-12 else 0.0
+
+
+def random_devices(trials=2000, seed=1):
+    rng = random.Random(seed)
+    best = 0.0
+    for _ in range(trials):
+        n = rng.randint(2, 6)
+        r = 10 ** rng.uniform(-2, 2)
+        E = [[rng.gauss(0, 2) for _ in range(n)] for _ in range(2)]
+        nonconservative = rng.random() < 0.5
+        rate = [[[0.0] * n for _ in range(n)] for _ in range(2)]
+        work = [[[0.0] * n for _ in range(n)] for _ in range(2)]
+        for i in range(n):
+            for j in range(i + 1, n):
+                if j == i + 1 or rng.random() < 0.6:
+                    kappa = 10 ** rng.uniform(-2, 2)
+                    for x in range(2):
+                        w = rng.gauss(0, 2) if nonconservative else 0.0
+                        work[x][i][j], work[x][j][i] = w, -w
+                        dE = E[x][j] - E[x][i]
+                        rate[x][i][j] = kappa * math.exp((w - dE) / 2)
+                        rate[x][j][i] = kappa * math.exp((-w + dE) / 2)
+        best = max(best, check_chain(analyse(E, rate, work, r)))
+    return best
+
+
+def binary_memory(gamma, eta, r):
+    a = math.atanh(eta)
+    E = [[-a, a], [a, -a]]  # z index 0 <-> M=+1, 1 <-> M=-1
+    rate = [[[0.0, 0.0], [0.0, 0.0]] for _ in range(2)]
+    for x, xv in enumerate((1, -1)):
+        for z, mv in enumerate((1, -1)):
+            rate[x][z][1 - z] = gamma * (1 - eta * mv * xv) / 2
+    zero = [[[0.0, 0.0], [0.0, 0.0]] for _ in range(2)]
+    return analyse(E, rate, zero, r)
+
+
+def eight_state(lam=2.0):
+    """Evolving-sensor model: U flips at rate 1 each way (r = 2); declared one-way work."""
+    theta, Delta = 1.0, math.log(9)
+    states = [(P, M) for P in (0, 1) for M in (0, 1)]
+    alpha = {1: 1.5, -1: 0.5}
+    E = [[-P * math.log(alpha[u]) + Delta * (P != M) for (P, M) in states] for u in (1, -1)]
+    rate = [[[0.0] * 4 for _ in range(4)] for _ in range(2)]
+    work = [[[0.0] * 4 for _ in range(4)] for _ in range(2)]
+    for x, u in enumerate((1, -1)):
+        for i, (P, M) in enumerate(states):
+            j = states.index((1 - P, M))
+            rate[x][i][j] = alpha[u] if P == 0 else 1.0
+            work[x][i][j] = Delta * ((1 - P != M) - (P != M))
+            k = states.index((P, 1 - M))
+            rate[x][i][k] = lam * (0.9 if P != M else 0.1)
+    return analyse(E, rate, work, r=2.0)
+
+
+def rc_gamma_equal_r(eta, n_angle=600, n_voltage=1200, cutoff=9.0):
+    """RC at gamma=r, equal ideal work s = eta atanh(eta); arcsine law of filtered signal."""
+    s = eta * math.atanh(eta)
+    sigma = 1 / math.sqrt(s)
+    signal = [math.cos(math.pi * (i + .5) / n_angle) for i in range(n_angle)]
+    extent = 1 + cutoff * sigma
+    dv = 2 * extent / n_voltage
+    norm = dv / (n_angle * sigma * math.sqrt(2 * math.pi))
+    C = learning = 0.0
+    for j in range(n_voltage):
+        v = -extent + (j + .5) * dv
+        w = [math.exp(-.5 * ((v - y) / sigma) ** 2) for y in signal]
+        den = sum(w)
+        m = sum(a * y for a, y in zip(w, signal)) / den
+        C += norm * den * m * m
+        learning += norm * den * m * math.atanh(m)
+    return C, learning, 0.5 * s  # b = W/(r theta) = q s with q = 1/2
+
+
+def response_factor(h, g, r=1.0):
+    """f_h(gamma) = gamma * int_0^inf exp(-gamma s - r|h-s|) ds."""
+    if abs(g - r) < 1e-12:
+        return math.exp(-g * h) * (g * h + .5)
+    return g * ((math.exp(-r * h) - math.exp(-g * h)) / (g - r) + math.exp(-g * h) / (g + r))
+
+
+def retention_frontier(h, r=1.0):
+    """G(rh) = sup_gamma f_h^2/q on a logarithmic grid (grid maximum, not certified)."""
+    if h == 0:
+        return 1.0
+    return max(response_factor(h, g, r) ** 2 * (g + r) / g
+               for g in (10 ** (k / 400) for k in range(-2400, 1600)))
+
+
+def _matmul(A, B):
+    return [[sum(a * B[k][j] for k, a in enumerate(row)) for j in range(len(B[0]))] for row in A]
+
+
+def _expm(Q, t):
+    n = len(Q)
+    norm = max(sum(abs(v) for v in row) for row in Q) * t
+    s = max(0, int(math.ceil(math.log2(norm + 1e-300))) + 4)
+    A = [[v * t / 2 ** s for v in row] for row in Q]
+    E = [[float(i == j) for j in range(n)] for i in range(n)]
+    term = [row[:] for row in E]
+    for k in range(1, 20):
+        term = [[v / k for v in row] for row in _matmul(term, A)]
+        E = [[a + b for a, b in zip(r1, r2)] for r1, r2 in zip(E, term)]
+    for _ in range(s):
+        E = _matmul(E, E)
+    return E
+
+
+def passive_past(E0, phi, kappa, eps, h, r=1.0):
+    """Passive device E = E0 - eps*x*phi; returns (b, C_h) for target X_{t-h}."""
+    n = len(E0)
+    E = [[E0[z] - eps * xv * phi[z] for z in range(n)] for xv in (1, -1)]
+    idx = lambda x, z: x * n + z
+    Q = [[0.0] * (2 * n) for _ in range(2 * n)]
+    for x in range(2):
+        for z in range(n):
+            Q[idx(x, z)][idx(1 - x, z)] += r / 2
+            for zp in range(n):
+                if zp != z and kappa[z][zp] > 0:
+                    Q[idx(x, z)][idx(x, zp)] += kappa[z][zp] * math.exp(-(E[x][zp] - E[x][z]) / 2)
+    for i in range(2 * n):
+        Q[i][i] = -sum(Q[i][j] for j in range(2 * n) if j != i)
+    p = stationary(Q)
+    b = sum(p[idx(x, z)] * .5 * (E[1 - x][z] - E[x][z]) for x in range(2) for z in range(n))
+    P = _expm(Q, h) if h > 0 else [[float(i == j) for j in range(2 * n)] for i in range(2 * n)]
+    C = 0.0
+    for z in range(n):
+        joint = [sum(p[idx(xp, zp)] * P[idx(xp, zp)][idx(x, z)] for zp in range(n) for x in range(2))
+                 for xp in range(2)]
+        C += (joint[0] - joint[1]) ** 2 / (joint[0] + joint[1])
+    return b / r, C
+
+
+def past_target_checks(seed=3, trials=60):
+    rng = random.Random(seed)
+    hs = (0.5, 1.0, 2.0)
+    G = {h: retention_frontier(h) for h in hs}
+    worst_lr = worst_strong = 0.0
+    for _ in range(trials):
+        n = rng.randint(2, 5)
+        E0 = [rng.gauss(0, 2) for _ in range(n)]
+        phi = [rng.gauss(0, 1) for _ in range(n)]
+        kappa = [[0.0] * n for _ in range(n)]
+        for i in range(n):
+            for j in range(i + 1, n):
+                if j == i + 1 or rng.random() < .5:
+                    kappa[i][j] = kappa[j][i] = 10 ** rng.uniform(-2, 2)
+        for h in hs:
+            b, C = passive_past(E0, phi, kappa, 1e-3, h)
+            worst_lr = max(worst_lr, C / b / G[h])
+            b, C = passive_past(E0, phi, kappa, rng.uniform(.5, 3), h)
+            worst_strong = max(worst_strong, C / (G[h] * F_inverse(b)))
+    assert worst_lr < 1 + 1e-3 and worst_strong < 1 + 1e-6
+    # A single relaxation mode at the optimal rate attains G at weak coupling.
+    h = 1.0
+    g_star = max((10 ** (k / 400) for k in range(-2400, 1600)),
+                 key=lambda g: response_factor(h, g) ** 2 * (g + 1) / g)
+    b, C = passive_past([0.0, 0.0], [1.0, -1.0], [[0, g_star / 2], [g_star / 2, 0]], 1e-3, h)
+    assert abs(C / b / G[h] - 1) < 1e-3
+    return G, worst_lr, worst_strong, C / b / G[h]
+
+
+def main():
+    best = random_devices()
+    print(f"2000 random devices (half with extra work channels): chain holds; "
+          f"max tracking efficiency r F(C)/(Qdot/theta) = {best:.6f}")
+
+    for gamma, eta in ((1, .5), (1, .95), (100, .5), (1e4, .5)):
+        res = binary_memory(gamma, eta, r=1.0)
+        check_chain(res)
+        q = gamma / (gamma + 1)
+        assert abs(res['C'] - (eta * q) ** 2) < 1e-12
+        assert abs(res['signal_work'] - q * eta * math.atanh(eta)) < 1e-12
+        assert abs(res['learning'] - F(res['C'])) < 1e-12  # Jensen equality: |m| constant
+        print(f"memory gamma/r={gamma:g}, eta={eta}: W/(r theta)={res['signal_work']:.6f}, "
+              f"l/r=F(C)={F(res['C']):.6f}, C={res['C']:.6f}")
+
+    res = eight_state()
+    check_chain(res)
+    assert abs(res['C'] - 0.018127547) < 1e-8
+    assert abs(res['signal_work'] + res['extra_work'] - 0.925594842) < 1e-8
+    b = res['heat'] / (res['r'] * res['theta'])
+    print(f"eight-state sensor-memory: C={res['C']:.9f}, total work/(r theta)={b:.6f}, "
+          f"l/r={res['learning']/res['r']:.6f}, F(C)={F(res['C']):.6f}, efficiency={F(res['C'])/b:.4f}")
+
+    for eta in (.5, .95):
+        C, learn, b = rc_gamma_equal_r(eta)
+        C2, learn2, _ = rc_gamma_equal_r(eta, 300, 600)
+        assert abs(C - C2) < 1e-7 and abs(learn - learn2) < 1e-7
+        assert b > learn > F(C)
+        mem = binary_memory(1, eta, 1.0)
+        print(f"gamma=r, eta={eta}: b={b:.6f} | RC: l/r={learn:.6f}, F(C)={F(C):.6f}, C={C:.6f}"
+              f" | memory: l/r={mem['learning']:.6f}, C={mem['C']:.6f} | bound F^-1(b)={F_inverse(b):.6f}")
+    print("Quadrature refinement checked; no rigorous numerical error bound is claimed.")
+
+    G, worst_lr, worst_strong, single = past_target_checks()
+    print("retention frontier G(rh) (grid maximum):", {h: round(v, 6) for h, v in G.items()})
+    print(f"past targets, random passive devices: max (C_h/b)/G at eps=1e-3 = {worst_lr:.6f}; "
+          f"max C_h/(G F^-1(b)) at strong coupling = {worst_strong:.6f}; "
+          f"single mode at gamma*: (C_h/b)/G = {single:.6f}")
+
+
+if __name__ == "__main__":
+    main()

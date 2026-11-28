@@ -1,0 +1,46 @@
+# Research priorities and status assessment
+
+*28 November 2026. Assessment by Claude, made after reading the vision, synthesis, common framework, shared benchmark and restricted comparison notes at commit `c03ea8e`, plus Codex's later array commits. It compares the repository with the external five-session plan (assessment of revision `6913374`) and records which open questions actually stand in the way of the central goal.*
+
+## 1. Status against the five-session plan
+
+| Work package | Status | Evidence |
+| --- | --- | --- |
+| 1. Consolidate theory | **Partial** | [Common framework](../02_Concepts/Common%20computational%20framework.md) maps the three layers to notes. The [synthesis](Cross-substrate%20synthesis.md) is still mostly a chronological list of more than 40 conditional findings. |
+| 2. Common benchmark | **Done** | Same telegraph input, delayed target, single current observation, and matched exponential mean response for RC and binary memory ([baseline](../03_Theory/Shared%20temporal%20estimation%20baseline.md#common-delayed-binary-input-benchmark)). Also extended to non-Markov inputs. |
+| 3. Cross-substrate performance | **Done, in depth** | Exact affine orderings, the q_crit threshold, nonlinear RC bounds, rate optimization, arrays converging to RC, and the long-delay reversal ([restricted comparison](../03_Theory/Restricted%20cross-substrate%20work%20comparison.md)). |
+| 4. Comparable resource accounting | **Partial** | Ideal input-work rates are matched, and the four-state entropy balance is closed. Readout, loading and comparator costs are illustrated but not matched across substrates. |
+| 5. Abstraction combined with optimization | **Weak** | The TV/achievable-region guarantees cannot be applied: RC and bit output laws are mutually singular. Only an interval-based decision rule for two fixed candidates exists. |
+
+**Main concern.** Most recent effort went into many narrow comparisons within one benchmark: fixed parameters, specific comparators, hysteresis relays, component boxes. Each is careful and well qualified. Collectively they show *that* orderings depend on rate, work, decoder and horizon. Until now they did not show *why*, or give a statement over a whole class of mechanisms. This is the integration risk the external assessment flagged.
+
+## 2. What the tracking bound changes
+
+The [thermodynamic tracking bound](../03_Theory/Thermodynamic%20tracking%20bound.md) is the first result in the repository that ranges over a class of mechanisms rather than two chosen devices. It connects the three layers of the plan:
+
+- **Layer I, physics.** From only two assumptions, bipartite coupling and local detailed balance in one bath, the device's own heat flow bounds its learning rate. For a telegraph signal that learning rate is r·E[m atanh m].
+- **Layer II, abstraction.** For current-target MSE under a dissipation budget, the relevant summary of a device is not its output law. It is the law of its posterior confidence |m| together with its entropy production σ_Z. This explains why the existing TV-based guarantees were the wrong tool for cross-substrate comparison: they demand closeness of laws that are mutually singular, while the decision depends on much coarser statistics. The weakest decision-preserving equivalence is task-specific. Here it is equality of (C, Q̇) and, for the decomposition, of (l_Z, Q̇).
+- **Layer III, design.** The frontier C ≤ F⁻¹(W/(rθ)) depends only on θ and the signal rate. Substrates differ only in efficiency below it, through two named mechanisms: lag dissipation and confidence dispersion. These two terms account for the RC-versus-memory reversal at γ = r. A linear-response extension (unaudited) gives a retention frontier G(rh) for past targets, reached by a single relaxation mode.
+
+Combined with Codex's long-delay result, this gives the repository's first *explanatory* answer to "which mechanism for which task". Saturating (bit-like) states are favored for tracking the present. Graded (analog) states are favored for long-horizon retention at high work. Both statements are conditional on the stated class.
+
+## 3. Priorities, ranked by how directly they obstruct the central goal
+
+1. **Audit the new results.**
+   - Have the linear-response retention proposition checked independently.
+   - Prove or refute the all-coupling conjecture C_h ≤ G(rh)·F⁻¹(b) for passive devices.
+   - Read [arXiv:2608.23764](https://arxiv.org/abs/2608.23764), Bo et al. (2015) and Lang et al. (2014) in full before making any novelty statement.
+2. **Speed-limited frontier.** The class frontier is only approached as the response rate goes to infinity. Real devices have finite rates.
+   - Define a substrate-neutral rate resource, for example mean total device jump activity or the relaxation spectral gap.
+   - Derive the frontier C*(b, activity). This replaces the many fixed-γ orderings with one surface.
+   - Codex's switching-budget results are special cases to check against.
+3. **Driven versus passive devices.** Can a fuel-driven device (w ≠ 0), whose response kernel can be oscillatory or delayed, beat G(rh) per unit of *total* work for retention? The answer decides whether active substrates, such as biochemical or CMOS-like ones, have a principled advantage for memory tasks.
+4. **Signal generality.** Extend to asymmetric telegraph, multi-level and Gaussian (OU) signals. Determine the replacement for F, and whether the saturating-state optimum survives. Compare with Lahiri, Sohl-Dickstein and Ganguli's linear-response precision bound.
+5. **Readout and implementation costs.** Add a declared readout and erasure cost to the frontier, so the efficiency figure includes observation. Continue only when it alters a frontier-level conclusion. Avoid further fixed-part datasheet case studies.
+6. **Consolidation.** Rewrite the [synthesis](Cross-substrate%20synthesis.md) as a short ledger organized by class-level results, with the existing chronological record kept below.
+
+**Deprioritize.** Additional fixed-parameter orderings within the RC and memory benchmark. Further general TV or sequential abstraction theorems. Additional physical substrates, until items 2 and 3 are resolved.
+
+## 4. Decision rule
+
+Keep the plan's rule: pursue a question only if resolving it improves the ability to decide which physical system is preferable for a task under constraints. A strong additional filter is whether the result holds over a *class* of mechanisms. A comparison of two fixed designs should now be justified as a test of a class-level statement.

@@ -420,6 +420,12 @@ The first bound uses (a−b)² ≤ 2(a²+b²); the second uses Markov's inequali
 
 The energy boundary likewise matters for heat. The array's endpoint energy Σ_iE_i converges jointly to −CUV, whereas the physical RC capacitor energy is CV²/2. Using ΔE = W−Q separately for each ideal model, the limiting array heat is W_Φ+CΔ(UV) = W_electrical, while the RC resistor heat is W_electrical−Δ(CV²/2). They differ by the capacitor's endpoint-energy change on a finite interval. These are net ideal heat definitions for the declared boundaries, not statements about the implementation energy of real memory cells or readout circuits.
 
+The joint weak limit does preserve some finite-horizon **signed-work** budget decisions. For a horizon of length T > 0, the input flip count K is Poisson with mean rT/2. When K = 0, W_Φ = 0. Conditional on any input history with K ≥ 1, W_Φ is a nondegenerate Gaussian: distinct switch times give a strictly positive-definite thermal OU covariance, and the work has nonzero coefficients. Thus its only atom is at zero, with probability e^(−rT/2). For every threshold w ≠ 0, weak convergence implies
+
+    Pr(W_array ≤ w) → Pr(W_Φ ≤ w).
+
+Likewise, for any bounded continuous function g of a fixed list of observations, E[g 1{W_array ≤ w}] converges to the corresponding RC shifted-work quantity. At w = 0 the limit has an atom, so unconditional weak convergence alone does not justify this conclusion. Here the stronger input-conditioned argument does: on K = 0 both works are exactly zero for every N, while on K ≥ 1 the conditional Gaussian limit has no zero atom. Conditional convergence and bounded convergence then give the same probability and joint-observation limits at w = 0 as well. These are joint behavior–resource comparisons under the **same shifted-work convention**, not statements about electrical source work or a nonnegative implementation-energy budget. No adaptive-interaction or finite-N error bound follows from this argument.
+
 ### A delayed task reverses the ideal-family comparison
 
 The global current-target comparison below does not extend to all delays. In fact, for a sufficiently old target, one ideal RC design with an affine decoder can outperform **every** single-bit direct-memory design, even if the latter has no work limit. Let u = rh > 0 and write the common target–filter covariance as
