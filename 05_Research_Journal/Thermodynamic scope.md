@@ -29,3 +29,7 @@ A further calculation in the [protocol-cost note](../03_Theory/RC%20observation%
 ## Follow-up: finite acquisition and hold
 
 The [physical observation model](../03_Theory/RC%20physical%20observation%20model.md) includes a switch resistance and a leakage resistor present during both stages. It derives finite settling, thermal innovations, a restricted task estimate and acquisition source work. It assumes the voltage being sampled is held constant by an ideal source, so the cost and mechanism of obtaining that held voltage remain unresolved; the model is not a complete early-versus-late physical comparison.
+
+## Follow-up: task-space comparison
+
+The [linear capability note](../03_Theory/Computational%20capability%20operators.md) captures mixed-task performance and explicitly shows how an additional noisy observation can improve the RC estimate. It is a standard population projection calculation, not an originality claim. It keeps observation costs outside the matrix, so a physical resource comparison remains open. The author attribution in the sample-and-hold source note was also corrected against the arXiv record.
