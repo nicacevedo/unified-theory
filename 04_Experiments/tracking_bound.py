@@ -315,6 +315,27 @@ def main():
     assert abs(branch*active['signal_work']-exact_bound) < 1e-12
     print(f"prepared gated memory: C={target_c:.6f}, A={activity_budget:.6f}, b={exact_bound:.6f}")
 
+    # Rare passive gates make that mixture irreducible; their stationary
+    # limit must agree with the prepared mixture, including gate activity.
+    ell = math.atanh(eta)
+    alpha = branch*(1-confidence*math.tanh(ell/2))/(2*(1-branch))
+    errors = []
+    for delta in (.01, .001, .0001):
+        E = [[math.log(alpha), -ell*x, ell*x] for x in (1, -1)]
+        rate = [[[0.0]*3 for _ in range(3)] for _ in range(2)]
+        work = [[[0.0]*3 for _ in range(3)] for _ in range(2)]
+        for i, x in enumerate((1, -1)):
+            for j, m in ((1, 1), (2, -1)):
+                rate[i][0][j] = delta*alpha*math.exp(ell*x*m/2)
+                rate[i][j][0] = delta*math.exp(-ell*x*m/2)
+                rate[i][j][3-j] = gamma*(1-eta*x*m)/2
+        result = analyse(E, rate, work, r=1.0)
+        check_chain(result)
+        errors.append(max(abs(result['C']-target_c), abs(result['activity']-activity_budget),
+                          abs(result['signal_work']-exact_bound)))
+    assert errors[2] < errors[1] < errors[0] and errors[2] < 1e-4
+    print(f"rare-gate irreducible approximation: max errors={errors}")
+
     res = eight_state()
     check_chain(res)
     assert abs(res['C'] - 0.018127547) < 1e-8

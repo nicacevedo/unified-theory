@@ -269,7 +269,22 @@ The posterior means are 0 in the quiet branch and ±a in the active branch. Cons
 
 This is exactly the objective in the confidence optimization. Choosing its minimizer therefore attains the minimum work at the declared capacity and activity; with an activity **budget**, the objective decreases as A increases, so using the full budget is optimal within this mathematical class. The C^(3/2) expression above is consequently the leading small-capacity expansion of an achieved class frontier, not merely of a relaxation.
 
-The construction is deliberately nonergodic: its branch occupancy is a prepared stationary mixture and the quiet and active branches never communicate. It assumes free preparation, branch identification and decoding, and excludes source generation, control, hidden hardware and physical switching costs. It does not establish attainment for irreducible devices or for a complete implementation. For r = 1, A = 0.4375 and b ≈ 0.13733, the numerical optimum has C ≈ 0.09464, p ≈ 0.22654, γ ≈ 7.35117 and η ≈ 0.73426; these values are illustrative, not certified decimal enclosures.
+The construction is deliberately nonergodic: its branch occupancy is a prepared stationary mixture and the quiet and active branches never communicate. It assumes free preparation, branch identification and decoding, and excludes source generation, control, hidden hardware and physical switching costs. For r = 1, A = 0.4375 and b ≈ 0.13733, the numerical optimum has C ≈ 0.09464, p ≈ 0.22654, γ ≈ 7.35117 and η ≈ 0.73426; these values are illustrative, not certified decimal enclosures.
+
+#### Irreducible approximation
+
+For an interior mixture 0 < p < 1, the same frontier is a **supremum** even if the finite-state passive device is required to be irreducible. Put ℓ = atanh(η). Add gate transitions, with δ,α,β > 0,
+
+    k_x(0→m) = δα exp(ℓxm/2),
+    k_x(m→0) = δβ exp(−ℓxm/2),      m ∈ {−1,+1}.
+
+Use E_m = −θℓxm and E₀ = θ log(α/β). These rates satisfy local detailed balance at each fixed x. For every δ > 0 the joint finite chain is irreducible. Let δ → 0 with the active bit's γ and η fixed. In the quiet and active blocks the limiting conditional stationary laws are those used above. Averaging gate transitions over them gives quiet-to-active and active-to-quiet rates proportional to
+
+    2α cosh(ℓ/2),     β[cosh(ℓ/2)−a sinh(ℓ/2)].
+
+Choosing α/β = p[1−a tanh(ℓ/2)]/[2(1−p)] makes the limiting active mass p. Stationary gate-flux balance, together with the unique stationary law within each block, then shows that the full stationary law, capacity, work and activity converge to those of the gated mixture. At p = 1 the ordinary bit already realizes the endpoint.
+
+For positive work and activity budgets, choose a capacity slightly below the gated frontier and a slightly smaller activity budget, leaving strict slack in both resources; sufficiently small δ then gives an admissible irreducible device. The confidence-optimized value is continuous and strictly increasing in C: scaling C by t² and a feasible v by t, for 0 < t < 1, strictly reduces the objective. Thus these irreducible designs approach the same optimal capacity. Exact attainment at a positive gate rate is not established, and the mixing time grows without bound as δ → 0. Neither preparation and readout costs nor finite-time operation are included in this stationary supremum.
 
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
