@@ -221,3 +221,12 @@ This follows by inserting R_X(u+s) into the filter convolution. Consequently the
 For γ = k = 1 s⁻¹, u = π/2 s, q_X = 0.4 and g_u = −exp(−π/2)/5. In the same ideal-work model as before, s = η atanh(η) matches mean source work. At η = 0.5, the work rate divided by θ is approximately 0.16479 s⁻¹, and the RC and memory scores are approximately 0.0004278 and 0.0004321. At η = 0.95, the matched work is approximately 1.0441θ per second and the scores are approximately 0.0017735 and 0.0015600. These are small scores for a specific oscillatory input and affine/current-bit task; they are not complete-device rankings, optimized over γ, or evidence of general superiority.
 
 Run `python3 04_Experiments/four_phase_prediction.py` to check the binary-memory results against an eight-state stationary generator. Stationary probabilities and the current covariance are computed in exact rational arithmetic; the future exponential and work logarithm use floating point. This is a model calculation, not a physical simulation or measurement.
+
+#### Changing input dynamics can change the comparison
+
+The preceding task-invariance statement fixes the input law. To see why that qualification matters, consider current-input estimation at γ = 1 s⁻¹ and equal modeled work-rate budget W/θ = 0.14 s⁻¹ in each of two different signal environments. Within each environment choose the two devices' design parameters to saturate that budget, and use current-state affine decoders:
+
+- For the symmetric telegraph signal with r = 1 s⁻¹, q_X = 1/2. The required s = 0.28 and η ≈ 0.50437 give RC capacity ≈ 0.06140 and memory capacity ≈ 0.06360.
+- For the four-phase signal with k = 2 s⁻¹, q_X = 3/13. The required s = 0.182 and η ≈ 0.41364 give RC capacity ≈ 0.009302 and memory capacity ≈ 0.009112.
+
+The opposite affine orderings arise because the signal laws and their temporal correlations differ. The absolute scores are also quite different; the two environments are not interchangeable despite both having fair binary current values. This compares two different input tasks at the same *idealized* work budget, not hardware under a common physical source. The memory bit's decoder is unrestricted, whereas the reported RC score is affine; in the first example an unrestricted RC decoder could change the ordering. Controller, source-generation and readout costs remain outside the comparison.

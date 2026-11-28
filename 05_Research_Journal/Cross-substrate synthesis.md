@@ -111,4 +111,6 @@ The two matched devices have now been evaluated on the four-phase input for a fu
 
 An independent eight-state stationary enumeration checks the four-phase memory's current covariance and selected future-prediction values. It does not establish the accuracy of a physical input or memory model.
 
+At the same specified ideal-work budget and response rate, changing the signal from telegraph to a particular four-phase process reverses the two models' affine current-estimation ordering. This illustrates dependence on input dynamics; it is not an unrestricted-decoder or complete-device ranking.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
