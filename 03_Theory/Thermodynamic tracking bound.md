@@ -521,6 +521,13 @@ For large w let R∞=max{0,(d−1)/d−A/(dk)} and Δ=R(w,A)−R∞. Then Δ>0 f
 
 Below the threshold the activity term alone diverges as the LP limit is approached; above it the signal-dissipation term alone diverges as the error tends to zero. At the threshold both diverge, producing the distinct middle exponent. These are fixed-A asymptotics: convergence is not uniform as A approaches c₀, so the three expressions cannot be interchanged with that limit. They describe ideal modeled resources, not practical device scaling.
 
+There is also a conditional large-alphabet comparison. Fix the input relaxation rate r=dk, normalized activity a=A/r, and accuracy advantage t∈(0,1) as d grows. Then the classification accuracy tends to t, and
+
+    lim_{d→∞} W*/(rθ log d) = t    if a>t,
+                                 2t   if a=t.
+
+If a<t, finite-work feasibility fails once d is sufficiently large. The extra factor at a=t occurs because the activity ratio itself approaches its singular boundary as d grows. This limit is nonuniform near a=t and assumes the complete symmetric signal, the same ideal energy boundary and a state count that grows with d; it is not a universal cost of multiclass computation.
+
 The repository check `python3 04_Experiments/tracking_bound.py` independently solves six-state joint generators with a nonreversible three-state signal: first for a passive binary device, then for a device constructed to saturate the bound for a prescribed posterior ensemble. It checks both driven and passive energy assignments for the latter rates. `python3 04_Experiments/markov_posterior_forest.py` additionally checks passive forests, reversible bridges and a cyclic compatibility graph. These floating-point examples check the implementation and the nonreversible case; they are not a substitute for the derivation.
 
 #### A family connecting the two losses
