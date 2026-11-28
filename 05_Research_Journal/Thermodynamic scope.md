@@ -15,3 +15,7 @@ Study a primary stochastic-thermodynamic treatment of driven RC circuits. Use it
 ## Follow-up: finite first-law check
 
 The [finite-interval calculation](../03_Theory/RC%20finite%20interval%20energy.md) defines source work, stored-energy change and bath heat for a restricted one-source, one-bath boundary. Under a specified stationary workload, mean work equals mean heat because mean stored energy is unchanged. This is not pathwise equality or a total-system energy result. [Freitas et al.](../01_Literature/Freitas%20et%20al%202020.md) provide a primary treatment of the more general stochastic-circuit setting.
+
+## Follow-up: observations are resources
+
+The [two-sample RC analysis](../03_Theory/RC%20observation%20history.md) shows that access to an earlier observation improves the one-step task in the specific linear model. It also exposes a missing boundary: acquiring and storing observations can have physical costs. No universal measurement-energy formula is assumed.
