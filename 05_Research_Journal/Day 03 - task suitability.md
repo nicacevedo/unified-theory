@@ -33,3 +33,7 @@ The [ideal RC example](../03_Theory/RC%20dynamics%20capability%20and%20cost.md) 
 ## Follow-up: readout noise
 
 The [noisy RC note](../03_Theory/RC%20readout%20noise%20and%20memory.md) adds independent fixed-variance measurement noise to the ideal circuit. In that specific model, the capacity for each delay is multiplied by the same noise factor, and the one-step optimum shifts to a smaller persistence parameter. Readout energy and the dependence of noise on physical design remain outside the model; the result is not a complete physical trade-off.
+
+## Follow-up: physical noise model
+
+The [thermal RC note](../03_Theory/RC%20thermal%20fluctuations.md) connects an ideal equilibrium noise scale to the one-sample memory task. It explicitly distinguishes time-correlated thermal fluctuations from independent measurement noise and distinguishes expected signed input-source work from total energy consumption. The model is conditional and excludes measurement overhead.
