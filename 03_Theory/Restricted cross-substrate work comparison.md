@@ -79,6 +79,14 @@ The delayed-posterior script computes this expectation from the same approximate
 
 The comparator, its threshold stability and output reading are idealized and have no assigned resource cost. Matching an output alphabet does not make those costs equal to those of reading the binary memory, or make the two conditional output channels identical. Input control and generation remain excluded as before.
 
+For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
+
+    Pr(B=b | Z=z) = (1+ρbz)/2,    b,z ∈ {−1,+1}.
+
+The same expression holds for memory output M using its own ρ. Consequently their conditional one-bit total-variation distance is |ρ_RC−ρ_M|/2 for each target value. Using the 800-cell approximations above gives about 0.02635 at η = 0.5 and 0.02260 at η = 0.95. The [one-step abstraction bound](Joint%20behavior%20resource%20abstraction.md) then applies **conditionally**: for a common postprocessor of the one-bit output and any loss in [0,1], the loss difference is bounded by that distance, if the exact channel distance satisfies the assumed bound. Here the displayed distances are numerical estimates, not certified upper bounds. The target is an observed statistical variable, not necessarily a physically controllable input; the statement uses the stipulated stationary joint law.
+
+This connects the physical benchmark to the earlier abstraction result only at a single output time and without resource outcomes. Neither the joint behavior–work law nor a conditional-history approximation has been derived. Hence these estimated distances do not certify an energy budget, repeated interactions, or an achievable physical design region.
+
 At fixed γ,r and equal work, the common f_h² factor cancels in the ordering for any finite h. The RC affine score is higher exactly when
 
     (1−qη²) atanh(η) > η.

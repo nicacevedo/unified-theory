@@ -55,4 +55,6 @@ For h = 1, a separate finite-volume approximation now suggests the same unrestri
 
 Using an ideal one-bit zero-threshold RC output instead of a real-valued voltage changes the two selected h = 1 comparisons: the binary memory scores higher in both. This comparison still omits comparator and memory-readout costs, and neither proves the zero threshold is optimal nor certifies the numerical inequalities.
 
+At that one-bit interface, symmetry makes each fixed-time channel a binary symmetric channel. The work-comparison note relates its conditional total-variation distance to the two target–output correlations and estimates it in the two examples. The bound applies only to bounded downstream losses at one time, not to work distributions, repeated interactions or complete design regions.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
