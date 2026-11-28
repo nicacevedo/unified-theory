@@ -337,6 +337,14 @@ At fixed γ,r and equal work, the common f_h² factor cancels in the ordering fo
 
 Different task horizons can still change the preferred response rate if γ is also optimized; that is a separate design problem. This comparison fixes γ and is not evidence of a general horizon-independent ranking.
 
+The threshold has a complete ordering for this fixed-rate, affine-RC versus one-bit-memory comparison. Set
+
+    q_crit(η) = [atanh(η)−η]/[η² atanh(η)],        0 < η < 1.
+
+Then the RC score is larger exactly when q < q_crit(η); memory is larger when q > q_crit(η). The function q_crit increases strictly from 1/3 to 1. To see this, put x = η² and express the quotient as the weighted mean of (2n+1)/(2n+3), n ≥ 0, with positive weights proportional to xⁿ/(2n+1). Increasing x strictly shifts this distribution toward larger n, and these averaged values strictly increase with n. The endpoint limits follow from the series at zero and divergence of atanh(η) at one.
+
+Consequently, when q ≤ 1/3 the RC affine score is strictly higher at every positive finite matched work budget. When 1/3 < q < 1, memory is strictly better at sufficiently low work and RC is strictly better at sufficiently high work, with **exactly one** tie between them. Indeed W/θ = rqη atanh(η) strictly increases with η from zero to infinity. For r = γ = 1 s⁻¹, q = 1/2 and the tie occurs at η ≈ 0.92258, corresponding to W/θ ≈ 0.74089 s⁻¹. These are scores for a specified target and decoder class, not a channel dominance claim, a result for the sign comparator, or a complete implementation-energy comparison. The high-work regime may be excluded by physical constraints.
+
 ### A task-dependent response-rate comparison
 
 To make that distinction concrete, keep the **same** telegraph input with r = 1 s⁻¹, the same ideal work budget W/θ = 0.14 s⁻¹ and the same current-state observation rules, but allow a choice between two response rates. At each rate choose s and η to saturate the respective ideal work budget. The following are normalized capacities; the RC decoder is affine and the binary-memory decoder is optimal for its single bit.

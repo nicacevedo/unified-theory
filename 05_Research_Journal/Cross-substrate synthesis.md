@@ -112,6 +112,8 @@ For fixed resistance and signal amplitude, added ideal input capacitance can ini
 
 Eliminating capacitance gives an explicit feasibility interval for a specified affine-accuracy requirement and mean signal-work budget. This is a concrete example of deriving a design decision from a physical model, while keeping the restricted accounting boundary visible.
 
+The equal-work comparison at fixed response rate now has a complete affine-RC versus binary-memory ordering: below a response-ratio threshold the RC score always wins, while above it exactly one ordering reversal occurs as the ideal work budget increases. This depends on the common telegraph task, fixed rate, stipulated decoders and partial work boundary; it is not a physical channel or implementation-energy ordering.
+
 For a declared box of absolute component ranges, the comparison now derives the feasible coupling interval and restricted budget optimum. An explicitly hypothetical range excludes a previously considered ideal budget, illustrating dependence on design assumptions rather than establishing a device ranking.
 
 The target-correlation argument now gives a necessary output-switch-rate condition for any adapted stationary fair binary readout driven by the autonomous telegraph process. It is a task-dependent timing constraint, not an energy bound; a physical mechanism is needed to connect switching to work.
