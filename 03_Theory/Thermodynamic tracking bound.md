@@ -297,6 +297,13 @@ These scores correspond to a family of explicit decision losses, rather than an 
 
 with sign(0) = 0. Its Bayes-optimal action is d = m and its Bayes risk is 1−S_κ. At κ = 2 this is the ordinary squared error; the limiting κ = 1 sign decision gives twice the classification error. This family does not cover arbitrary losses, multivalued targets or histories. All resource, irreducibility and finite-time qualifications above remain.
 
+For each fixed score S_κ ∈ (0,1), the work-optimal architecture also has a calculable activity threshold. Put a = S_κ^(1/κ), and let z_κ ∈ (0,1) solve
+
+    atanh(z_κ) + z_κ/(1−z_κ²)
+      = a/[(κ−1)(1−a²)] − atanh(a).
+
+The right-hand side is positive, and the left-hand side increases from zero to infinity. Differentiating the strictly convex objective in v shows that the direct bit is optimal exactly when A ≥ ra/(2z_κ), with equality included. For rS_κ/2 < A < ra/(2z_κ), a nontrivial gate is optimal in the prepared-mixture class; A ≤ rS_κ/2 is infeasible at finite work. At κ = 2 this recovers the squared-error threshold derived below. For fixed a, as κ ↓ 1 the threshold tends to ra/2, the strict activity-feasibility limit, consistent with direct-bit optimality for classification. These are ideal stationary model results; no physical switching, preparation or observation costs are added by varying κ.
+
 #### Irreducible approximation
 
 For an interior mixture 0 < p < 1, the same frontier is a **supremum** even if the finite-state passive device is required to be irreducible. Put ℓ = atanh(η). Add gate transitions, with δ,α,β > 0,
@@ -336,7 +343,7 @@ The right-hand side is positive and the left-hand side increases from zero to in
 
     A_crit(C) = ra/(2z_c).
 
-At equality the bit remains optimal. Below the threshold the minimizer is interior, so a nontrivial gate is optimal in the prepared-mixture class and only a supremum is achieved by irreducible finite-rate devices. This includes the case where the v = a endpoint is not feasible. For C = 0.0625, numerical solution gives A_crit ≈ 22.215r; at the earlier activity 0.4375r the gated regime applies. As C → 0⁺, z_c = a³/3 + O(a⁵), hence A_crit(C) ∼ 3r/(2C). The threshold concerns the declared stationary ideal-work and total device-jump budgets, with all previous implementation and mixing-time exclusions.
+At equality the bit remains optimal. For rC/2 < A < A_crit(C), the minimizer is interior, so a nontrivial gate is optimal in the prepared-mixture class and only a supremum is achieved by irreducible finite-rate devices. This includes the case where the v = a endpoint is not feasible. If A ≤ rC/2, the requested positive capacity is infeasible at finite work. For C = 0.0625, numerical solution gives A_crit ≈ 22.215r; at the earlier activity 0.4375r the gated regime applies. As C → 0⁺, z_c = a³/3 + O(a⁵), hence A_crit(C) ∼ 3r/(2C). The threshold concerns the declared stationary ideal-work and total device-jump budgets, with all previous implementation and mixing-time exclusions.
 
 At that same C = 0.0625 and A = 0.4375r, numerical minimization gives gated modeled work b ≈ 0.08466, versus b ≈ 0.13733 for the best direct bit at the same activity. The gated model's reduction is about 38% under this boundary. It uses an active-branch fraction p ≈ 0.17468 and is subject to the stationary preparation or slow-mixing qualifications above; this number is not a measured or complete-device energy saving.
 

@@ -367,6 +367,15 @@ def main():
     critical_activity = a/(lo+hi)
     assert 22.21 < critical_activity < 22.22
     print(f"direct-bit architecture threshold A/r≈{critical_activity:.6f} at C=0.0625")
+    target = a/(.5*(1-a*a))-math.atanh(a)  # generalized loss, exponent 1.5
+    lo, hi = 0., 1.
+    for _ in range(80):
+        z = (lo+hi)/2
+        if math.atanh(z)+z/(1-z*z) < target:
+            lo = z
+        else:
+            hi = z
+    assert .910 < a/(lo+hi) < .912
 
     c, A = a*a, .4375
     def frontier(v):
