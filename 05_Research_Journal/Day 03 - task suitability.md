@@ -29,3 +29,7 @@ The capability profile matters more than a single total, and even a list of indi
 ## Follow-up: an explicit physical model
 
 The [ideal RC example](../03_Theory/RC%20dynamics%20capability%20and%20cost.md) derives a sampled-state memory profile and a resistor-only expected dissipation from a specified circuit model. Its optimal time constant depends on the chosen memory task. The calculation deliberately excludes readout and other costs and assumes exact noiseless measurement; it is a conditional connection to physics, not evidence of real-system superiority.
+
+## Follow-up: readout noise
+
+The [noisy RC note](../03_Theory/RC%20readout%20noise%20and%20memory.md) adds independent fixed-variance measurement noise to the ideal circuit. In that specific model, the capacity for each delay is multiplied by the same noise factor, and the one-step optimum shifts to a smaller persistence parameter. Readout energy and the dependence of noise on physical design remain outside the model; the result is not a complete physical trade-off.
