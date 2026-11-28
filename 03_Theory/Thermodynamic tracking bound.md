@@ -298,6 +298,8 @@ The right-hand side is positive and the left-hand side increases from zero to in
 
 At equality the bit remains optimal. Below the threshold the minimizer is interior, so a nontrivial gate is optimal in the prepared-mixture class and only a supremum is achieved by irreducible finite-rate devices. This includes the case where the v = a endpoint is not feasible. For C = 0.0625, numerical solution gives A_crit ≈ 22.215r; at the earlier activity 0.4375r the gated regime applies. As C → 0⁺, z_c = a³/3 + O(a⁵), hence A_crit(C) ∼ 3r/(2C). The threshold concerns the declared stationary ideal-work and total device-jump budgets, with all previous implementation and mixing-time exclusions.
 
+At that same C = 0.0625 and A = 0.4375r, numerical minimization gives gated modeled work b ≈ 0.08466, versus b ≈ 0.13733 for the best direct bit at the same activity. The gated model's reduction is about 38% under this boundary. It uses an active-branch fraction p ≈ 0.17468 and is subject to the stationary preparation or slow-mixing qualifications above; this number is not a measured or complete-device energy saving.
+
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
 - Compare 400 random passive devices of 2–5 states with the best direct-memory design meeting both budgets (b and A), searched over a γ grid.

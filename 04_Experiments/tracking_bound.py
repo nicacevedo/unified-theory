@@ -328,6 +328,20 @@ def main():
     assert 22.21 < critical_activity < 22.22
     print(f"direct-bit architecture threshold A/r≈{critical_activity:.6f} at C=0.0625")
 
+    c, A = a*a, .4375
+    def frontier(v):
+        return v*(math.atanh(c/v)+math.atanh(v/(2*A)))
+    lo, hi = c+1e-14, a
+    for _ in range(100):
+        left, right = (2*lo+hi)/3, (lo+2*hi)/3
+        if frontier(left) < frontier(right):
+            hi = right
+        else:
+            lo = left
+    gated_work, direct_work = frontier((lo+hi)/2), frontier(a)
+    assert .08466 < gated_work < .08467 and .13732 < direct_work < .13734
+    print(f"at equal C and activity: gated b≈{gated_work:.6f}, bit b≈{direct_work:.6f}")
+
     # Rare passive gates make that mixture irreducible; their stationary
     # limit must agree with the prepared mixture, including gate activity.
     ell = math.atanh(eta)
