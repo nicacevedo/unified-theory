@@ -46,3 +46,7 @@ The [joint-event encoding](../03_Theory/Joint%20success%20and%20budget%20encodin
 The [worked encoding](../03_Theory/Joint%20success%20and%20budget%20encoding.md) now checks a concrete cost-probabilistic-automaton representation. Its two initial states are not strongly cost-preserving bisimilar: their visible success transitions have different costs. This supports the narrower conclusion that matching expected total cost does not establish that strong relation. Weak bisimilarity and general joint-event preservation remain open.
 
 [Mertens et al. (2026)](../01_Literature/Mertens%20et%20al%202026.md) is a further direct precedent for compositional verification with uncertain transition probabilities and expected rewards. Its exact assumptions, counterexamples and relationship to the 2013 rules need review before using uncertainty as a proposed research distinction.
+
+## Qualification: trace semantics in the 2013 account
+
+[Mertens et al. (2026), Appendix E](../01_Literature/Mertens%20et%20al%202026.md), identify what they argue is a counterexample to a safety lemma and rule in Kwiatkowska et al. (2013), involving an infinite run whose observed projection is finite. A [small illustration](../03_Theory/Finite%20observation%20and%20safety.md) explains the issue without claiming to reproduce their full proof. Do not apply the 2013 safety rule as an unqualified result; establish the semantics and inspect the later paper's argument and any corrections first.

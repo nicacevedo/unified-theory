@@ -9,3 +9,11 @@ The authors study assume–guarantee verification for probabilistic automata wit
 This is a relevant recent precedent when interpreting uncertain physical parameters. A shared parameter may affect several transitions simultaneously; independent uncertainty intervals can lose such dependencies. Whether a proposed physical model can legitimately be represented by the paper's parameterization and semantics requires a concrete mapping.
 
 The preprint includes an appendix titled “Differences to Kwiatkowska et al. (2013)—Explained.” Its contents and implications for our earlier note remain to be examined; the heading alone does not justify a correction or criticism of the 2013 paper.
+
+## Focused reading: Appendix E and the 2013 safety rule
+
+Appendix E of this preprint explicitly argues that the definitions in Kwiatkowska et al. (2013) create a problem for their Lemma 1 and Theorem 1. The issue is that an infinite execution can have only finitely many actions in the alphabet used to define a safety property. Its projected trace can then be a finite, non-bad prefix, even though the original safety language contains only infinite words. The preprint supplies a proposed counterexample and states that the issue propagates through the lemma to the safety rule. This is **the later authors' technical criticism**, not a conclusion independently verified here or a claim about all results in the 2013 paper.
+
+The preprint addresses this distinction using a safety-language definition containing finite and infinite words. Under its stated semantics, a finite projection is not automatically rejected merely because it is finite. The authors claim this avoids the illustrated issue. Check the full formal definitions and proof conditions in §§2–5 and Appendix E before relying on a particular corrected rule.
+
+**Why this matters here:** Stating a composition guarantee requires specifying what a context observes, whether projected traces can stop, and whether fairness is assumed. These are not only terminology choices: different semantics can change a property’s truth.
