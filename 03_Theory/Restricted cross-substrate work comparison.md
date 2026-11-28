@@ -40,6 +40,16 @@ For the electrical source V_in = AX, γ = 1/(RC), and s = A²C/θ > 0, the corre
 
 The memory formula uses E[MX] = ηq and the input flip rate r/2; the electrical formula follows from E[X V] = Aq. Both are mean work rates delivered into their declared elements. Signal generation, external controller operation, readout, decoding, initialization and reuse remain outside both boundaries. Equal reported rates therefore do not establish equal full-system costs, and the physical input interfaces still differ.
 
+For the memory, the ideal-work boundary can be stated more explicitly. Treat (X,M) as a four-state jump model with E = −θ atanh(η)XM. Memory flips exchange heat with one bath and satisfy detailed balance at fixed X. For each symmetric X flip, assume an ideal, state-dependent pure-work channel supplies the change in E; the X-flip rate is r/2 in each direction and its associated bath heat is zero. This reproduces the stipulated one-way rates without claiming an actual actuator or chemical network has been built. The stationary probabilities are
+
+    Pr(X=x,M=m) = [1+ηq xm]/4.
+
+Under these assumptions, stationary mean heat into the memory bath equals the modeled mean signal work P_M, and the entropy-production rate of this **four-state ideal model** is
+
+    Ṡ_tot/k_B = P_M/θ = r q η atanh(η).
+
+The result follows from the stationary first law and the resolved-channel entropy balance: the system Shannon entropy has zero mean rate, the memory bath receives the stated heat, and the pure-work channel carries no assigned entropy. The benchmark script independently checks the four-state stationary current formula for one parameter choice. It is not the entropy production of the controller or of any full physical realization; maintaining a state-dependent ideal work source, producing the signal and reading the output remain unmodeled. Nor does this assignment determine peak work, work fluctuations, the energy needed to instantiate the physical states, or chemical fuel expenditure.
+
 At a positive ideal work-rate budget W, let w = W/θ. Restrict the RC design to varying s and the memory design to varying η, with γ,r,T,h fixed. Both affine scores increase monotonically with their respective design parameter. Thus their restricted budget optima use
 
     s = w/(rq),       η atanh(η) = w/(rq),

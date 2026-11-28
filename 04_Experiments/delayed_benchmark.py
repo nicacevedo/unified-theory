@@ -37,7 +37,16 @@ def stationary_correlation(gamma, r, eta):
     a[-1] = [F(1)]*4
     pi = solve(a, [F(0)]*3+[F(1)])
     assert all(sum(pi[i]*q[i][j] for i in range(4)) == 0 for j in range(4))
-    return sum(pi[i]*x*m for i, (x, m) in enumerate(states))
+    corr = sum(pi[i]*x*m for i, (x, m) in enumerate(states))
+    sigma = 0.
+    for i in range(4):
+        for j in range(i+1, 4):
+            forward, reverse = pi[i]*q[i][j], pi[j]*q[j][i]
+            if forward and reverse:
+                sigma += float(forward-reverse)*math.log(float(forward/reverse))
+    expected = float(r*eta*gamma/(gamma+r))*math.atanh(float(eta))
+    assert abs(sigma-expected) < 1e-12
+    return corr
 
 
 def main():
@@ -47,7 +56,7 @@ def main():
         assert abs(exact-numeric) < 2e-6
         print(f"gamma={gamma:g}, r={r:g}, h={h:g}: kernel={exact:.9f}, quadrature={numeric:.9f}")
     assert stationary_correlation(F(1), F(1), F(1, 2)) == F(1, 4)
-    print("Four-state stationary correlation verified in exact arithmetic.")
+    print("Four-state stationary correlation and ideal entropy rate checked.")
     for eta in (.5, .95):
         q = .5
         s = eta*math.atanh(eta)

@@ -57,4 +57,6 @@ Using an ideal one-bit zero-threshold RC output instead of a real-valued voltage
 
 At that one-bit interface, symmetry makes each fixed-time channel a binary symmetric channel. The work-comparison note relates its conditional total-variation distance to the two target–output correlations and estimates it in the two examples. The bound applies only to bounded downstream losses at one time, not to work distributions, repeated interactions or complete design regions.
 
+The binary memory's work boundary is now also expressed as a four-state, single-bath Markov model with a state-dependent ideal pure-work channel on signal flips. Its stationary entropy production equals its modeled input work divided by temperature. This closes the balance of that declared ideal model, not the physical costs of constructing or maintaining the controller and readout.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
