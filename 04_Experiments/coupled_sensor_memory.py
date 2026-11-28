@@ -8,14 +8,14 @@ from pathlib import Path
 solver = runpy.run_path(str(Path(__file__).with_name("molecular_stationary.py")))["solve"]
 
 
-def main():
+def analyze(relaxation):
     # State (input sign, sensor bit, memory bit), all indices 0 or 1.
     states = [(u, p, m) for u in range(2) for p in range(2) for m in range(2)]
     index = {state: i for i, state in enumerate(states)}
     q = [[F(0) for _ in states] for _ in states]
     for i, (u, p, m) in enumerate(states):
         sensor_rate = F(1) if p else (F(1, 2) if u == 0 else F(3, 2))
-        memory_rate = F(1, 5) if p == m else F(9, 5)
+        memory_rate = relaxation * (F(1, 10) if p == m else F(9, 10))
         jumps = [((1-u, p, m), F(1)), ((u, 1-p, m), sensor_rate),
                  ((u, p, 1-m), memory_rate)]
         for state, rate in jumps:
@@ -38,11 +38,15 @@ def main():
                                 * (1 if p == m else -1)
                                 for i, (u, p, m) in enumerate(states))
     assert sensor == F(1, 60) and both >= sensor
-    print(f"sensor capacity: {float(sensor):.9f}")
-    print(f"sensor and memory capacity: {float(both):.9f}")
-    print(f"capacity gain: {float(both-sensor):.9f}")
-    print(f"sensor-memory mismatch probability: {float(mismatch):.9f}")
-    print(f"switching work rate / kBT: {float(switching_work_factor) * math.log(9):.9f}")
+    return sensor, both, mismatch, switching_work_factor
+
+
+def main():
+    print("rate    sensor       sensor+memory  gain        mismatch    work/kBT/time")
+    for rate in (F(1, 5), F(1), F(2), F(10), F(100)):
+        sensor, both, mismatch, work = analyze(rate)
+        print(f"{float(rate):5.1f}   {float(sensor):.9f}  {float(both):.9f}    "
+              f"{float(both-sensor):.9f}  {float(mismatch):.9f}  {float(work)*math.log(9):.9f}")
     print("All eight-state stationary equations verified exactly.")
 
 

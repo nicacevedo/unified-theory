@@ -33,6 +33,22 @@ Run `python3 04_Experiments/coupled_sensor_memory.py`. It constructs and solves 
 
 The dynamic mismatch is not the frozen-sensor equilibrium error 0.1: the sensor changes while the memory relaxes. The extra observation improves accuracy in this example, but the assigned driver work, the memory itself, and the omitted observation and controller costs matter when comparing designs. The calculation does not show an optimal memory, a complete physical energy cost, or an advantage over the RC device.
 
+## How the memory speed changes the result
+
+Now let λ > 0 be the memory's total relaxation rate, with flip rates λ/10 when matching and 9λ/10 when mismatching. Keep the input, sensor, temperature and interaction gap fixed. The script evaluates several λ values with exact stationary probabilities; the reported work uses the same ideal-driver boundary.
+
+| λ | Capacity gain from M | Assigned work rate / k_B T |
+| ---: | ---: | ---: |
+| 0.2 | 0.000087859 | 0.158714443 |
+| 1 | 0.000862816 | 0.574073474 |
+| 2 | 0.001460880 | 0.854716630 |
+| 10 | 0.001082463 | 1.414043219 |
+| 100 | 0.000038362 | 1.666713828 |
+
+The table is a sample, not a determination of the maximizing λ or a claim that work is always monotonic. In the very slow limit λ → 0⁺, the memory becomes independent of the current input and sensor: between rare memory flips, the autonomous input–sensor chain mixes. In the fast limit λ → ∞, the memory reaches its conditional equilibrium given the current sensor; conditional on P it carries no further information about U. Thus the gain tends to zero at both ends. These limiting statements follow from the stationary equations of this finite chain: the slow-limit stationary equations make the input–sensor conditional distributions equal to their unique stationary distribution; the fast-limit equations enforce the unique memory equilibrium conditional on P. Continuity for λ > 0 and the positive gain at λ = 2 imply at least one finite positive maximizer. We have not established its location or uniqueness.
+
+The distinction is operational: in this task the current sensor is also observed, so a very fast memory mostly duplicates it, whereas a very slow memory is stale. The result need not hold if the current sensor is unavailable, the task changes, or other memory dynamics are allowed. The observed intermediate optimum is not a general optimal-computing principle.
+
 ## Relationship to prior work
 
 [Ouldridge, Govern and ten Wolde (2017)](https://doi.org/10.1103/PhysRevX.7.021004) analyze the thermodynamics of computational copying in biochemical systems, including persistent correlations and energy dissipation. We checked the abstract and source description, not the full derivations or exact relationship to this example. The present construction is a small illustrative Markov model, not a claimed new copying principle.
