@@ -1,0 +1,9 @@
+# Hasegawa 2026 — statistical decision theory in thermodynamics
+
+Yoshihiko Hasegawa, *Statistical Decision Theory in Thermodynamics*, arXiv:2610.26617v1, submitted 19 October 2026. [Preprint and version record](https://arxiv.org/abs/2610.26617); [version 1 full text](https://arxiv.org/html/2610.26617v1). This is a preprint; publication or peer-review status has not been established here.
+
+**Reading scope:** abstract, introduction, methods and the classification example in section IV.1. The paper derives minimax-risk bounds using Le Cam's two-point method, including bounds involving dynamical activity for classification of the Markov process generating an observed trajectory. It also discusses distribution estimation and uncertainty relations; those derivations have not been audited here.
+
+**Relationship to this project:** Both connect task-dependent decisions, Markov dynamics and activity. The paper's classification example identifies an unknown process class from a trajectory and assesses worst-case risk. Our [finite-action benchmark](../03_Theory/Thermodynamic%20tracking%20bound.md#convex-benchmark-for-finite-action-design) instead estimates the current state of a specified stationary signal from a physical device state, assesses prior-averaged loss, and optimizes device work and activity within an ideal boundary. These are different observation models and objectives; neither paper's bound nor this repository's frontier can be substituted for the other without an explicit mapping.
+
+**Research implication:** The overlap is substantial enough to rule out treating the combination of statistical decision theory, stochastic thermodynamics and activity bounds as a new general idea. The specific optimization and realization should be checked against this work and its references before any originality claim. No exhaustive prior-art search or proof comparison is claimed.

@@ -436,6 +436,8 @@ For K tasks with finite action counts L₁,…,L_K, there is also a simultaneous
 
 #### Convex benchmark for finite-action design
 
+Related prior work explicitly applies decision theory and dynamical-activity bounds to thermodynamic Markov systems; its trajectory-classification and minimax problem differs from the present stationary-state Bayesian design problem. See the scoped reading of [Hasegawa 2026](../01_Literature/Hasegawa%202026.md). No originality conclusion follows from this comparison.
+
 This compression turns the ideal one-time design problem into a finite-dimensional **convex optimization problem**, without first choosing a device topology. Fix A > 0, task loss c(x,a), and acceptable expected loss R. Let uₓₐ ≥ 0 be the stationary joint mass of input state x and the action a reported by the device. Require
 
     Σₐ uₓₐ = πₓ   for each x,        Σₓ,ₐ uₓₐ c(x,a) ≤ R.
@@ -493,6 +495,14 @@ For 0<t<1 and activity budget A>k(d−1)t, the exact minimum modeled work is att
 At t=0 a constant action has zero work and activity. For positive t, finite work is impossible when A≤k(d−1)t; perfect classification t=1 also requires infinite work. The formula also applies to an allowed error R: any better accuracy requires a larger t and strictly more work at fixed A.
 
 To see optimality, jointly permute input and action labels and average the action-mass matrix over all permutations. The prior, generator and classification loss are unchanged, while convexity cannot increase the objective. The resulting channel is uₓₐ=(1−t)/d²+t 1{x=a}/d. Its signal dissipation is the logarithmic term above and V=2k(d−1)t; substituting in the general frontier gives the expression. Its compatibility graph is complete for 0<t<1, so the passive construction attains it irreducibly. This extends the fair binary formula within the same ideal boundary, without asserting novelty or a universal implementation cost.
+
+One explicit realization uses device states a=1,…,d and energy E(x,a)=−θJ 1{x=a}. Put z=k(d−1)t/A and
+
+    J = log[(1+(d−1)t)/(1−t)] + 2 atanh(z),
+    α = ktd(1/z+1)/[2(1−t)],
+    β = ktd(1/z−1)/[2(1+(d−1)t)].
+
+For fixed input x, allow transitions from any mismatched state a≠x to the matched state x at rate α, and the reverse at rate β; other device transitions have zero rate. Since α/β=e^J, these transitions satisfy detailed balance for the specified energy at temperature θ. Combined with the input jumps, the joint process is irreducible and has stationary law u above; its device activity is A and the mean input-switch work is θk(d−1)tJ. It therefore attains the displayed frontier. The externally maintained input, input-dependent transition topology and its control remain idealized and their costs are excluded.
 
 Consequently the best limiting error at activity A, as work grows, is max{0,(d−1)/d−A/(dk)}. For 0<A<k(d−1), reaching this limiting error requires unbounded work; zero error also remains unattainable at finite work. At A=0 the constant-action baseline is attained. For d=2 the signal correlation decay rate is r=2k, recovering max{0,1/2−A/r}.
 
