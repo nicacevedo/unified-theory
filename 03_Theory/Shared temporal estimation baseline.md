@@ -170,3 +170,21 @@ Suppose the current sign is +1 and its most recent change from −1 occurred a t
 The near-future prediction depends on the age of the current run even though X_t is the same. A causal observation retaining part of the sign history can therefore contain predictive information beyond the current sign. Access to that history or its age is idealized here; acquiring and storing it may have a cost. This example does not compute the performance of the RC or molecular devices and does not assert that either can extract the age exactly.
 
 The distinction is related to established work on prediction with non-Markovian inputs. For example, [Becker et al.](https://arxiv.org/abs/1512.02124), main text pp. 1–3, discuss how past observations can add predictive information and how optimal response kernels depend on input statistics and forecast horizon. We checked those sections, not all supplementary derivations.
+
+#### Quantifying the value of run age
+
+The four-phase example also gives an exact benchmark for the value of that history. Let A_run be the time since the current binary run began, and let u ≥ 0 be the prediction horizon. In the stationary model, for a positive current sign,
+
+    E[X_{t+u} | X_t=+1, A_run=a]
+      = exp(−ku)[cos(ku) + (1−ka)/(1+ka) sin(ku)].
+
+For a negative current sign, negate the expression. To derive it, the conditional phase probabilities given age are 1/(1+ka) and ka/(1+ka). Starting from phases 0 and 1, the future sign expectations are respectively exp(−ku)[cos(ku)+sin(ku)] and exp(−ku)[cos(ku)−sin(ku)].
+
+Under the stationary age distribution, the score for estimating X_{t+u} from **current sign alone** is exp(−2ku)cos²(ku). If the decoder also knows the exact run age, its score is
+
+    C_sign+age(u) = exp(−2ku)[cos²(ku) + v sin²(ku)],
+    v = (1/2)∫₀∞ exp(−z)(1−z)²/(1+z) dz ≈ 0.192695.
+
+Here the normalized MSE capacity again equals the variance of the optimal conditional mean because the target is a fair sign. The stationary run-age density, conditional on either sign, is (k/2) exp(−ka)(1+ka); integrating the conditional mean against it gives E[(1−kA_run)/(1+kA_run)] = 0 and the stated v. At ku = π/2, current sign alone has zero predictive capacity, while sign plus exact age has capacity v exp(−π) ≈ 0.008327.
+
+This compares **ideal information access**, not physical architectures: the age-aware system is supplied with more information, with no cost for detecting transitions or storing time. It demonstrates that the telegraph signal's future-prediction factor is not a general property of binary signals. No novelty or experimentally observed advantage is claimed.
