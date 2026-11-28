@@ -29,3 +29,17 @@ For the earlier example α₀ = β = r = u = 1 and g = 1/2, q = 2/31 and P_chem 
 The [RC baseline](Shared%20temporal%20estimation%20baseline.md) separately specifies mean electrical source power. These source-work expressions use the same exogenous input process and can be reported alongside task error, but have different coupling mechanisms and omit the source, controller and observation costs. Matching only these reported powers does not establish equal total implementation cost or globally optimal design. The thermal interpretation also requires the stated single-bath, equal-degeneracy energy-level model; a ligand-binding reaction or ATP-driven network generally needs explicit chemical potentials, reservoirs and reaction channels.
 
 The state-energy change and local-detailed-balance convention follow standard stochastic thermodynamics; see [Seifert (2012), sections 6.1–6.2](https://arxiv.org/abs/1205.4176). We apply that convention to this specified model; no novelty or empirical validation is claimed.
+
+## A restricted accuracy–work frontier
+
+Fix α₀, β, g, u, r and T, and allow only the integer molecule count N ≥ 1 to vary. Let c = P_chem/N > 0. From the conditional-variance decomposition in the bounded-input note, write V₀ = Var(h(H)) and B = E[h(H)(1−h(H))]. In the stationary positive-rate model B > 0. The current-observation linear capacity and controller work rate are
+
+    C_N = q²/[S(V₀ + B/N)],    P_N = Nc.
+
+Thus C_N strictly increases with N, but this family has only discrete attainable pairs. Given a mean controller-work-rate budget P_max, it has no admissible design if P_max < c; otherwise the best allowed count is N = floor(P_max/c). This conclusion optimizes only this fixed-kinetics family and this specific readout. The conditional probability h(H) and V₀ already include the effect of the common input history; they do not depend on N because molecules have no back-action on the input.
+
+For the numerical example in the bounded-input note, V₀ = 188/22103, B = 5332/22103 and
+
+    C_N = 23N/(47N + 1333),    c = (2/31) k_B T log 3 per unit time.
+
+The capacity approaches 23/47 as N → ∞ while the modeled work rate grows without bound. At a finite budget the corresponding integer optimum remains below that limit. This curve is a property of this implementation and fixed family; changing kinetics, the input protocol, decoder, or accounting boundary can change it. In particular it is not a thermodynamic lower bound for sensing.

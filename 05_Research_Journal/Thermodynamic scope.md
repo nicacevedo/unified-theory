@@ -49,3 +49,5 @@ The [bounded-input comparison](../03_Theory/Exact%20bounded-input%20chemical%20c
 The same bounded-input note now gives exact second-moment equations for any finite number of molecules sharing the input. A conditional-variance decomposition separates finite-population fluctuations from variation caused by the shared input history. It does not assign an energy price to molecular copies or switching.
 
 The [driven energy-level note](../03_Theory/Molecular%20switch%20driven%20energy%20levels.md) now supplies one explicit single-bath implementation and its mean input-work rate. This resolves the accounting only inside that idealized boundary: the autonomous controller, measurement and any chemical reservoirs remain external, so it is not a universal cost of molecular sensing.
+
+For fixed kinetics, the driven energy-level note also derives a discrete accuracy–work frontier as molecular count varies. The example exhibits diminishing returns and a nonzero error limit as count and modeled work grow. This is not an optimum over all molecular sensors and excludes input-controller and readout costs.
