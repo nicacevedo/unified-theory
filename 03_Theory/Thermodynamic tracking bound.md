@@ -523,6 +523,8 @@ For large w let R∞=max{0,(d−1)/d−A/(dk)} and Δ=R(w,A)−R∞. Then Δ>0 f
 
 Below the threshold the activity term alone diverges as the LP limit is approached; above it the signal-dissipation term alone diverges as the error tends to zero. At the threshold both diverge, producing the distinct middle exponent. These are fixed-A asymptotics: convergence is not uniform as A approaches c₀, so the three expressions cannot be interchanged with that limit. They describe ideal modeled resources, not practical device scaling.
 
+The explicit rates show what the high-work limit demands physically. If 0<A<c₀, then t→A/c₀<1, α tends to a finite positive value, β→0, and the energy gap θJ diverges. If A≥c₀, then t→1 and α diverges; β tends to zero at A=c₀ and to a positive finite limit for A>c₀. The energy gap diverges in both cases. Thus every interior operating point has finite rates and energy, but the limiting frontier cannot be assumed achievable with a fixed upper rate or energy-gap bound. These statements concern the displayed realization; other architectures require their own constraints and analysis.
+
 There is also a conditional large-alphabet comparison. Fix the input relaxation rate r=dk, normalized activity a=A/r, and accuracy advantage t∈(0,1) as d grows. Then the classification accuracy tends to t, and
 
     lim_{d→∞} W*/(rθ log d) = t    if a>t,
