@@ -194,9 +194,10 @@ Targeted search, 28 November 2026; reading depth is recorded in the session repo
   - [Das, Iyengar and Rao (2017)](https://arxiv.org/abs/1608.07663), Theorem III.1, bound *mutual information* by dissipation, with loose constants and no optimal sensor.
   - [Lahiri, Sohl-Dickstein and Ganguli](https://arxiv.org/abs/1603.07758), Eq. 9, bound precision × speed by power for slow continuous signals in linear response.
   - [Brittain, Jones and Ouldridge (2017)](https://arxiv.org/abs/1702.06041) compute learning rates and time-delayed information for two-state signals, with no MSE bound.
+  - [Chen and Limmer (2026), arXiv:2608.23764v1](https://arxiv.org/html/2608.23764v1) study driven, finite-state reversible Markov networks and a prescribed output observable. Their Eq. 12 bounds squared *lag error* by entropy production divided by a modified log-Sobolev constant; their Eq. 1 gives a susceptibility–dissipation bound to leading order near equilibrium. The susceptibility is an integrated equilibrium autocorrelation of the chosen observable. Their history-dependent example also notes that representation and lag errors can cancel. This is close physical and mathematical prior art, but it does not immediately identify their protocol-dependent ensemble-output lag error with this note's stationary single-state Bayes MSE or its work budget. The main text and its statement of the supporting arguments were inspected; their full 32-page supplement and every proof were not independently audited.
 - **Not located.** We did not find the MSE conversion with the explicit F, the equality and sharpness characterization, the lag/dispersion decomposition, or the linear-response retention frontier G(rh) for passive sensors. These are elementary consequences of known results, and the search was not exhaustive. **No novelty is claimed.**
 - **Still to read in full before any such claim:**
-  - [arXiv:2608.23764](https://arxiv.org/abs/2608.23764) (2026), which bounds the lag error of reversible networks by entropy production;
+  - the complete supplement of Chen and Limmer (2026), including its assumptions for time-dependent inputs;
   - Bo, Del Giudice and Celani (2015);
   - Lang et al. (2014);
   - Appendix B of Hartich et al. (2016);
