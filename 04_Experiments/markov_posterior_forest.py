@@ -320,6 +320,16 @@ def rate_cap_check():
         expected = (k+cap)/(d*k+cap+(d-1)*beta)
         assert abs(accuracy-expected) < 1e-12
         assert 1-accuracy >= k*(d-1)/(d*k+cap)-1e-12
+        for x in range(d):
+            for a in range(d):
+                signal_flow = sum(p[idx(y,a)]*(k if y != x else -(d-1)*k)
+                                  for y in range(d))
+                outgoing = sum(p[idx(x,a)]*Q[idx(x,a)][idx(x,b)]
+                               for b in range(d) if b != a)
+                incoming = sum(p[idx(x,b)]*Q[idx(x,b)][idx(x,a)]
+                               for b in range(d) if b != a)
+                assert outgoing <= cap*p[idx(x,a)]+1e-12
+                assert abs(signal_flow+incoming-outgoing) < 1e-12
     print('Rate-capped classifier approaches the universal error floor.')
 
 

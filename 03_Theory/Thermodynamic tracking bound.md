@@ -552,6 +552,18 @@ The rate argument also extends beyond classification. Let c(x,a) be any finite l
 
 The proof is pointwise: a device jump cannot decrease the loss by more than its current gap above c_min(x), so the device generator contributes at least minus K times that gap; at an already optimal action it cannot decrease the loss at all. Minimize Σuₓₐc(x,a) subject to this constraint, u≥0 and row sums π to obtain an architecture-independent LP lower bound under the rate cap. It need not be tight. Zero–one classification has (Qcₐ)(x)=−qₓₐ and gap 1{x≠a}, recovering the preceding LP. This result uses stationary finite-state jump dynamics and does not impose or estimate a work budget.
 
+#### Exact rate-only design by stationary flows
+
+If the stronger cap K applies to the **total device exit rate in every joint state**, not only suboptimal states, an exact design benchmark follows for any finite-action one-time task. Let fₓₐᵦ≥0, a≠b, be the stationary rate of device transitions changing the decoded action from a to b while X=x. Minimize Σₓ,ₐuₓₐc(x,a) over nonnegative u and f subject to
+
+    Σₐuₓₐ = πₓ,
+    Σᵧuᵧₐqᵧₓ + Σᵦ≠ₐ(fₓᵦₐ−fₓₐᵦ) = 0       for every x,a,
+    Σᵦ≠ₐ fₓₐᵦ ≤ K uₓₐ                         for every x,a.
+
+This is a finite linear program. Its value is the **exact infimum** of the task loss over stationary finite-state devices with the stated uniform cap, fixed input-blind current-state decoding and arbitrary finite driving; there is no work budget. Hidden device states cannot improve the infimum: aggregate their stationary masses and action-changing fluxes to obtain a feasible LP point. Conversely, for positive u, rates fₓₐᵦ/uₓₐ implement the prescribed action dynamics, and the flow equations give their stationary joint law. Action-preserving hidden jumps were omitted, so their omission cannot violate the cap.
+
+An optimum can lie on a boundary or have one-way action fluxes. For K>0 and L>1 actions, mix any feasible solution with weight ε of the independent uniform action law u⁰ₓₐ=πₓ/L and zero action flux. Then add the same small flux δπₓ/L in each direction between each action pair at fixed x, taking 0<δ≤εK/(L−1). Balance is preserved, every u and paired flux is positive, and the cap still holds. The resulting finite-rate joint process is irreducible; its loss tends to the LP value as ε→0. Finite transition affinities can be supplied by resolved driving channels, which may require work: the LP does **not** bound that work or establish passivity. With K=0 the best constant action is optimal; L=1 is trivial. Input generation, driving, observation and decoding costs are outside this rate-only comparison.
+
 There is also a conditional large-alphabet comparison. Fix the input relaxation rate r=dk, normalized activity a=A/r, and accuracy advantage t∈(0,1) as d grows. Then the classification accuracy tends to t, and
 
     lim_{d→∞} W*/(rθ log d) = t    if a>t,
