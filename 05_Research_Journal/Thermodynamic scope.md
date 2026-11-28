@@ -59,3 +59,5 @@ The [stationary master-equation experiment](../04_Experiments/Molecular%20statio
 A second parameter choice in the same experiment gives a larger decoding gap, about 0.053 in normalized capacity. The exact projection identity explains why nonlinear current-count estimation is at least as good as linear estimation, while the example cautions against generalizing the size of the gap.
 
 A separate [history experiment](../04_Experiments/Molecular%20observation%20history.md) finds that retaining one earlier molecule state improves current-input estimation for a specified lag and parameter set. This adds an information-access comparison; the memory and observation costs are still excluded.
+
+Additional lag checks show that the gain depends on observation timing. For this irreducible finite-state example it tends to zero at both zero and infinite lag, so the positive gain at an intermediate lag implies at least one finite maximum. The repository README now reflects the user's authorization for computational checks.

@@ -31,10 +31,10 @@ def transition(lag):
     return result
 
 
-def main():
+def evaluate(lag):
     p = sensor["stationary"](1, F(1), F(1), F(1, 2), F(1), F(1))
     pi = [float(x) for x in p]
-    trans = transition(1.)
+    trans = transition(lag)
     # Joint distribution of previous P, current P, current U.
     joint = [[[0., 0.] for _ in range(2)] for _ in range(2)]
     for i in range(4):
@@ -45,9 +45,14 @@ def main():
                   / sum(joint[a][b][c] for a in range(2) for c in range(2))
                   for b in range(2))
     assert abs(current - 1 / 60) < 1e-12 and old_new >= current
-    print(f"Current observation capacity: {current:.9f}")
-    print(f"Two-observation capacity: {old_new:.9f}")
-    print(f"Gain: {old_new-current:.9f}")
+    return current, old_new
+
+
+def main():
+    print("lag    current       two snapshots  gain")
+    for lag in (0.1, 0.5, 1.0, 2.0, 5.0):
+        current, old_new = evaluate(lag)
+        print(f"{lag:3.1f}    {current:.9f}   {old_new:.9f}    {old_new-current:.9f}")
     print("Finite uniformization series: probability residual below 1e-12.")
 
 
