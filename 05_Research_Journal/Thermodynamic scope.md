@@ -11,3 +11,7 @@ The broad lesson of Wolpert et al. is that constraints and physical implementati
 ## Next step
 
 Study a primary stochastic-thermodynamic treatment of driven RC circuits. Use it to write a first-law accounting for a specified finite protocol and boundary, or explicitly record why its assumptions do not match our idealized task. Compare a noise-free limiting case against the existing source-work derivation before making any claim about total dissipation.
+
+## Follow-up: finite first-law check
+
+The [finite-interval calculation](../03_Theory/RC%20finite%20interval%20energy.md) defines source work, stored-energy change and bath heat for a restricted one-source, one-bath boundary. Under a specified stationary workload, mean work equals mean heat because mean stored energy is unchanged. This is not pathwise equality or a total-system energy result. [Freitas et al.](../01_Literature/Freitas%20et%20al%202020.md) provide a primary treatment of the more general stochastic-circuit setting.
