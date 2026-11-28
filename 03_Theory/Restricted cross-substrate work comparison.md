@@ -97,6 +97,19 @@ The same expression holds for memory output M using its own ρ. Consequently the
 
 This connects the physical benchmark to the earlier abstraction result only at a single output time and without resource outcomes. Neither the joint behavior–work law nor a conditional-history approximation has been derived. Hence these estimated distances do not certify an energy budget, repeated interactions, or an achievable physical design region.
 
+### Task-specific and history-wide information comparisons
+
+For a fixed fair binary target Z and any two sign-symmetric binary observations B₁,B₂ with correlations ρ₁,ρ₂, the observation with larger |ρ| can reproduce the weaker target–observation channel: first flip its sign if needed, then independently flip it with probability (1−|ρ₂|/|ρ₁|)/2. If both correlations vanish, both channels are uninformative. Consequently the stronger channel cannot have worse optimal expected loss for **any** decision problem whose uncertainty is only this fixed Z, when postprocessing and decoding costs are ignored. This conclusion is not confined to MSE. It is an instance of the standard comparison of statistical experiments, not a physical resource guarantee.
+
+The conclusion changes when the object to be inferred is the *entire input history*. Let Y be the noiseless exponential filter of that history and σ² = θ/(A²C) > 0. For the RC sign bit B and binary memory M,
+
+    E[B | history] = erf(Y/(√2σ)),
+    E[M | history] = ηY.
+
+For finite σ > 0 and 0 < η < 1, neither one-bit channel is a fixed randomized postprocessing of the other across all histories. Indeed, any binary-to-binary postprocessor changes the conditional mean to a+b times the original conditional mean. On the interval of possible Y values, the nonlinear error function cannot equal an affine function of Y, nor can a nonzero multiple of Y equal an affine function of that error function. This concerns a single observation under the stated stationary model, and excludes a postprocessor with extra access to the input or shared hidden state.
+
+Thus an ordering for one binary target and loss family does not establish a history-wide information ordering. Nor does it contradict the [noise-free filter result](Shared%20temporal%20estimation%20baseline.md#a-stronger-relationship-the-binary-state-is-a-randomized-readout), where the complete real-valued Y—not its noisy sign—is available.
+
 At fixed γ,r and equal work, the common f_h² factor cancels in the ordering for any finite h. The RC affine score is higher exactly when
 
     (1−qη²) atanh(η) > η.
