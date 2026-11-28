@@ -51,3 +51,32 @@ For an ideal voltage source supplying this stationary zero-mean input, the mean 
     P_source = E[U(U−X)]/R = (S−A)/R = S C/(τᵤ + RC).
 
 The expectation of the source's thermal-noise work is zero under the stated independence and standard stochastic convention. This is signed mean power at the source–circuit boundary; generating U, observing X, maintaining the source and operating any decoder are excluded. It is not total implementation power or a comparison with chemical fuel consumption. In particular, the abstract optimum above keeps D fixed: varying R at fixed C changes both τ and D, while varying C at fixed R leaves D fixed. Those are different design problems.
+
+## Common delayed binary-input benchmark
+
+The existing current-input comparison can be extended without assuming a Gaussian signal. Let X_t ∈ {−1,+1} be a stationary symmetric telegraph process, switching at rate λ > 0; set r = 2λ, so E[X_t X_{t−s}] = exp(−r|s|). The common target is Z_t = X_{t−h} for fixed h ≥ 0. Each decoder has one current state observation and minimizes normalized population MSE using an affine function of that observation. The original input history, extra observations and additional storage are not available to either decoder. Ideal observation and decoding costs are excluded in both models.
+
+Take the electrical realization
+
+    dV = −γ(V−A X)dt + √(2γθ/C)dW,    γ = 1/(RC), θ = k_B T,
+
+where A,C,R,T > 0 and the resistor noise is independent of X. Take a separate binary state M ∈ {−1,+1}, with transition rates k_(m→−m)(x) = γ(1−ηmx)/2, 0 < η < 1. At γ and η fixed, conditional mean responses to an input history obey
+
+    d E[V | X_history]/dt = −γ(E[V | X_history]−A X),
+    d E[M | X_history]/dt = −γ(E[M | X_history]−η X).
+
+Thus V/A and M/η have the same exponential conditional mean response. This does **not** identify their noise, full conditional distributions, resource costs or physical coupling. The binary model is a simpler direct driven memory, not the earlier eight-state sensor–memory architecture.
+
+Define q = γ/(γ+r) and
+
+    f_h = γ∫₀∞ exp(−γs−r|h−s|)ds
+        = γ[(exp(−rh)−exp(−γh))/(γ−r) + exp(−γh)/(γ+r)]   if γ ≠ r,
+    f_h = exp(−γh)(γh+1/2)                                 if γ = r.
+
+The target has mean zero and variance 1. Stationarity and the common response kernel give Cov(Z,V) = A f_h and Cov(Z,M) = η f_h. Moreover, Var(V) = A²q+θ/C and Var(M) = 1. Consequently, the optimal **affine** scores, defined as one minus normalized MSE, are
+
+    C_RC(h) = f_h²/[q+θ/(A²C)],       C_M(h) = η² f_h².
+
+The voltage variance follows by integrating the signal autocovariance through the exponential filter and adding independent thermal variance θ/C. The memory has zero mean by sign symmetry and M² = 1. Because M is binary, every function of its current value is affine; its formula is also the unrestricted single-observation MMSE score. The telegraph-driven voltage is generally non-Gaussian, so the RC result does not claim unrestricted optimality. Parameter-matched mean response can therefore coexist with unequal task performance.
+
+If θ/(A²C) = η⁻²−q, the two affine scores agree for **every** h despite different state distributions. At T > 0, the voltage observation is continuous while M/η is binary, so their one-time output laws are mutually singular on a common real-valued output space. Equal affine scores thus do not imply a small total-variation distance or equivalence for arbitrary tasks. All these are theoretical model calculations, not hardware measurements. Related temporal filtering and memory models appear in [Hartich et al. (2016)](../01_Literature/Hartich%20et%20al%202016.md); no originality is claimed.

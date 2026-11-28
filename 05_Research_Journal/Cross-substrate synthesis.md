@@ -36,3 +36,7 @@ The eight-state calculation also checks these bounds for the existing sensor–m
 The [sequential abstraction note](../03_Theory/Sequential%20behavior%20resource%20abstraction.md) extends the one-step bound to a finite adaptive interaction under uniform conditional-history assumptions. It includes an example where equal one-time marginals fail because of shared state. This is a standard coupling baseline, not an infinite-horizon or general physical-composition result.
 
 The [achievable-region note](../03_Theory/Approximate%20achievable%20regions.md) derives a budget-slack guarantee when every admissible protocol has a matched one with a close bounded transcript law. It explicitly separates expected costs from hard or tail budgets and explains why same-budget optima may be discontinuous under small numerical cost changes.
+
+## Common delayed-task benchmark
+
+The [shared temporal baseline](../03_Theory/Shared%20temporal%20estimation%20baseline.md#common-delayed-binary-input-benchmark) now specifies the same telegraph input, delayed binary target and current-observation affine decoder for an RC element and a direct binary memory. It derives equal normalized conditional mean response and task scores while retaining their different fluctuations. Equal affine performance does not imply equal output laws or a total-variation guarantee. The binary memory is not the earlier eight-state architecture, and unrestricted decoding is not matched by the RC calculation.
