@@ -471,6 +471,10 @@ def main():
     expected = sum(w*(m-prior_mean)*(math.atanh(m)-math.atanh(prior_mean))
                    for w, m in ((w_high, high_m), (w_low, low_m)))+deviation*math.atanh(ratio)
     assert abs(actual_A-A) < 1e-12 and abs(actual_work-expected) < 1e-12
+    bias_capacity = (w_high*(high_m-prior_mean)**2+w_low*(low_m-prior_mean)**2)/(1-prior_mean**2)
+    coarse = ((1-prior_mean**2)*bias_capacity+(1-abs(prior_mean))*bias_capacity
+              *math.atanh((1-abs(prior_mean))*bias_capacity/(2*A)))
+    assert actual_work >= coarse
     print('Non-fair telegraph posterior construction verified.')
 
     for exponent in (1.1, 1.5, 2.0):

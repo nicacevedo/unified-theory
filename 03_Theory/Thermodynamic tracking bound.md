@@ -332,6 +332,12 @@ Indeed, the signal-only probability divergence is −(r/2)x p(z)[m(z)−m₀], s
 
 Thus every one-time decision problem about this fixed binary signal can again be evaluated from ν, including asymmetric losses and the non-fair prior. This does not extend the stationary result to a non-Markov input, feedback onto the input, temporal decision protocols or complete physical costs. Branch selection and readout remain idealized, and no novelty is claimed for the underlying information-flow or traffic inequalities.
 
+A simpler, generally nonsharp consequence bounds normalized current-target MSE capacity without specifying ν. Let C = Var(m)/(1−m₀²). Since atanh′ ≥ 1, L(ν) ≥ Var(m) = (1−m₀²)C. Also |m−m₀| ≤ 1+|m₀|, so v ≥ (1−|m₀|)C. Monotonicity of the traffic term yields
+
+    b ≥ (1−m₀²)C + (1−|m₀|)C · atanh[r(1−|m₀|)C/(2A)].
+
+The atanh argument is below one for every feasible finite-work design. This is a necessary bound under the asymmetric stationary model, not a sharp frontier. At m₀ = 0 it is weaker than the fair-prior F(C) bound above. For the numerical example below it gives b ≥ 0.2773 while the exact modeled b is approximately 0.6450.
+
 The check `python3 04_Experiments/tracking_bound.py` constructs a two-state example with λ₊ = 0.3, λ₋ = 0.7, m₀ = 0.4, posterior values 0.8 and −0.2, and A = 0.4. It independently solves the four-state stationary generator and checks the posterior, activity and signal work against this formula. Floating-point agreement is a check of this example, not an exhaustive verification of the proof.
 
 For the fair-prior signal, there is also a finite-state reduction for K specified binary losses, including asymmetric losses, with finite attainable posterior Bayes risks. Given a finite-state device, let m_i be its signed posterior values, ρ_k(m_i) the kth loss's posterior risk, v = E|m| and R_k its Bayes risks. Solve the finite linear program
