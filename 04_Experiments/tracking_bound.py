@@ -87,7 +87,7 @@ def analyse(E, rate, work, r, theta=1.0):
     return dict(signal_work=signal_work, extra_work=extra_work, heat=heat,
                 info_flow=info_flow, learning=learning, sigma_Z=sigma_Z, C=C, theta=theta, r=r,
                 activity=activity, weighted_activity=weighted_activity,
-                mean_abs_m=sum(pz[z]*abs(m[z]) for z in range(n)))
+                mean_abs_m=sum(pz[z]*abs(m[z]) for z in range(n)), posterior=m, state_prob=pz)
 
 
 def check_chain(res, tol=1e-9):
@@ -381,6 +381,33 @@ def main():
     assert abs(new_activity-activity) < 1e-12
     assert abs(new_work-modeled_work(compressed)) < 1e-12
     print('Three-magnitude task-specific compression verified.')
+
+    # Signed posterior law with unequal positive and negative confidences.
+    pos, neg, target_activity = .7, .2, .4
+    w_pos, w_neg = neg/(pos+neg), pos/(pos+neg)
+    transport = w_pos*pos
+    mean_abs = 2*transport
+    flow_ratio = mean_abs/(2*target_activity)
+    E, rate = [], []
+    for x in (1, -1):
+        p_pos = w_pos*(1+x*pos)/2
+        p_neg = w_neg*(1-x*neg)/2
+        current = x*transport/2
+        traffic = abs(current)/flow_ratio
+        forward = (traffic+current)/(2*p_neg)  # minus to plus
+        reverse = (traffic-current)/(2*p_pos)
+        E.append([-math.log(forward/reverse), 0.0])
+        rate.append([[0.0, reverse], [forward, 0.0]])
+    zero_work = [[[0.0]*2 for _ in range(2)] for _ in range(2)]
+    asymmetric = analyse(E, rate, zero_work, r=1.0)
+    assert abs(asymmetric['posterior'][0]-pos) < 1e-12
+    assert abs(asymmetric['posterior'][1]+neg) < 1e-12
+    assert abs(asymmetric['state_prob'][0]-w_pos) < 1e-12
+    assert abs(asymmetric['activity']-target_activity) < 1e-12
+    expected_work = (w_pos*pos*math.atanh(pos)+w_neg*neg*math.atanh(neg)
+                     +mean_abs*math.atanh(flow_ratio))
+    assert abs(asymmetric['signal_work']-expected_work) < 1e-12
+    print('Asymmetric signed-posterior construction verified.')
 
     for exponent in (1.1, 1.5, 2.0):
         score = branch*confidence**exponent
