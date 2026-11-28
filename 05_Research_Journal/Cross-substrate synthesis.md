@@ -77,4 +77,6 @@ An ideal two-threshold relay now makes hysteresis an explicit readout state. Its
 
 The same comparison now bounds a hysteretic relay's target correlation using both input mixing and the probability of a threshold crossing. A conservative Brownian maximal bound gives a nontrivial current-task capacity upper bound for the illustrative low-signal parameters, assuming an ideal symmetric relay and sign-symmetric stationarity. It is not a prediction of the commercial comparator or a full-cost ranking.
 
+The mixing bound also applies to a selected delayed target: with the same hypothetical relay, its capacity upper bound is below the ideal binary-memory capacity at h = 1 s. This is an analytical comparison of the stipulated models, not empirical evidence about the comparator.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

@@ -139,6 +139,8 @@ where Q is the standard-normal upper tail. The first term bounds |V_{t−H}| ≥
 
 In the earlier numerical scale example, set h = 0, H = 3 s, γ = r = 1 s⁻¹, a = 8.5 mV and b = 4.25 mV. The switch-probability upper bound is about 0.002184 and the resulting absolute correlation bound is about 0.05416. If the stationary joint law is sign-symmetric, B is a fair bit, so its optimal current-bit MSE capacity is at most 0.00294. The ideal binary memory at η = 0.5 has capacity 0.0625 for this same current-input task. This proves an ordering **within these hypothetical models and assumptions**, without treating the in-band output as information-free. It is not a measured TLV3691 result or a comparison including physical readout costs, and an asymmetric or delayed relay would require a new analysis.
 
+For the delayed target h = 1 s with the same H = 3 s and all other assumptions unchanged, the same bound gives capacity at most 0.01952. The corresponding ideal binary-memory capacity is approximately 0.07613. Thus the comparison also holds for this selected **past-input** task within the ideal models; the bound is conservative, H is a freely chosen proof parameter, and no optimum over H is claimed.
+
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
 
     Pr(B=b | Z=z) = (1+ρbz)/2,    b,z ∈ {−1,+1}.
