@@ -53,4 +53,6 @@ For the current-input task at γ = r, the [restricted work comparison](../03_The
 
 For h = 1, a separate finite-volume approximation now suggests the same unrestricted-decoder orderings in both examples. It is not a certified delayed-task result: convergence is checked only across selected grids, and no rigorous error bound or physical validation is available.
 
+Using an ideal one-bit zero-threshold RC output instead of a real-valued voltage changes the two selected h = 1 comparisons: the binary memory scores higher in both. This comparison still omits comparator and memory-readout costs, and neither proves the zero threshold is optimal nor certifies the numerical inequalities.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

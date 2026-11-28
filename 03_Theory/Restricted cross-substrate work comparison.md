@@ -69,6 +69,16 @@ The delayed target is different: the current-input identity E[X_t | Y_t] = Y_t c
 
 At 800 voltage-state cells, the approximate RC Bayes capacities are 0.073871 for η = 0.5 and 0.295483 for η = 0.95. The corresponding exact binary-memory capacities are 0.076126 and 0.274815. Results at 100, 200, 400 and 800 cells show numerical refinement toward these values, suggesting the same two orderings for the delayed task with unrestricted current-state decoders. This is **numerical evidence, not a certified inequality**: the grid, time step and voltage quadrature introduce approximation error, and no rigorous bound on that error is supplied. The estimated values, even if exact, would apply only to the declared ideal-work boundaries and selected parameter sets.
 
+### Matching a one-bit output interface
+
+The previous comparison gives the RC decoder a real-valued voltage and the memory decoder a bit. To examine a common alphabet, suppose an ideal, noiseless zero-threshold comparator exposes only B = sign(V) for the RC system, while the memory exposes M. For the symmetric model, B and the target Z are fair signs. Every function of B is affine, and the optimal single-bit squared-error capacity is [E(ZB)]². Conditional on noise-free normalized voltage Y and independent Gaussian noise N of standard deviation σ = 1/√s,
+
+    E[ZB] = E[Z erf(Y/(√2 σ))].
+
+The delayed-posterior script computes this expectation from the same approximate joint law, using no output-voltage quadrature. At h = 1 and 800 cells, the RC one-bit capacities are approximately 0.049825 at η = 0.5 and 0.229466 at η = 0.95, compared with the binary-memory values 0.076126 and 0.274815. In both selected cases the memory now scores higher on the one-bit comparison. This is evidence that the apparent ordering depends on the observation interface; it is not proof that zero threshold is the best possible one-bit RC encoder or that the numerical inequalities are certified.
+
+The comparator, its threshold stability and output reading are idealized and have no assigned resource cost. Matching an output alphabet does not make those costs equal to those of reading the binary memory, or make the two conditional output channels identical. Input control and generation remain excluded as before.
+
 At fixed γ,r and equal work, the common f_h² factor cancels in the ordering for any finite h. The RC affine score is higher exactly when
 
     (1−qη²) atanh(η) > η.

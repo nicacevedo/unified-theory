@@ -63,6 +63,17 @@ def capacity(cells, arrays, eta, n_voltage=800):
     return total, mass
 
 
+def sign_capacity(cells, arrays, eta):
+    sigma = 1/math.sqrt(eta*math.atanh(eta))
+    # E[Z sign(Y+N)] = E[Z erf(Y/(sqrt(2)*sigma))].
+    correlation = sum(
+        sum(arrays[1][x][i]-arrays[0][x][i] for x in range(2))
+        * math.erf(y/(math.sqrt(2)*sigma))
+        for i, y in enumerate(cells)
+    )
+    return correlation*correlation
+
+
 def main():
     current = runpy.run_path(str(Path(__file__).with_name("rc_bayes_current.py")))
     cells, initial = density_at_horizon(400, 0.)
@@ -78,7 +89,9 @@ def main():
         for eta in (.5, .95):
             c, mass = capacity(cells, arrays, eta)
             assert abs(mass-1) < 1e-9
-            print(f"eta={eta:.2f}: RC Bayes≈{c:.9f}; ", end="")
+            sign = sign_capacity(cells, arrays, eta)
+            assert c + 1e-10 >= sign
+            print(f"eta={eta:.2f}: RC Bayes≈{c:.9f}, sign≈{sign:.9f}; ", end="")
         print()
     print("Refinement is a diagnostic, not a certified numerical error bound.")
 
