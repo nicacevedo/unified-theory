@@ -32,6 +32,12 @@ def main():
         assert abs(coarse[0]-fine[0]) < 1e-7
         assert abs(1-fine[3]) < 1e-10
         assert fine[0] + 1e-12 >= fine[1]
+        # Independent numerical sanity check of the all-rate information bound.
+        q = .5
+        b = q * eta * math.atanh(eta)
+        root_capacity = math.sqrt(fine[0])
+        affinity = root_capacity * math.atanh(root_capacity)
+        assert affinity <= 2 * b * q / (1 + q) + 1e-10
         print(f"eta={eta:.2f}: RC affine={fine[1]:.9f}, RC Bayes≈{fine[0]:.9f}, "
               f"memory Bayes={fine[2]:.9f}, captured mass≈{fine[3]:.12f}")
     print("Midpoint refinement checked; no rigorous quadrature error bound claimed.")

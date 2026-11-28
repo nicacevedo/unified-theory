@@ -386,6 +386,24 @@ Surprisingly, even this nonlinear limiting capacity is strictly below the memory
 
 Strict Jensen inequality yields F(E[m²]) < F(η∞²), because m² is nonconstant for finite b > 0; F is strictly increasing, so E[m²] < η∞². For b = 0.14, numerical Gaussian quadrature gives approximately 0.12383 versus 0.13353. This calculation compares the **two infinite-speed limits** for the current target and the stated matched input-source-work boundary. It does not prove that finite-rate nonlinear RC scores are bounded by their infinite-rate limit, nor that a physical binary memory wins once complete energy and readout costs are counted.
 
+#### A nonlinear bound over all response rates
+
+The common current-target model permits a stronger comparison without assuming that the nonlinear RC capacity is monotone in γ. Let P₊ and P₋ be the conditional laws of the normalized noisy RC voltage given X_t = +1 and −1, respectively, and let m be its posterior mean of X_t. With natural logarithms, the two directed KL divergences obey
+
+    E[m atanh(m)] = [D(P₊ || P₋) + D(P₋ || P₊)]/4.
+
+To bound them, run two **backward** stationary telegraph histories started in opposite current states. The symmetric telegraph process is reversible. Couple the histories independently while opposite and together after their first meeting. The meeting time T is exponential with rate r, and the corresponding filtered signals satisfy |Y₊−Y₋| = 2(1−e^(−γT)). Therefore
+
+    E[(Y₊−Y₋)²] = 8γ²/[(r+γ)(r+2γ)] = 8q²/(1+q).
+
+Conditional on these coupled signal values, each observation is Gaussian with variance 1/s. Joint convexity of KL divergence, or equivalently data processing after including the coupling as a latent variable, bounds each directed divergence by s E[(Y₊−Y₋)²]/2 = 4bq/(1+q). Jensen's inequality for the F above then gives
+
+    F(C_RC,Bayes(0;γ)) ≤ E[m atanh(m)] ≤ 2bq/(1+q) < b.
+
+In particular, the nonlinear RC capacity tends to zero as q → 0 and is strictly below η∞² for every finite γ. Its capacity is continuous for q ∈ (0,1]: couple the filtered signals continuously in γ and use continuity of their Gaussian convolutions in total variation; bounded squared loss makes the optimal risk continuous. At q = 1 the Gaussian limit above is also strictly below η∞². Compactness now gives a **strict uniform gap** between the supremum of all single-voltage nonlinear RC capacities and η∞². Since the memory capacity approaches η∞² as its rate increases, some finite-rate memory design has higher current-target capacity than **every** RC design in this unconstrained ideal-work family.
+
+This conclusion is conditional on the same stationary symmetric telegraph input, independent ideal thermal noise, fixed positive mean input-source work budget, a single current observation, freely adjustable rates and coupling, and omitted source, measurement, control and memory-implementation costs. It is not a comparison of finite-rate matched architectures, nor a practical cross-substrate energy ranking. Joint convexity and data processing are standard; see [Polyanskiy and Wu's MIT information-theory notes](https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/). The particular model comparison above is a research derivation, with no originality claim and no exhaustive prior-art review.
+
 For every fixed h > 0, both scores tend to zero as γ → 0⁺ and have finite positive limits as γ → ∞. Let η∞ be the solution of η∞ atanh(η∞) = b. As γ → ∞, q = 1−r/γ+O(γ⁻²), while f_h = exp(−rh)[1+r/γ+O(γ⁻²)] up to an exponentially small term. The memory coupling has η = η∞ + [r b/(γF'(η∞))]+O(γ⁻²), where F(η)=η atanh(η) and F' > 0. Hence each score exceeds its own infinite-speed limit for sufficiently large finite γ. Continuity then implies that each has at least one finite positive global maximizer. This argument does not establish uniqueness or identify the maximizing rate.
 
 The conclusion assumes the same ideal work budget and allows arbitrarily large or small γ with no component, switching-rate, observation or control constraints. In particular the memory's mean flip rate can grow without bound as γ grows. It does not establish the optimum for an unrestricted nonlinear RC decoder or for a real device.
