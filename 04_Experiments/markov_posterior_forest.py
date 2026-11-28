@@ -342,7 +342,43 @@ def rate_cap_check():
     print('Rate-capped classifier approaches the universal error floor.')
 
 
+def joint_cap_check():
+    d, k, t, activity, cap = 3, .7, .4, 1.2, 1.8
+    matched, mismatched, j = (1+(d-1)*t)/d**2, (1-t)/d**2, k*t/d
+    reverse = min((activity/(d*(d-1))-j)/2,
+                  cap*mismatched-j, cap*matched/(d-1))
+    assert reverse > 0 and abs((j+reverse)/mismatched-cap) < 1e-12
+    alpha, beta = (j+reverse)/mismatched, reverse/matched
+    idx = lambda x, a: d*x+a
+    Q = [[0.0]*(d*d) for _ in range(d*d)]
+    for x in range(d):
+        for a in range(d):
+            for y in range(d):
+                if x != y:
+                    Q[idx(x,a)][idx(y,a)] = k
+            for b in range(d):
+                if a != b:
+                    Q[idx(x,a)][idx(x,b)] = beta if x == a else (alpha if x == b else 0)
+    for i, row in enumerate(Q):
+        row[i] = -sum(row)
+    p = stationary(Q)
+    assert max(abs(p[idx(x,a)]-(matched if x == a else mismatched))
+               for x in range(d) for a in range(d)) < 1e-12
+    measured_activity = sum(p[idx(x,a)]*Q[idx(x,a)][idx(x,b)]
+                            for x in range(d) for a in range(d)
+                            for b in range(d) if a != b)
+    assert measured_activity <= activity+1e-12
+    assert max(sum(Q[idx(x,a)][idx(x,b)] for b in range(d) if b != a)
+               for x in range(d) for a in range(d)) <= cap+1e-12
+    work = k*(d-1)*t*math.log(alpha/beta)
+    expected = (k*(d-1)*t*math.log((1+(d-1)*t)/(1-t))
+                + d*(d-1)*j*math.log((j+reverse)/reverse))
+    assert abs(work-expected) < 1e-12
+    print('Joint activity–rate frontier checked with binding rate cap.')
+
+
 if __name__ == '__main__':
     main()
     symmetric_classifier_check()
     rate_cap_check()
+    joint_cap_check()

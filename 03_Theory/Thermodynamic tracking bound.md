@@ -577,6 +577,20 @@ Under the same single-temperature, stationary bipartite boundary and allowing pr
 
 For irreducible devices, the boundary requires care: adding small bridging flux can increase the loss. If A,K>0 and a finite-objective feasible point has loss **strictly below** R, mix toward it and then apply the bridging construction above, choosing the added flux small enough to preserve both budgets and loss≤R. This approaches the same infimum with irreducible, finite-affinity devices. At a boundary target without such slack, irreducible attainability or equality of infima requires separate analysis; relaxing the loss is not the same guarantee. As elsewhere, the result excludes input generation and the physical cost of the decoder and controls, and it does not preserve temporal tasks or claim passivity of driven cycles.
 
+For the symmetric d-state classification problem above, this joint-resource program has a closed form. Fix 0<t<1 and let
+
+    u₊ = [1+(d−1)t]/d²,  u₋ = (1−t)/d²,  j = kt/d,
+    B = min{ [A/(d(d−1))−j]/2,  K u₋−j,  K u₊/(d−1) }.
+
+Finite-work feasibility requires B>0, equivalently A>2k(d−1)t and K>dk t/(1−t). In that case the exact minimum is
+
+    W*/θ = k(d−1)t log[(1+(d−1)t)/(1−t)]
+              + d(d−1)j log[(j+B)/B].
+
+Each of the d(d−1) input-conditioned mismatch-to-match edges carries forward stationary flux j+B and reverse flux B. The three terms defining B enforce, respectively, mean activity, mismatch-state exit rate and match-state total exit rate. The resulting rates are finite and positive, satisfy the cap and detailed balance at fixed input, and yield an irreducible joint device. For t=0, a constant action has zero modeled work and activity.
+
+For the proof, average any feasible action masses and fluxes over simultaneous permutations of input and action labels. Convexity cannot increase work and the accuracy and constraints are preserved. At fixed input, symmetry makes mismatch-to-mismatch fluxes equal in opposite directions; removing them leaves balance unchanged and saves resources. The remaining edge fluxes have net j and the indicated bounds. Their entropy-production term strictly decreases with reverse flux, so the largest admissible B is optimal. An allowed error uses its smallest required t: mixing with an independent uniform zero-flux action reduces t without increasing any budget or work. This establishes optimality even against finite hidden-state devices within the same ideal boundary, not against systems with different resource or observation models.
+
 There is also a conditional large-alphabet comparison. Fix the input relaxation rate r=dk, normalized activity a=A/r, and accuracy advantage t∈(0,1) as d grows. Then the classification accuracy tends to t, and
 
     lim_{d→∞} W*/(rθ log d) = t    if a>t,
