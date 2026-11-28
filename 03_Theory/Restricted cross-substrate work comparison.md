@@ -40,6 +40,13 @@ For the electrical source V_in = AX, γ = 1/(RC), and s = A²C/θ > 0, the corre
 
 The memory formula uses E[MX] = ηq and the input flip rate r/2; the electrical formula follows from E[X V] = Aq. Both are mean work rates delivered into their declared elements. Signal generation, external controller operation, readout, decoding, initialization and reuse remain outside both boundaries. Equal reported rates therefore do not establish equal full-system costs, and the physical input interfaces still differ.
 
+The equal-work relation extends to the [stationary sign-symmetric binary inputs](Shared%20temporal%20estimation%20baseline.md#what-extends-beyond-the-telegraph-input) in the shared baseline, provided input jumps have finite expected activity per unit time and do not coincide with memory flips. With q_X = E[X_tY_t] = E[Y_t²], stationarity of MX gives
+
+    P_RC/θ = γs(1−q_X),
+    P_M/θ  = γη atanh(η)(1−q_X).
+
+For the memory, the mean energy injected by input jumps is −θ atanh(η) times the mean of M dX; stationarity gives E[M dX]/dt = −E[X dM]/dt = −γη(1−q_X). For the RC element, use its ideal source current and independent thermal noise. Thus, if q_X < 1, equal modeled mean work again means s = η atanh(η), even when X is non-Markovian. This equality is specific to the assumed ideal coupling and energy assignment; it does not include the physical generation or readout of X.
+
 For the memory, the ideal-work boundary can be stated more explicitly. Treat (X,M) as a four-state jump model with E = −θ atanh(η)XM. Memory flips exchange heat with one bath and satisfy detailed balance at fixed X. For each symmetric X flip, assume an ideal, state-dependent pure-work channel supplies the change in E; the X-flip rate is r/2 in each direction and its associated bath heat is zero. This reproduces the stipulated one-way rates without claiming an actual actuator or chemical network has been built. The stationary probabilities are
 
     Pr(X=x,M=m) = [1+ηq xm]/4.

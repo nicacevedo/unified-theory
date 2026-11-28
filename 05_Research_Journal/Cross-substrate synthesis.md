@@ -105,4 +105,6 @@ A four-phase counterexample now shows why binary-valued does not imply Markov: t
 
 The four-phase example now also quantifies the ideal predictive gain from knowing exact run age. For a selected future horizon, current sign alone has zero capacity while sign plus age has a small positive capacity. This is a task and information-access result, not a modeled hardware advantage.
 
+The matched-response benchmark now extends its affine task scores and ideal mean-work matching to stationary sign-symmetric binary inputs with finite jump activity, including non-Markov inputs. For fixed device parameters and input law, the affine ordering is the same for every input-derived target with nonzero correlation with the filtered signal. That invariance exposes a limitation of the restricted architecture, not a universal claim about task-independent suitability.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

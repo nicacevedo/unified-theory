@@ -67,6 +67,25 @@ where A,C,R,T > 0 and the resistor noise is independent of X. Take a separate bi
 
 Thus V/A and M/η have the same exponential conditional mean response. This does **not** identify their noise, full conditional distributions, resource costs or physical coupling. The binary model is a simpler direct driven memory, not the earlier eight-state sensor–memory architecture.
 
+### What extends beyond the telegraph input
+
+Consider instead any stationary, sign-symmetric binary input process X with finite expected jump activity per unit time, independent of the electrical and memory noise, and no feedback from either device. The full input law, including temporal correlations, may be non-Markovian. Keep the same matched response rate γ and define
+
+    Y_t = γ∫₀∞ exp(−γs)X_{t−s}ds,    q_X = E[X_tY_t].
+
+Stationarity of Y² and dY/dt = γ(X−Y) give q_X = E[Y²]; assume the nondegenerate case 0 < q_X < 1. The stationary conditional mean of the binary memory given the **whole input trajectory** is ηY_t, provided its transition randomness is independent of the input process and the initialization is taken from the stationary past. Thus for any finite-variance task target Z that is a function of that trajectory, with Var(Z) > 0,
+
+    Cov(Z,M_t) = η Cov(Z,Y_t).
+
+With a single current observation and an affine decoder, independent electrical thermal noise gives
+
+    C_RC(Z) = Cov(Z,Y_t)²/[Var(Z)(q_X+1/s)],
+    C_M(Z)  = η² Cov(Z,Y_t)²/Var(Z),
+
+where s = A²C/θ. Sign symmetry gives E[Y] = E[M] = 0 and Var(M) = 1. These formulas remain valid for targets built from the input's past or future, provided the stipulated independence from device randomness holds. The memory's affine decoder is optimal among functions of its single binary state; the RC formula is an affine score only.
+
+For fixed parameters and a fixed input law, all such tasks with nonzero Cov(Z,Y_t) inherit the same affine-score ordering; if the covariance vanishes, both affine scores vanish. This invariance is a limitation of this narrowly matched architecture and readout class, not a universal property of physical systems. Changing the response rate, nonlinear readout, input law or resource constraints can change the ordering. In particular, a broader theory of task-dependent design cannot be established from this one matched family alone.
+
 Define q = γ/(γ+r) and
 
     f_h = γ∫₀∞ exp(−γs−r|h−s|)ds
