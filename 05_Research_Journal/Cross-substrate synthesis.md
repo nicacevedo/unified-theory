@@ -122,6 +122,8 @@ The current-target comparison now extends to an unrestricted nonlinear single-vo
 
 The same bound supplies an explicit finite-rate certificate for one RC rate and one memory rate at equal modeled work, even without numerically solving the RC posterior. It remains a sufficient condition, so failure of the certificate does not establish the reverse ordering.
 
+The information step has been separated from the circuit calculation: for any fair binary target, its unrestricted squared-error capacity is half a triangular discrimination and is bounded by a convex function of Jeffreys divergence. This is standard divergence mathematics; the cited prior art discusses related tight bounds. Physical work enters only through additional, model-specific estimates.
+
 For a declared box of absolute component ranges, the comparison now derives the feasible coupling interval and restricted budget optimum. An explicitly hypothetical range excludes a previously considered ideal budget, illustrating dependence on design assumptions rather than establishing a device ranking.
 
 The target-correlation argument now gives a necessary output-switch-rate condition for any adapted stationary fair binary readout driven by the autonomous telegraph process. It is a task-dependent timing constraint, not an energy bound; a physical mechanism is needed to connect switching to work.

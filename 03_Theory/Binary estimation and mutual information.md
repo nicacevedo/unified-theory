@@ -31,3 +31,18 @@ This standard probability example demonstrates that a scalar MSE score does not 
 As a check on the existing sensor–memory example at λ = 2, `python3 04_Experiments/coupled_sensor_memory.py` computes I(U;P,M) ≈ 0.009100386 nats and unrestricted C_MSE ≈ 0.018127547. The information lies between C_MSE/2 and (log 2)C_MSE as expected. State probabilities are exact rational solutions; logarithms are evaluated in floating point. This is instantaneous mutual information, not an evaluation of sensory capacity.
 
 Special channels can have stronger relations: [Guo, Shamai and Verdú (2005)](https://arxiv.org/abs/cs/0412108) derive an information–MMSE identity for additive Gaussian noise channels under their assumptions. That result does not turn the two scores above into interchangeable measures for arbitrary physical models.
+
+## A task-specific bound from statistical distinguishability
+
+Let P₊ and P₋ be the observation laws conditional on Z = +1 and Z = −1, with densities p₊ and p₋ relative to a common dominating measure. Define their triangular discrimination and Jeffreys divergence using natural logarithms:
+
+    Δ = ∫ (p₊−p₋)²/(p₊+p₋),
+    J = D(P₊ || P₋) + D(P₋ || P₊).
+
+Use zero for a zero-over-zero integrand; J may be infinite. For the fair target, m = (p₊−p₋)/(p₊+p₋), so C_MSE = Δ/2. If J is finite, direct substitution gives J = 4 E[m atanh(m)]. With F(v) = √v atanh(√v), the nonnegative power series of F is strictly convex and Jensen's inequality yields the tight bound
+
+    J ≥ 4 F(C_MSE) = 4√C_MSE atanh(√C_MSE).
+
+The inequality is also valid in the extended sense when J is infinite. For every prescribed 0 ≤ C_MSE < 1, a binary symmetric channel with posterior means ±√C_MSE attains equality. This converts a bound on statistical distinguishability into a bound on a specific estimation task; it does not make MSE and divergence interchangeable or identify J with thermodynamic entropy production or physical work. Related tight bounds between symmetric divergences and triangular discrimination have been studied by [Nishiyama (2022)](https://arxiv.org/abs/2210.09571); the calculation here makes the target prior and normalization explicit and claims no novelty.
+
+The [RC–memory comparison](Restricted%20cross-substrate%20work%20comparison.md#a-nonlinear-bound-over-all-response-rates) applies this standard form after deriving a model-specific J bound from coupled input histories and Gaussian thermal noise. The physical assumptions enter that J bound; the inequality itself is substrate-independent.
