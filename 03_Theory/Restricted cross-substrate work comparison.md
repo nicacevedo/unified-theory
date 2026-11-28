@@ -267,6 +267,14 @@ For finite σ > 0 and 0 < η < 1, neither one-bit channel is a fixed randomized 
 
 Thus an ordering for one binary target and loss family does not establish a history-wide information ordering. Nor does it contradict the [noise-free filter result](Shared%20temporal%20estimation%20baseline.md#a-stronger-relationship-the-binary-state-is-a-randomized-readout), where the complete real-valued Y—not its noisy sign—is available.
 
+This lack of a fixed history-wide garbling also holds if the RC decoder observes the **full noisy voltage** rather than only its sign. For the stationary telegraph benchmark, Y has support throughout (−1,1). Let V/A = Y+N with independent Gaussian N of finite standard deviation σ > 0, and let 0 < η < 1.
+
+First, suppose a postprocessor of V could reproduce M's conditional law for every input history. Write g(v) ∈ [−1,1] for its mean output. Gaussian smoothing would require E[g(y+N)] = ηy for every y ∈ (−1,1). The left side is a bounded real-analytic function of y. Equality on an open interval would extend to all real y, contradicting boundedness because ηy is unbounded. Thus no such fixed postprocessor exists.
+
+Conversely, any postprocessor of M makes its output distribution an affine mixture of two fixed distributions with weights (1±ηy)/2. Its characteristic function is therefore affine in y. The conditional characteristic function of Y+N is exp(ity−σ²t²/2), which is not affine in y for t ≠ 0. Thus M cannot reproduce the full noisy-voltage channel either.
+
+These are statements about single-time experiments indexed by the entire exogenous input history; postprocessors have no extra access to that history or shared hidden noise. They do not prevent an ordering for a particular task, approximate simulation, or equivalence under a restricted family of decisions. The limits σ = 0 or η = 0 are excluded. This is an application of standard statistical-experiment comparison, not a claim of originality.
+
 ### An analytic one-bit ordering for the current target
 
 For h = 0, the one-bit comparison admits a sufficient condition without numerical solution of the RC posterior. For arbitrary γ,r > 0, the stationary telegraph filter has E[X_t | Y_t] = Y_t and E[Y_t²] = q. Hence, for B = sign(Y+N), independent N ~ Normal(0,1/s),

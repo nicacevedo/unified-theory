@@ -63,6 +63,8 @@ The [shared benchmark](../03_Theory/Shared%20temporal%20estimation%20baseline.md
 
 The [one-bit comparison](../03_Theory/Restricted%20cross-substrate%20work%20comparison.md#task-specific-and-history-wide-information-comparisons) distinguishes ordering for one fixed binary target from comparison of information about the whole input history. For finite thermal noise, neither the RC sign bit nor the memory bit is a fixed garbling of the other across all histories, despite the fixed-target channels being ordered by correlation magnitude. Neither statement includes implementation costs.
 
+The same note now gives an analytic non-garbling argument for the full noisy RC voltage versus the binary memory, indexed by input histories. It does not rule out task-specific or approximate equivalence and does not compare resource costs.
+
 For the current binary target, the comparison now also gives an analytic sufficient condition under which the binary memory's one-bit observation dominates the prescribed zero-threshold RC bit at equal ideal work. It does not order the full analog voltage or establish a complete-device advantage.
 
 In the opposite, unbounded ideal-work limit, the same current-target one-bit model gives a strict advantage to the RC sign. Thus at least one ordering reversal exists by continuity for fixed response and input rates. Neither the location nor uniqueness is established, and the limit omits the physical cost of the actual readout and controller.
