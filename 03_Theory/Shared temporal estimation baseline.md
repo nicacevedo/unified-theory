@@ -130,3 +130,14 @@ For γ ≠ r, f_h has one peak at
 and when γ = r the peak is 1/(2γ). This follows by differentiating the displayed f_h formula; f_h increases before the peak and decreases afterward. Therefore its minimum on a closed interval occurs at an endpoint: f_min = min(f_{h_min},f_{h_max}). If all h ≥ 0 are allowed, f_h → 0 as h → ∞ and the best worst-case score is zero for either one-state affine decoder.
 
 For γ = r = 1 s⁻¹, h ∈ [0,2] s gives f_min = f₂ = 2.5 exp(−2) ≈ 0.33834. Requiring robust memory capacity at least 0.04 needs η ≥ 0.2/f₂ ≈ 0.5911 and modeled work P_M/θ ≥ 0.2008 s⁻¹. For the single known horizon h = 1 s, the same accuracy needs only η ≈ 0.3624 and modeled work ≈ 0.06881θ per second. These are fixed-γ ideal-memory calculations; the source and readout boundaries remain incomplete and no general resource optimum is implied.
+
+### When the horizon is randomly selected
+
+Now let H ≥ 0 be a random scoring horizon independent of the entire signal and physical system, with known distribution. The target is X_{t−H}; the decoder receives the current physical state. Write f̄ = E[f_H]. Compare two explicitly different information protocols under average MSE:
+
+- If H is **hidden**, one fixed affine decoder is used. Its scores are C_M,hidden = η² f̄² and C_RC,hidden = f̄²/[q+θ/(A²C)].
+- If H is **revealed** to the decoder, it may choose a different affine coefficient for each horizon. Its average scores are C_M,revealed = η² E[f_H²] and C_RC,revealed = E[f_H²]/[q+θ/(A²C)].
+
+For instance, the memory's loss for coefficient a is 1+a²−2aηf_h. Averaging over an independent hidden H gives optimum a = ηf̄. When H is revealed, the optimum is a(H) = ηf_H. Thus the exact score gain from revealing the horizon is η² Var(f_H) for memory, or Var(f_H)/[q+θ/(A²C)] for the RC affine decoder. The binary-memory formulas also optimize over all functions of its current bit; the RC comparison is limited to affine voltage decoders. Side-information generation, communication and decoder adaptation are ideal and costless here.
+
+For γ = r = 1 s⁻¹, η = 0.5, and H equally likely to be 0 or 1 s, the memory score is approximately 0.069145 with hidden H and 0.069313 with revealed H. This is an illustrative average-risk comparison, not the preceding worst-case criterion. If H depends on the signal, device state, or a protocol decision, these formulas need not apply: its distribution and correlations must be modeled explicitly.

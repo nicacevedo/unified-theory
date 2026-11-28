@@ -97,4 +97,6 @@ The benchmark check now also verifies the memory flip-rate identity against the 
 
 The shared benchmark now treats an uncertain target horizon using one fixed decoder and a minimax MSE criterion. For the stated telegraph models, the worst horizon on a bounded interval occurs at an endpoint; an example shows that covering a range can require more modeled work than a single known horizon. No complete physical resource claim follows.
 
+For an independently randomized horizon, the same note distinguishes average performance when the horizon is hidden from the performance when it is revealed. The gap is governed by the variance of the horizon-dependent response; access to this side information is idealized and its costs are not included.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
