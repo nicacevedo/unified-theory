@@ -363,6 +363,33 @@ To make that distinction concrete, keep the **same** telegraph input with r = 1 
 
 At h = 0 the faster response wins within each substrate; at h = 3 s the slower response wins. The associated matched parameters are s = 0.84 and η ≈ 0.78796 for γ = 0.2, and s = 0.21 and η ≈ 0.44217 for γ = 2. The mechanism is the balance between responsiveness to recent inputs and retention of older ones, with coupling adjusted to the same modeled work budget. This comparison selects only between **two stipulated rates**; it does not locate the global optimum over γ or include full implementation costs. The input generation, decoder access and physical design constraints must still be specified for a real design decision.
 
+### A delayed task reverses the ideal-family comparison
+
+The global current-target comparison below does not extend to all delays. In fact, for a sufficiently old target, one ideal RC design with an affine decoder can outperform **every** single-bit direct-memory design, even if the latter has no work limit. Let u = rh > 0 and write the common target–filter covariance as
+
+    f_h = ∫₀∞ γe^(−γv) e^(−r|h−v|) dv.
+
+For v < h/2, the target-correlation factor is at most e^(−rh/2). For v ≥ h/2, the exponential density obeys γe^(−γv) ≤ 1/(ev) ≤ 2/(eh), and the integral of e^(−r|h−v|) over the whole real line is 2/r. Thus, uniformly over all γ > 0,
+
+    f_h ≤ B(u) = e^(−u/2) + 4/(eu).
+
+The memory observes one binary state, so its unrestricted capacity is η²f_h² ≤ B(u)² for all rates and 0 ≤ η < 1. This upper bound even permits unlimited ideal memory work.
+
+For a concrete shared input, set u = 10 and allow modeled input-source work W = 3θr. Choose the RC rate γ = r/20, giving q = 1/21 and s = 63. Direct evaluation yields
+
+    f_h = (e^(−1/2)−e^(−10))/19 + e^(−1/2)/21 ≈ 0.060803,
+    C_RC,aff = f_h²/(q+1/s) ≈ 0.05823,
+    C_memory ≤ B(10)² ≈ 0.02369.
+
+The RC affine decoder therefore beats every single-state binary-memory decoder in this ideal family, even before using nonlinear voltage decoding. A conservative check is B(10) < 0.16, f_h > 0.06 and q+1/s = 4/63, which already separates the scores.
+
+This reversal occurs for sufficiently long delays at **every fixed positive work budget** b = W/(θr), not just the numerical example. For u ≥ 1 choose γ = 1/h and s = b/q, where q = 1/(1+u). Restricting the convolution to h−1/r ≤ v ≤ h+1/r gives
+
+    f_h ≥ 2(1−e^(−1))e^(−1−1/u)/u,
+    C_RC,aff ≥ [2(1−e^(−1))e^(−1−1/u)/u]² (1+u)/(1+1/b).
+
+This lower bound is Θ(1/u), whereas B(u)² is O(1/u²). Consequently a finite threshold u₀(b) exists beyond which that RC design is strictly better than every one-bit direct-memory design. The bound is sufficient and does not locate the crossover or assert uniqueness. It contrasts with the earlier current-target result, where a finite-rate memory beats the whole single-voltage RC family even with nonlinear decoding. The long-delay construction requires γ → 0 and s → ∞ as h increases; bounded components, observation, control and complete physical work can change the conclusion. No claim is made about memory architectures with multiple states, additional observations, or physical devices generally.
+
 ### Optimizing response rate under the ideal work budget
 
 The full positive response-rate family admits a limited analytical conclusion. Fix r > 0, h ≥ 0 and a positive modeled mean work budget W. Set w = W/θ, b = w/r > 0 and q = γ/(γ+r). For each γ > 0, both models maximize their stated scores by using the budget, so

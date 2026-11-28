@@ -116,6 +116,19 @@ def main():
     assert abs(flips-.2) < 1e-12
     print(f"work and flip budgets: gamma={gamma:.9f}, eta={eta:.9f}, capacity={capacity0:.9f}")
 
+    # A single RC realization exceeds a rate-independent upper bound on the
+    # delayed score of every direct binary-memory realization in the model.
+    h, gamma, b = 10., .05, 3.
+    q = gamma/(gamma+1.)
+    s = b/q
+    f = kernel(gamma, 1., h)
+    assert abs(f-quadrature(gamma, 1., h)) < 2e-6
+    rc_capacity = f*f/(q+1/s)
+    memory_bound = (math.exp(-h/2)+4/(math.e*h))**2
+    assert rc_capacity > memory_bound
+    print(f"delayed task: RC affine={rc_capacity:.9f}, "
+          f"all direct-memory upper bound={memory_bound:.9f}")
+
 
 if __name__ == "__main__":
     main()
