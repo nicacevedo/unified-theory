@@ -1,6 +1,6 @@
 # Activity-limited tracking: a second resource with a different optimal architecture
 
-**Question:** The [thermodynamic tracking bound](Thermodynamic%20tracking%20bound.md) shows that a fast binary memory approaches the best current-target capacity per unit dissipation. Real devices also have limited switching activity. Does the same architecture remain best when activity is the scarce resource? This note shows that it does not: an activity-limited device should instead stay mostly in a quiet state and make brief informative excursions. The results are conditional model calculations for the symmetric telegraph benchmark and do not rank physical devices.
+**Question:** The [thermodynamic tracking bound](Thermodynamic%20tracking%20bound.md) shows that a fast binary memory approaches the best current-target capacity per unit dissipation. Real devices also have limited switching activity. Does the same architecture remain best when activity is the scarce resource? This note gives a counterexample: a device with a quiet state and brief informative excursions can outperform the direct binary memory. The results are conditional model calculations for the symmetric telegraph benchmark and do not rank physical devices or establish a universal optimal architecture.
 
 ## Setting
 
@@ -26,7 +26,7 @@ No thermodynamic assumption is used. The bound is a multi-state, posterior-level
 
 The memory keeps flipping at rate at least rq/2 even when its coupling is weak. A slower memory flips less, but it then lags behind the signal.
 
-**Ideal sentinel: capacity linear in activity, attaining the refined bound.** Consider a quiet state 0 and two excursion states ±1.
+**Ideal sentinel: capacity linear in activity, attaining the refined bound.** Consider a quiet state 0 and two excursion states ±1. The immediate reset below is a singular ideal limit: it creates a simultaneous signal–device change and is not itself a finite-rate bipartite model covered by the tracking theorem.
 
 - From state 0, the device enters the state equal to the current X at a slow rate κ, and never enters the opposite state.
 - An excursion state that is aligned with X stays, or leaves at rate κ_out.
@@ -44,7 +44,7 @@ This equals ΣJ|Δm|/r, so the refined kinetic bound is attained. At small A the
 
 For this family, a grid search over (a, e₀, k) gave the following (`python3 04_Experiments/tracking_bound.py` checks the A = 0.01 row):
 
-| activity bound A (r = 1) | best quiet-chain C | C/A | its b | memory bound (2A)² |
+| activity budget A_max (r = 1) | best quiet-chain C found | C/A_max | its b | memory bound (2A_max)² |
 | ---: | ---: | ---: | ---: | ---: |
 | 0.1 | 0.0902 | 0.902 | 0.752 | 0.04 |
 | 0.01 | 0.00908 | 0.908 | 0.0751 | 4 × 10⁻⁴ |
@@ -58,11 +58,11 @@ Its tracking efficiency F(C)/b is only about 12%. The fast memory approaches 100
 The resource vector (dissipation, activity) has **no single best architecture** in this benchmark:
 
 - **Dissipation-limited:** use fast, saturating binary switching, which has no lag and no dispersion.
-- **Activity-limited:** use sparse, event-like excursions from a quiet state. This buys a linear rather than quadratic dependence of capacity on activity, at a work cost growing logarithmically in 1/A.
+- **Activity-limited:** sparse, event-like excursions from a quiet state can provide a linear rather than quadratic dependence of capacity on activity, with modeled work per unit capacity growing logarithmically in 1/A in the stated limit.
 
 The joint frontier C*(b, A) is not yet derived. Earlier random searches show that three-state passive devices exceed the best memory design under joint budgets, so the memory family is not extremal there.
 
-This resembles familiar engineering intuitions: event-driven sensing and sparse, spike-like codes save switching, and holding a strong commitment costs energy. The resemblance is only an analogy. No biological or neuromorphic claim follows from this toy model.
+Here b/C, the modeled work rate per unit capacity, grows roughly logarithmically as the activity is reduced; the total work rate b itself can tend to zero. This resembles familiar engineering intuitions about event-driven sensing and sparse codes, but the resemblance is only an analogy. No biological or neuromorphic claim follows from this toy model.
 
 ## Relationship to prior work and limitations
 
