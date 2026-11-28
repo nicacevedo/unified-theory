@@ -37,3 +37,5 @@ The [linear capability note](../03_Theory/Computational%20capability%20operators
 ## Follow-up: a different physical substrate
 
 [Govern and ten Wolde's sensing model](../01_Literature/Govern%20and%20ten%20Wolde%202014.md) already connects physical kinetics, sensing accuracy and multiple resources in a chemical network. The comparison identifies a strong precedent, not evidence of a new universal principle. The task and resource boundaries differ from the RC example; a meaningful mathematical comparison needs a common input, target, horizon and loss. The paper's supplement and empirical application have not been audited.
+
+The [shared temporal baseline](../03_Theory/Shared%20temporal%20estimation%20baseline.md) now specifies such a task and derives the performance and unique time constant optimum of a simple noisy exponential filter. It is an abstract calculation: deriving the matching parameters and costs of either physical implementation remains future work.
