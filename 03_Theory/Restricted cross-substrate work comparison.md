@@ -397,7 +397,19 @@ The Gaussian correspondence also preserves the noise **correlations** at any fix
 
 Conditional independence across memory trajectories and the multivariate central limit theorem therefore imply that the centered sums at any fixed times converge jointly to a zero-mean Gaussian vector with covariance e^(−γ|t−v|), independent of the input history. Adding the means gives the same finite-dimensional limit as the scaled RC voltage √sY plus its unit-variance stationary thermal Ornstein–Uhlenbeck fluctuation. This is a finite-dimensional weak limit under the fixed exogenous input law. It does not by itself prove path-space convergence, convergence of adaptive closed-loop decisions, or matching joint work distributions.
 
-The shared behavior does not imply equivalent implementation resources. The total mean bit-flip rate is Nγ(1−η_N²q)/2 ∼ Nγ/2 and diverges, even though the modeled mean input-work rate stays fixed. The number of states, physical couplings, switch and readout costs, and joint work fluctuations are not matched. This ideal array shows how expanding an architecture can change the single-bit comparison; it is not a finite-device equivalence or a claim of a novel central-limit phenomenon. Related resource and sampling issues arise in [Govern and ten Wolde's cellular-sensing analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC4267345/).
+The shared behavior does not imply equivalent implementation resources. The total mean bit-flip rate is Nγ(1−η_N²q)/2 ∼ Nγ/2 and diverges, even though the modeled mean input-work rate stays fixed. The number of states, physical couplings, switch and readout costs, and full resource laws are not matched. This ideal array shows how expanding an architecture can change the single-bit comparison; it is not a finite-device equivalence or a claim of a novel central-limit phenomenon. Related resource and sampling issues arise in [Govern and ten Wolde's cellular-sensing analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC4267345/).
+
+One restricted joint work law can nevertheless be related to the observation limit. Assign memory i the potential E_i = −θ atanh(η_N)XM_i. An input flip at time t_j causes ideal driving work ΔW_j = 2θ atanh(η_N)X_{t_j−}Σ_i M_i(t_j); simultaneous memory and input flips have probability zero. On every finite interval the telegraph input has finitely many jumps. Conditional on its full history those times are fixed, so the preceding multivariate limit at the jump times yields joint weak convergence of any fixed observation list and the total input-flip work to
+
+    W_Φ = 2θ√s Σ_j X_{t_j−} T(t_j),
+
+where T = √s V/A is the limiting scaled RC voltage. The same jumps arise from varying the RC **shifted potential** Φ(V,U) = C(V−U)²/2 with U = AX: its parameter-switch work at an input flip is ΔW_Φ = 2CA X_{t_j−}V(t_j). This matches the displayed limit since θs = CA².
+
+This shifted-potential work is not the previously used capacitor-source work on each finite interval. Because U has finite variation and V is continuous, integration by parts gives
+
+    W_electrical = C∫ U ∘ dV = W_Φ + C[U_tV_t−U_0V_0].
+
+The boundary term has zero **mean change** in stationarity; independently, the exact finite-N formulas above give the common mean work rate θrqs. Their finite-time work distributions need not agree. The convergence is joint weak convergence for a finite horizon and fixed observation list, not path-space or total-variation convergence. It does not include energy required to create the common input, implement the switches, read the array or maintain the devices; nor does it match all heat or resource fluctuations. In particular, it does not remove the divergent flip-rate and state-count costs above.
 
 ### A delayed task reverses the ideal-family comparison
 
