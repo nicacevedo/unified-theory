@@ -180,6 +180,13 @@ Because both target and readout are fair bits, their optimal single-bit squared-
 
 For the ideal binary-memory benchmark c = η f_h. With γ = r = 1 s⁻¹, η = 0.5 and the illustrative choice H = 3 s, the necessary rate is approximately 0.03337 s⁻¹ for h = 0 and 0.02343 s⁻¹ for h = 1 s. Choosing a different H can strengthen or weaken these bounds; they are not claimed optimal. They are necessary, not sufficient: frequent switching can still be uninformative.
 
+The strongest bound obtainable from this particular inequality can be found analytically. For 0 < c < 1, its unique maximizing H* > h satisfies
+
+    (1+rH*) exp[−r(H*−h)] = c,
+    J ≥ r c/[2(1+rH*)].
+
+Differentiating the right-hand side of the preceding necessary condition gives the equation; its left-hand side decreases strictly for H > 0, is at least 1 at H = h, and tends to zero. For the two examples, numerical root finding gives H* ≈ 2.693 s and J ≥ 0.03385 s⁻¹ when h = 0, and H* ≈ 3.871 s and J ≥ 0.02832 s⁻¹ when h = 1 s. These are the best bounds from this inequality, not necessarily the true minimum switching rates of realizable devices.
+
 This result makes output-switch rate an explicit timing requirement for this task without treating it as an energy cost. Converting J into work or power requires a physical switching mechanism and accounting boundary. The result also needs a fair readout and autonomous input; feedback, biased readouts or access to a richer observation history require a different calculation.
 
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:

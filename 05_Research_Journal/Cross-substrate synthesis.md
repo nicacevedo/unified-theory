@@ -85,4 +85,6 @@ For a declared box of absolute component ranges, the comparison now derives the 
 
 The target-correlation argument now gives a necessary output-switch-rate condition for any adapted stationary fair binary readout driven by the autonomous telegraph process. It is a task-dependent timing constraint, not an energy bound; a physical mechanism is needed to connect switching to work.
 
+Optimizing the freely chosen history window produces a unique scalar equation for the strongest bound of that form. The resulting numbers remain necessary conditions, not an optimization over all physical readouts.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
