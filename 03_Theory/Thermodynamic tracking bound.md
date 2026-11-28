@@ -535,6 +535,17 @@ To prove it, let p=Pr[a(Z)=X]. Input jumps contribute k(1−dp) to the stationar
 
 The floor is sharp as an infimum for K>0. Use d device states; when incorrect, jump directly to the matching state at rate K, and when correct jump to each mismatched state at rate β>0. Then p=(k+K)/[dk+K+(d−1)β], approaching the bound as β→0. For each β>0, the channels satisfy detailed balance at fixed input with matching state lower in energy by θ log(K/β), and the joint process is irreducible. The limiting one-way model attains equality as a Markov chain but has infinite affinity; finite thermodynamic work is not implied at that limit. For K=0, the constant-action baseline attains the bound. Source generation and readout costs remain excluded.
 
+For any irreducible autonomous finite-state signal generator Q, the same argument supplies a task-specific **linear-program lower bound** without symmetry. Let uₓₐ=Pr(X=x,a(Z)=a), e=Σₓ≠ₐuₓₐ, and πQ=0. Every admissible device must obey
+
+    uₓₐ ≥ 0,    Σₐuₓₐ=πₓ,    Σₓ,ₐuₓₐqₓₐ + K e ≥ 0,
+
+where qₓₓ is the negative diagonal of Q. Minimizing e subject to these linear constraints gives a valid error lower bound; it is a relaxation and is not claimed tight for a general Q. A simpler explicit consequence is
+
+    R ≥ λ_min/(λ_min + q_max + K),
+    λ_min = minₓ(−qₓₓ),    q_max = maxₓ≠ₐ qₓₐ.
+
+Indeed, the input contribution is at most −λ_min(1−e)+q_max e. This recovers the sharp symmetric formula when all off-diagonal rates equal k. The same per-incorrect-state cap and observation restrictions apply; a cap only on expected activity is insufficient for this derivation.
+
 There is also a conditional large-alphabet comparison. Fix the input relaxation rate r=dk, normalized activity a=A/r, and accuracy advantage t∈(0,1) as d grows. Then the classification accuracy tends to t, and
 
     lim_{d→∞} W*/(rθ log d) = t    if a>t,
