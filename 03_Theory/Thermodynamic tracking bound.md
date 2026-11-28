@@ -282,6 +282,22 @@ Necessity follows from the tilted-Jensen and traffic inequalities, Cauchy–Schw
 
 At equality in the work bound, points requiring a nontrivial gate are approached but not attained when irreducibility is required; the subsequent rare-gate construction specifies the stationary approximation. The region does not include input generation, observation, preparation, finite-time operation or other physical resources, and does not characterize arbitrary losses or device-history readout.
 
+#### Exact confidence-law characterization
+
+There is a more general formulation that does not choose a loss in advance. Let μ be any finite-support probability law on [0,1), intended as the law of |m(Z)|, and put v = ∫x μ(dx). For the stated finite-state class with an activity budget A > 0 and finite work budget b, μ is achievable exactly if either μ is concentrated at zero, or
+
+    v > 0,    rv < 2A,
+    b ≥ ∫ x atanh(x) μ(dx) + v atanh(rv/(2A)).
+
+Necessity is the learning-rate identity plus the traffic inequality. To construct any law meeting the condition, let its positive support points be a_j with masses p_j, and set z = rv/(2A). Prepare isolated passive direct-bit branches with probabilities p_j and posterior magnitudes a_j; use any remaining mass as a quiet state. For each active branch choose
+
+    η_j = (a_j+z)/(1+a_jz),    q_j = a_j/η_j,
+    γ_j = rq_j/(1−q_j).
+
+All these rates and couplings are finite. The activity of branch j is r p_j a_j/(2z), so the total is A; its work contribution divided by rθ is p_j a_j atanh(η_j). Since atanh(η_j) = atanh(a_j)+atanh(z), total work equals the right-hand side. The branch label is part of the observed device state, and its probability is a prepared stationary mixture. The zero law is feasible with zero work and activity; an independent uncoupled bit can use positive activity if desired.
+
+For any specified label-symmetric binary decision loss, its optimal current-state Bayes risk is an integral of its posterior-risk function against μ. The exact device-class optimization can therefore be posed over the finite-support laws satisfying this condition, rather than over every physical generator. This is a task-dependent decision reduction: it does not by itself prove that an optimizer exists for an arbitrary loss, handle asymmetric losses or input priors, remove the reducible-mixture assumption, or account for omitted physical resources. The two-moment and κ-family regions are special cases.
+
 #### A family connecting the two losses
 
 The same construction extends to posterior scores S_κ = E|m|^κ for every 1 < κ ≤ 2. For fixed finite budgets b ≥ 0 and A > 0, the exact achievable pairs (S_κ,v), allowing reducible stationary devices, are (0,0) and those satisfying

@@ -341,6 +341,23 @@ def main():
     assert abs(branch*active['signal_work']-exact_bound) < 1e-12
     print(f"prepared gated memory: C={target_c:.6f}, A={activity_budget:.6f}, b={exact_bound:.6f}")
 
+    branches = ((.3, .2), (.4, .7))  # probability, posterior magnitude
+    v_law = sum(p*a for p, a in branches)
+    law_activity, z = .4, v_law/(2*.4)
+    total_activity = total_work = 0.0
+    for p, a in branches:
+        bit_eta = (a+z)/(1+a*z)
+        bit_q = a/bit_eta
+        bit_gamma = bit_q/(1-bit_q)
+        bit = binary_memory(bit_gamma, bit_eta, r=1.0)
+        assert abs(bit['C']-a*a) < 1e-12
+        total_activity += p*bit['activity']
+        total_work += p*bit['signal_work']
+    law_bound = sum(p*a*math.atanh(a) for p, a in branches)+v_law*math.atanh(z)
+    assert abs(total_activity-law_activity) < 1e-12
+    assert abs(total_work-law_bound) < 1e-12
+    print('Two-magnitude confidence-law construction verified.')
+
     for exponent in (1.1, 1.5, 2.0):
         score = branch*confidence**exponent
         recovered = (score/v)**(1/(exponent-1))
