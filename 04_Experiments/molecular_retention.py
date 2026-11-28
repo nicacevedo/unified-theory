@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Effect of an independently flipped retained molecular snapshot."""
+import math
 import runpy
 from fractions import Fraction as F
 from pathlib import Path
@@ -38,6 +39,12 @@ def main():
         print(f"{e:4.2f}                {c:.9f}     {c - 1 / 60:.9f}")
         last = c
     assert abs(last - 1 / 60) < 1e-12
+    print("\nSymmetric memory: flip rate 0.2 per time unit")
+    print("hold time    flip probability    capacity       gain")
+    for h in (.1, .5, 1., 2.):
+        e = -math.expm1(-.4 * h) / 2
+        c = capacity(e, h)
+        print(f"{h:4.1f}         {e:.9f}       {c:.9f}    {c - 1 / 60:.9f}")
 
 
 if __name__ == "__main__":

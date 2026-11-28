@@ -63,3 +63,5 @@ A separate [history experiment](../04_Experiments/Molecular%20observation%20hist
 Additional lag checks show that the gain depends on observation timing. For this irreducible finite-state example it tends to zero at both zero and infinite lag, so the positive gain at an intermediate lag implies at least one finite maximum. The repository README now reflects the user's authorization for computational checks.
 
 The [noisy-retention note](../03_Theory/Noisy%20molecular%20observation%20retention.md) proves that independently flipping the stored molecular observation can only decrease its decision value as the flip probability grows from 0 to 1/2. The numerical example quantifies the effect, but the binary channel is stipulated: no energy or physical memory mechanism has yet been derived.
+
+The [two-state memory note](../03_Theory/Two-state%20memory%20retention.md) derives that channel from symmetric stochastic flips during the hold stage. It leaves the initial copy and the memory's reuse unspecified; its constant transition rate is a model parameter, not a derived engineering cost.
