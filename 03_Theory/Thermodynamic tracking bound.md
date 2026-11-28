@@ -463,6 +463,14 @@ The formulation also constrains the **shape of ideal trade-offs**. On A>0, g_A(v
 
 This is an ideal design benchmark: the optimization can select different rates and passive architectures, and its resource boundary excludes the physical costs already listed. It does not assert convexity for a restricted topology, discrete component choices, or complete implementation costs. Boundary points may be infima rather than attainable devices; A=0 uses the separate convention above.
 
+#### Accuracy limit from activity alone
+
+The same formulation gives an exactly solvable *linear-program characterization* of the best one-time accuracy when the finite work budget is allowed to grow without bound. For A>0, minimize Σₓ,ₐuₓₐc(x,a) subject to u≥0, Σₐuₓₐ=πₓ, and V(u)≤2A. Absolute-value epigraph variables make the last constraint linear. Its value is both the infimum of loss over finite-work devices at activity budget A and the limit of the optimal loss as the work budget tends to infinity.
+
+Necessity is the traffic inequality. For the converse, given any feasible u with L actions, let u^εₓₐ=(1−ε)uₓₐ+επₓ/L. The prior is unchanged, all entries are positive, and V(u^ε)=(1−ε)V(u)<2A. The passive construction realizes each u^ε with finite modeled work, while its loss tends to that of u. Thus an LP endpoint may be a limit rather than a finite-work operating point. At A=0, use the prior-optimal constant action instead; frozen correlated states are incompatible with an autonomous irreducible stationary signal.
+
+For a fair binary telegraph with correlation decay rate r and zero–one classification, V=r E|m| and the optimal error is (1−E|m|)/2. The activity-only limit is therefore max{0, 1/2−A/r}. This recovers the binary result and shows how to compute its multi-state, task-specific analogue. It is not a bound on complete physical implementation costs or on temporal tasks.
+
 The repository check `python3 04_Experiments/tracking_bound.py` independently solves six-state joint generators with a nonreversible three-state signal: first for a passive binary device, then for a device constructed to saturate the bound for a prescribed posterior ensemble. It checks both driven and passive energy assignments for the latter rates. `python3 04_Experiments/markov_posterior_forest.py` additionally checks passive forests, reversible bridges and a cyclic compatibility graph. These floating-point examples check the implementation and the nonreversible case; they are not a substitute for the derivation.
 
 #### A family connecting the two losses
