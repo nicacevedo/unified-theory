@@ -80,3 +80,11 @@ The target has mean zero and variance 1. Stationarity and the common response ke
 The voltage variance follows by integrating the signal autocovariance through the exponential filter and adding independent thermal variance θ/C. The memory has zero mean by sign symmetry and M² = 1. Because M is binary, every function of its current value is affine; its formula is also the unrestricted single-observation MMSE score. The telegraph-driven voltage is generally non-Gaussian, so the RC result does not claim unrestricted optimality. Parameter-matched mean response can therefore coexist with unequal task performance.
 
 If θ/(A²C) = η⁻²−q, the two affine scores agree for **every** h despite different state distributions. At T > 0, the voltage observation is continuous while M/η is binary, so their one-time output laws are mutually singular on a common real-valued output space. Equal affine scores thus do not imply a small total-variation distance or equivalence for arbitrary tasks. All these are theoretical model calculations, not hardware measurements. Related temporal filtering and memory models appear in [Hartich et al. (2016)](../01_Literature/Hartich%20et%20al%202016.md); no originality is claimed.
+
+### How the target horizon affects memory speed
+
+For the binary memory, fix η ∈ (0,1) and r > 0, and vary γ > 0 without imposing a work constraint. At h = 0, f₀ = γ/(γ+r) increases strictly toward 1, so the capacity increases toward η² and has no finite maximizing γ. For any h > 0, f_h tends to 0 as γ → 0⁺ and to exp(−rh) as γ → ∞. Moreover, for large γ,
+
+    f_h = exp(−rh)[1+r/γ+O(γ⁻²)] + O(exp(−γh)/γ),
+
+so f_h is strictly larger than its infinite-speed limit for sufficiently large finite γ. Continuity then implies that at least one finite positive γ maximizes f_h, and hence C_M(h). No uniqueness is asserted. The result is specific to a **past** target and current memory observation under this model. Varying γ also changes the memory's signal-work rate, so this is not an optimum at fixed work.
