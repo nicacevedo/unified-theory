@@ -157,3 +157,16 @@ The upper bound is attained if the observation reveals X_t exactly. The equality
 If the same protocols, resource budgets and allowed observations are available for all u, this common factor leaves their relative MSE rankings unchanged as u varies. That conclusion fails if the signal has additional predictive state, the device receives future side information, feedback changes the input, or the horizon changes observation, storage or decision costs. It also differs from reconstructing X_{t−h}: the past-target dependence need not be a common exponential factor.
 
 [Becker, Mugler and ten Wolde (2015)](https://doi.org/10.1103/PhysRevLett.115.258103) study prediction in cellular signaling with noise suppression and temporal processing. The present simple Markov bound does not reproduce their general results or establish a novelty claim.
+
+#### Why the input model matters
+
+A binary-valued signal need not itself be Markov. For a simple counterexample, let an unobserved phase run through 0 → 1 → 2 → 3 → 0 with independent exponential holding times of rate k > 0. Reveal X = +1 in phases 0 and 1, and X = −1 in phases 2 and 3. The four-phase process is stationary, but the binary X has two-stage sojourns and is not a two-state telegraph process.
+
+Suppose the current sign is +1 and its most recent change from −1 occurred a time a ≥ 0 ago. Immediately after that change the phase was 0. Conditional on remaining positive for age a, the probability that it has advanced to phase 1 is ka/(1+ka). Therefore, for small u > 0,
+
+    E[X_{t+u} | X_t=+1, positive-run age a]
+        = 1 − [2k²a/(1+ka)]u + O(u²).
+
+The near-future prediction depends on the age of the current run even though X_t is the same. A causal observation retaining part of the sign history can therefore contain predictive information beyond the current sign. Access to that history or its age is idealized here; acquiring and storing it may have a cost. This example does not compute the performance of the RC or molecular devices and does not assert that either can extract the age exactly.
+
+The distinction is related to established work on prediction with non-Markovian inputs. For example, [Becker et al.](https://arxiv.org/abs/1512.02124), main text pp. 1–3, discuss how past observations can add predictive information and how optimal response kernels depend on input statistics and forecast horizon. We checked those sections, not all supplementary derivations.

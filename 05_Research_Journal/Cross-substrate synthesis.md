@@ -101,4 +101,6 @@ For an independently randomized horizon, the same note distinguishes average per
 
 For prediction of the future autonomous telegraph signal, the shared baseline derives an exact model-wide factor exp(−2ru) relating future and current MSE capacities for any causal observation. Under unchanged feasible protocols and costs, the ranking is therefore unchanged by prediction horizon. This does not apply automatically to non-Markov inputs, feedback or horizon-dependent resource costs.
 
+A four-phase counterexample now shows why binary-valued does not imply Markov: the current sign's run age changes its near-future transition probability. It establishes a possible role for history in prediction without asserting that the present physical benchmark extracts that history or that doing so is free.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
