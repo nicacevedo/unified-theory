@@ -63,4 +63,6 @@ The [shared benchmark](../03_Theory/Shared%20temporal%20estimation%20baseline.md
 
 The [one-bit comparison](../03_Theory/Restricted%20cross-substrate%20work%20comparison.md#task-specific-and-history-wide-information-comparisons) distinguishes ordering for one fixed binary target from comparison of information about the whole input history. For finite thermal noise, neither the RC sign bit nor the memory bit is a fixed garbling of the other across all histories, despite the fixed-target channels being ordered by correlation magnitude. Neither statement includes implementation costs.
 
+For the current binary target, the comparison now also gives an analytic sufficient condition under which the binary memory's one-bit observation dominates the prescribed zero-threshold RC bit at equal ideal work. It does not order the full analog voltage or establish a complete-device advantage.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

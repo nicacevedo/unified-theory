@@ -110,6 +110,19 @@ For finite σ > 0 and 0 < η < 1, neither one-bit channel is a fixed randomized 
 
 Thus an ordering for one binary target and loss family does not establish a history-wide information ordering. Nor does it contradict the [noise-free filter result](Shared%20temporal%20estimation%20baseline.md#a-stronger-relationship-the-binary-state-is-a-randomized-readout), where the complete real-valued Y—not its noisy sign—is available.
 
+### An analytic one-bit ordering for the current target
+
+For h = 0, the one-bit comparison admits a sufficient condition without numerical solution of the RC posterior. For arbitrary γ,r > 0, the stationary telegraph filter has E[X_t | Y_t] = Y_t and E[Y_t²] = q. Hence, for B = sign(Y+N), independent N ~ Normal(0,1/s),
+
+    ρ_RC = E[X_t B] = E[Y erf(√(s/2)Y)]
+         < q √(2s/π),
+
+where the strict inequality follows from erf(z) < 2z/√π for z > 0, symmetry, and nonzero variance of Y. The memory correlation is ρ_M = ηq. At equal modeled work, s = η atanh(η), so the memory's one-bit channel is strictly more informative about the **current** binary X whenever
+
+    (2/π) atanh(η) ≤ η,       0 < η < 1.
+
+The ratio atanh(η)/η is strictly increasing from 1 to infinity, so this sufficient condition holds for 0 < η ≤ η₀, where η₀ is the unique root of atanh(η₀)/η₀ = π/2, approximately 0.882252. In particular, the η = 0.5 example is covered. The strict ordering follows even at the root because the error-function bound is strict. For η > η₀ this argument is inconclusive; it does not say the RC sign is better. The result concerns the prescribed zero-threshold RC readout, not all possible one-bit encoders or the full analog voltage, and assumes the same ideal-work and omitted-cost boundaries.
+
 At fixed γ,r and equal work, the common f_h² factor cancels in the ordering for any finite h. The RC affine score is higher exactly when
 
     (1−qη²) atanh(η) > η.
