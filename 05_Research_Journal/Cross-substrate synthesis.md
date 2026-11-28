@@ -1,5 +1,18 @@
 # Cross-substrate synthesis: current status
 
+## Current synthesis and reading guide
+
+The project is investigating how physical dynamics, information access and resource constraints determine suitability for a task. The results are conditional mathematical examples, not yet a validated universal theory or a complete physical-device ranking.
+
+- **Model and task:** The [common framework](../02_Concepts/Common%20computational%20framework.md) specifies input, dynamics, observation, decoder, task and resources. The [shared benchmark](../03_Theory/Shared%20temporal%20estimation%20baseline.md#common-delayed-binary-input-benchmark) applies it to an RC element and binary memory under the same signal and target.
+- **Physical comparison:** The [restricted work comparison](../03_Theory/Restricted%20cross-substrate%20work%20comparison.md) derives model-specific work, accuracy, timing and resource constraints. Its illustrative rankings are conditional on the chosen readouts and incomplete ideal-work boundaries. A real comparator example exposes significant threshold, loading and supply-power issues.
+- **Task and information:** The benchmark separates current, past, future and uncertain-horizon targets. The fixed telegraph input gives an exact future-prediction factor, while a four-phase input shows when history can provide additional predictive information. Ideal access to input history or task metadata is not free.
+- **Abstraction:** Joint behavior–resource laws and conditional histories can support the explicitly bounded [one-step](../03_Theory/Joint%20behavior%20resource%20abstraction.md) and [finite sequential](../03_Theory/Sequential%20behavior%20resource%20abstraction.md) guarantees. The [achievable-region note](../03_Theory/Approximate%20achievable%20regions.md) explains budget slack. The physical benchmark has not established the conditions to apply those guarantees to complete devices.
+- **Optimization and verification:** Within the ideal memory family, work and mean-switching constraints give explicit feasibility tests and, for the current target, a finite response optimum. [Computational checks](../04_Experiments/) reproduce selected formulas; numerical refinement is not physical validation or a certified error bound.
+- **Principal unresolved boundary:** Match signal generation, interfaces, observation, decoding, control and reuse costs under defensible constraints for both substrates. The listed source-work and ideal entropy terms alone do not support a real-device ranking. Compare any proposed contribution with [Hartich et al.](../01_Literature/Hartich%20et%20al%202016.md), [Censi](../01_Literature/Censi%202016.md) and other existing work before claiming novelty.
+
+The sequence of individual findings and their qualifications is retained below as a research record.
+
 ## Question
 
 What can the electrical RC and discrete sensor–memory examples jointly establish about physical computational suitability? The examples can be organized by a common specification of dynamics, observation, task, protocol and resources. They do not yet provide a resource-matched ranking of physical architectures or evidence of a novel unified theory.
