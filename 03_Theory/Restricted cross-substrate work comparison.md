@@ -416,7 +416,9 @@ The same Gaussian-mixture KL argument used for the current target bounds each di
 
     C_RC,Bayes ≤ s_max [e^(−u/2) + 24/(e²u²)] = O(u⁻²).
 
-The affine lower bound is available to a nonlinear decoder, so its optimized capacity is also Θ(u⁻²). This does not decide which constrained architecture has the larger constant or model the physical origin and cost of s_max. It shows that the ideal parameter range is essential to the earlier scaling-based conclusion.
+The affine lower bound is available to a nonlinear decoder, so its optimized capacity is also Θ(u⁻²). It does not by itself decide which constrained architecture has the larger constant or model the physical origin and cost of s_max. It shows that the ideal parameter range is essential to the earlier scaling-based conclusion.
+
+One conservative constrained ranking does follow. The nonlinear bound gives lim sup_{u→∞} u² C_RC,Bayes ≤ 24s_max/e² uniformly over RC rates and feasible couplings. For memory, choose γ = 1/h and any fixed 0 < η < 1. Its modeled work qη atanh(η) tends to zero, and changing variables in the convolution shows uf_h → 2/e; hence u² C_M → 4η²/e². If s_max < 1/6, choose η with η² > 6s_max. For every fixed b > 0 and all sufficiently large finite u, that feasible memory design then beats **every** constrained single-voltage RC design, including its optimal nonlinear decoder. For example, s_max = 0.1 permits η = 0.9. This sufficient condition is not claimed sharp; it gives no conclusion for s_max ≥ 1/6, and it still omits complete source, observation and implementation costs.
 
 ### Optimizing response rate under the ideal work budget
 
