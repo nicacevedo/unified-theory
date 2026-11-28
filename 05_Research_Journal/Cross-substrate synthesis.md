@@ -51,4 +51,6 @@ The work comparison now applies explicit hypothetical loss and work intervals to
 
 For the current-input task at γ = r, the [restricted work comparison](../03_Theory/Restricted%20cross-substrate%20work%20comparison.md#optimal-rc-decoding-for-the-current-target) now derives the unrestricted RC posterior and evaluates it numerically. Both illustrative budget orderings persist for that current task; the delayed-task unrestricted RC ordering is still unresolved. Quadrature convergence is checked, but no certified numerical error bound or physical cost validation is claimed.
 
+For h = 1, a separate finite-volume approximation now suggests the same unrestricted-decoder orderings in both examples. It is not a certified delayed-task result: convergence is checked only across selected grids, and no rigorous error bound or physical validation is available.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

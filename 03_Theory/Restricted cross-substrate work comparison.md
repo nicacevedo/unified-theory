@@ -63,6 +63,12 @@ Consequently, with φ_σ the Gaussian density of variance σ² = 1/s,
 
 The decoder is generally nonlinear. The standard-library calculation `python3 04_Experiments/rc_bayes_current.py` evaluates these integrals using the substitution y = cos(φ) and midpoint quadrature. At η = 0.5 it gives RC Bayes capacity ≈ 0.060641 versus binary-memory capacity 0.062500; at η = 0.95 it gives RC Bayes ≈ 0.242055 versus memory 0.225625. Thus both selected current-target orderings persist when **both** single-observation decoders are unrestricted. The integrals are approximate; grid refinement and captured mass were checked, but no rigorous numerical error bound has been established. This calculation does not determine the unrestricted RC decoder or the ordering for h > 0, other parameters or full implementation costs.
 
+### Delayed-target posterior: numerical approximation
+
+The delayed target is different: the current-input identity E[X_t | Y_t] = Y_t cannot be substituted for E[X_{t−h} | Y_t]. The separate script `python3 04_Experiments/rc_bayes_delayed.py` approximates the joint law of X_{t−h}, X_t and the noise-free filtered voltage with a conservative nearest-neighbor upwind Markov approximation, then convolves with the independent thermal Gaussian and computes the conditional mean. It initializes the stationary input–voltage law analytically and checks its h = 0 result against the independent current-target integral. The calculation assumes γ = r = h = 1 in the chosen time units.
+
+At 800 voltage-state cells, the approximate RC Bayes capacities are 0.073871 for η = 0.5 and 0.295483 for η = 0.95. The corresponding exact binary-memory capacities are 0.076126 and 0.274815. Results at 100, 200, 400 and 800 cells show numerical refinement toward these values, suggesting the same two orderings for the delayed task with unrestricted current-state decoders. This is **numerical evidence, not a certified inequality**: the grid, time step and voltage quadrature introduce approximation error, and no rigorous bound on that error is supplied. The estimated values, even if exact, would apply only to the declared ideal-work boundaries and selected parameter sets.
+
 At fixed γ,r and equal work, the common f_h² factor cancels in the ordering for any finite h. The RC affine score is higher exactly when
 
     (1−qη²) atanh(η) > η.
