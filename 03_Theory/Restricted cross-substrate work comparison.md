@@ -187,6 +187,26 @@ The strongest bound obtainable from this particular inequality can be found anal
 
 Differentiating the right-hand side of the preceding necessary condition gives the equation; its left-hand side decreases strictly for H > 0, is at least 1 at H = h, and tends to zero. For the two examples, numerical root finding gives H* ≈ 2.693 s and J ≥ 0.03385 s⁻¹ when h = 0, and H* ≈ 3.871 s and J ≥ 0.02832 s⁻¹ when h = 1 s. These are the best bounds from this inequality, not necessarily the true minimum switching rates of realizable devices.
 
+#### Stronger bound using stationarity
+
+The preceding rate-only bounds can be strengthened by retaining the actual stationary current correlation ρ₀ = E[X_t B_t] instead of bounding it by 1. For H > 0, autonomy of X and stationarity imply
+
+    E[X_t B_{t−H}] = exp(−rH)ρ₀,
+    |ρ₀|(1−exp(−rH)) ≤ 2JH.
+
+Taking H → 0⁺ gives |ρ₀| ≤ 2J/r. For h ≥ 0, comparing B_t with B_{t−h} then yields
+
+    |E[X_{t−h}B_t]| ≤ min{1, 2J(h+1/r)},
+    C_h ≤ min{1, 4J²(h+1/r)²}.
+
+Accordingly, for a stationary fair binary readout to match a target correlation magnitude c, it is necessary that
+
+    J ≥ c/[2(h+1/r)].
+
+This is stronger than the preceding rate-only examples: with the same η = 0.5 benchmark, it gives J ≥ 0.125 s⁻¹ at h = 0 and J ≥ 0.06898 s⁻¹ at h = 1 s. It uses the same exogenous telegraph, adapted binary output, stationarity and finite mean switch rate; fairness is needed to translate correlation into the optimal single-bit MSE score. It does not require independent switching of B and X, or independent noise. The bound is necessary, not sufficient, and says nothing by itself about work per switch.
+
+For h = 0 the coefficient is sharp over this broad mathematical class: the ideal readout B_t = X_t has correlation 1 and J = r/2. This assumes direct instantaneous input access and does not establish a physically feasible implementation under the benchmark's observation constraints. For comparison, the direct binary-memory model has J_M = γ(1−η²q)/2, obtained by averaging its transition rate. In the numerical example J_M = 0.4375 s⁻¹, satisfying both necessary bounds. At η = 0 the memory still switches at rate γ/2 but carries no signal information, illustrating why switching fast enough is not sufficient for computational suitability.
+
 This result makes output-switch rate an explicit timing requirement for this task without treating it as an energy cost. Converting J into work or power requires a physical switching mechanism and accounting boundary. The result also needs a fair readout and autonomous input; feedback, biased readouts or access to a richer observation history require a different calculation.
 
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:

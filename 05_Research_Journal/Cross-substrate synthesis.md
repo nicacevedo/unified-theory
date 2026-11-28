@@ -87,4 +87,6 @@ The target-correlation argument now gives a necessary output-switch-rate conditi
 
 Optimizing the freely chosen history window produces a unique scalar equation for the strongest bound of that form. The resulting numbers remain necessary conditions, not an optimization over all physical readouts.
 
+A subsequent stationarity argument gives a stronger rate-only condition, J ≥ c/[2(h+1/r)], for a fair binary readout to achieve target correlation c. It improves the two illustrative requirements while retaining the earlier threshold-crossing bound for situations where a direct crossing probability is known. Neither rate bound gives a work cost or a sufficient design condition.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
