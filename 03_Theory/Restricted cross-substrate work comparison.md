@@ -233,6 +233,8 @@ The work requirement imposes η ≤ η_hi, where η_hi is the unique solution in
 
 For example, let γ = r = 1 s⁻¹ and h = 0, so q = f₀ = 1/2. Require C_req = 0.04 and J_max = 0.45 s⁻¹. Then η_lo = √0.2 ≈ 0.4472, producing capacity 0.05 and J_M = 0.45 s⁻¹. The minimum modeled work rate is P_M/θ ≈ 0.1076 s⁻¹. Thus a budget W_max/θ = 0.10 s⁻¹ is infeasible and 0.11 s⁻¹ is feasible in this family. This is an analytical toy design comparison, not a claim about a specific material or a global optimum.
 
+If the requirement instead covers every h in a specified finite interval and the decoder must remain fixed, replace f_h with f_min from the [uncertain-horizon calculation](Shared%20temporal%20estimation%20baseline.md#a-task-with-an-uncertain-memory-horizon). The switching and modeled-work expressions are unchanged because they describe stationary operation, not the scoring horizon. If the interval extends over all h ≥ 0, f_min becomes an infimum of zero, so no positive worst-case capacity is feasible in this one-state family. This is not a no-go theorem for systems with additional accessible memory or different inputs.
+
 This result makes output-switch rate an explicit timing requirement for this task without treating it as an energy cost. Converting J into work or power requires a physical switching mechanism and accounting boundary. The result also needs a fair readout and autonomous input; feedback, biased readouts or access to a richer observation history require a different calculation.
 
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
