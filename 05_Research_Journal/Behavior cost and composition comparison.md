@@ -36,3 +36,13 @@ This example does **not** imply that the cited papers cannot express or handle j
 - In Kwiatkowska et al., can the joint event be expressed as a probabilistic property after explicitly incorporating accumulated cost into the state, and what restrictions would apply? Verify the formal definitions before answering.
 - How does a task probability or a richer joint specification map to Censi's ordered functionality space? Does the relevant order satisfy the assumptions for the desired operations?
 - If existing formalisms express the example, what specific cross-framework comparison or physical modeling condition would remain informative?
+
+## Follow-up: expressibility checked
+
+The [joint-event encoding](../03_Theory/Joint%20success%20and%20budget%20encoding.md) represents the finite example as both a probabilistic-automaton reachability property and a co-design functionality. Therefore it is incorrect to suggest that those formalisms cannot express this example. Preservation under a specific abstraction or interconnection is a separate question; no such guarantee is established by the encodings alone.
+
+## Follow-up: preservation and uncertainty
+
+The [worked encoding](../03_Theory/Joint%20success%20and%20budget%20encoding.md) now checks a concrete cost-probabilistic-automaton representation. Its two initial states are not strongly cost-preserving bisimilar: their visible success transitions have different costs. This supports the narrower conclusion that matching expected total cost does not establish that strong relation. Weak bisimilarity and general joint-event preservation remain open.
+
+[Mertens et al. (2026)](../01_Literature/Mertens%20et%20al%202026.md) is a further direct precedent for compositional verification with uncertain transition probabilities and expected rewards. Its exact assumptions, counterexamples and relationship to the 2013 rules need review before using uncertainty as a proposed research distinction.

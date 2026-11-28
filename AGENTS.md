@@ -1,11 +1,27 @@
 # Research guidance
 
-- Keep the work focused on physical computation, the current research questions and the next useful step. Treat the broad theory as an ambition, not an established result.
-- Write in plain, direct language. Be concise where possible and detailed where needed for understanding or verification. Define necessary technical terms and notation; avoid inflated claims and unnecessary jargon.
-- Pair mathematical arguments with intuition and small examples when useful. State the objects, assumptions, quantifiers, units, boundaries and conclusions. Check proofs, edge cases and counterexamples.
-- Distinguish established results, source claims, working definitions, conjectures, illustrative examples and original arguments. Link primary sources and cite specific sections or results. Record version, reading depth and uncertainty; verify authors and citations.
-- Compare with the closest prior work before claiming novelty. Do not infer a literature gap from a small search, or treat an unproved hypothesis as a result. Record negative findings and competing viewpoints fairly.
-- The current project is theory-only: use literature review, definitions, proofs, counterexamples and hand-worked examples. Do not require simulations, new measurements or hardware. Distinguish mathematical conclusions from claims about physical systems.
-- Specify tasks, allowable contexts, error and resource accounting, and encoding and interface costs when relevant. State whether costs are expected or worst-case and whether an optimum is relative to a stated design space.
-- Keep notes and research plans current. Prefer small, useful advances over new terminology or broad formalism. Preserve existing sources and clearly label revisions.
-- Do not present a task as completed when key evidence, proof or source reading is missing. Explain what remains and ask for guidance only when needed.
+## Purpose and scope
+
+- Focus on physical computation and the next concrete research question. A unified theory is a long-term ambition, not an established result or a claim of novelty.
+- Work theoretically: use primary literature, definitions, proofs, counterexamples and hand-worked examples. Do not require simulations, new measurements or hardware. Explain what empirical evidence would be needed for physical claims.
+
+## Research workflow
+
+1. State the question and why answering it matters. Identify the relevant existing notes before beginning.
+2. Check the closest primary sources. Record authors, version, exact sections or results, assumptions, reading depth and unresolved points. Compare competing accounts fairly.
+3. Define the model and its scope. Specify the task, interfaces, admissible contexts and protocols, randomness, error, resource units and accounting boundary where relevant. Distinguish expected, worst-case and probability-of-exceedance claims.
+4. Work through a small example or counterexample when useful. For each mathematical claim state its assumptions, quantifiers and conclusion, and check the argument and edge cases. Explain the intuition alongside the mathematics.
+5. Compare the result with prior work. Identify precisely what follows, what does not, and whether the result is known. Do not infer a literature gap from a limited search or claim that an existing framework cannot express something without checking.
+6. Record the outcome, limitations and the next decision or question in the appropriate research note. If a proof or source has not been checked, say so. Preserve prior work and clearly label revisions.
+
+## Writing and evidence
+
+- Use plain, direct language. Be concise where possible and detailed where needed for verification. Define necessary notation and terms; avoid inflated claims and unnecessary jargon.
+- Distinguish established results, source claims, definitions, conjectures, examples and original arguments. Verify citations; link primary sources and cite specific sections or results.
+- An abstract cost or model is not evidence of a physical device's performance. Include encoding, control, readout and interface costs where relevant, and state the design space for any optimum.
+- Prefer a small verified advance or a useful negative result over broad unsupported formalism. Do not present a task as complete when essential evidence, proof or source reading is missing.
+- Continue within the user's scope; report a concrete blocker or request guidance when needed. Do not create new permissions or publication steps on your own.
+
+## Version control
+
+- After each completed, coherent research action, record its outcome in the relevant notes, review the changes, then commit and push them to the configured remote. Group related edits into one meaningful commit; read-only commands are not separate actions. Never claim a push succeeded without checking. If a commit or push fails, report the reason and preserve the work.
