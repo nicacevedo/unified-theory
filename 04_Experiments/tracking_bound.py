@@ -315,6 +315,19 @@ def main():
     assert abs(branch*active['signal_work']-exact_bound) < 1e-12
     print(f"prepared gated memory: C={target_c:.6f}, A={activity_budget:.6f}, b={exact_bound:.6f}")
 
+    a = .25  # sqrt(C) for C = 0.0625
+    target = a/(1-a*a)-math.atanh(a)
+    lo, hi = 0., a
+    for _ in range(80):
+        z = (lo+hi)/2
+        if math.atanh(z)+z/(1-z*z) < target:
+            lo = z
+        else:
+            hi = z
+    critical_activity = a/(lo+hi)
+    assert 22.21 < critical_activity < 22.22
+    print(f"direct-bit architecture threshold A/r≈{critical_activity:.6f} at C=0.0625")
+
     # Rare passive gates make that mixture irreducible; their stationary
     # limit must agree with the prepared mixture, including gate activity.
     ell = math.atanh(eta)

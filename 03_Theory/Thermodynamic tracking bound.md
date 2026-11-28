@@ -288,6 +288,16 @@ For positive work and activity budgets, choose a capacity slightly below the gat
 
 The equality conditions determine when the frontier is attained. If its unique minimizing v is the included endpoint √C, the ordinary passive bit above attains it with finite rates. If the minimizer has v < √C, **no finite-rate irreducible device in the stated class can attain it**, although irreducible devices approach it. Equality in the tilted Jensen step would require |m| to be either 0 or a fixed positive value, with both occurring. At a quiet state m = 0, the signal-flip divergence vanishes. Equality in the divergence triangle inequality then forces every resolved device current incident to that state to vanish. Irreducibility nevertheless requires a positive-traffic device edge connecting the quiet and informative sets. Positive capacity also requires a nonzero-current edge. The entropy–traffic Jensen inequality is then strict because x atanh(x) is strictly convex and the normalized currents are not all equal. This contradicts equality. The argument covers resolved reversible channels and allowed external driving; it does not assign a cost to slow mixing.
 
+The optimal architecture changes at an explicit activity threshold. Fix 0 < C < 1 and write a = √C. Let z_c ∈ (0,a) be the unique solution of
+
+    atanh(z_c) + z_c/(1−z_c²) = a/(1−a²) − atanh(a).
+
+The right-hand side is positive and the left-hand side increases from zero to infinity. Differentiating the strictly convex confidence objective at its endpoint v = a shows that a direct bit minimizes work exactly when A ≥ A_crit(C), where
+
+    A_crit(C) = ra/(2z_c).
+
+At equality the bit remains optimal. Below the threshold the minimizer is interior, so a nontrivial gate is optimal in the prepared-mixture class and only a supremum is achieved by irreducible finite-rate devices. This includes the case where the v = a endpoint is not feasible. For C = 0.0625, numerical solution gives A_crit ≈ 22.215r; at the earlier activity 0.4375r the gated regime applies. As C → 0⁺, z_c = a³/3 + O(a⁵), hence A_crit(C) ∼ 3r/(2C). The threshold concerns the declared stationary ideal-work and total device-jump budgets, with all previous implementation and mixing-time exclusions.
+
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
 - Compare 400 random passive devices of 2–5 states with the best direct-memory design meeting both budgets (b and A), searched over a γ grid.
