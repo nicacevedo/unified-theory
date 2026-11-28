@@ -508,6 +508,19 @@ Consequently the best limiting error at activity A, as work grows, is max{0,(d�
 
 `markov_posterior_forest.py` constructs and solves a three-state passive example and checks its stationary law, activity and work against the formula. This finite numerical example complements the symmetry argument; it is not empirical hardware validation.
 
+The frontier also gives sharp limiting behavior. Let c₀=k(d−1), w=W/θ, and R(w,A) be the optimal error at positive fixed A. At small w,
+
+    (d−1)/d − R(w,A)
+       = (d−1)/d · sqrt[w/{c₀(d+2c₀/A)}] + o(sqrt(w)).
+
+For large w let R∞=max{0,(d−1)/d−A/(dk)} and Δ=R(w,A)−R∞. Then Δ>0 for finite w, and
+
+    lim_{w→∞} −log(Δ)/w = 1/A        if 0<A<c₀,
+                            1/(2c₀)   if A=c₀,
+                            1/c₀      if A>c₀.
+
+Below the threshold the activity term alone diverges as the LP limit is approached; above it the signal-dissipation term alone diverges as the error tends to zero. At the threshold both diverge, producing the distinct middle exponent. These are fixed-A asymptotics: convergence is not uniform as A approaches c₀, so the three expressions cannot be interchanged with that limit. They describe ideal modeled resources, not practical device scaling.
+
 The repository check `python3 04_Experiments/tracking_bound.py` independently solves six-state joint generators with a nonreversible three-state signal: first for a passive binary device, then for a device constructed to saturate the bound for a prescribed posterior ensemble. It checks both driven and passive energy assignments for the latter rates. `python3 04_Experiments/markov_posterior_forest.py` additionally checks passive forests, reversible bridges and a cyclic compatibility graph. These floating-point examples check the implementation and the nonreversible case; they are not a substitute for the derivation.
 
 #### A family connecting the two losses
