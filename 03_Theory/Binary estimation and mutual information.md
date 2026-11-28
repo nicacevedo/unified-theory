@@ -28,4 +28,6 @@ For a binary symmetric channel that flips Z with probability 0.1, m = ±0.8, so 
 
 This standard probability example demonstrates that a scalar MSE score does not determine instantaneous mutual information or its ranking across arbitrary channels. It does **not** establish any ranking of Hartich et al.'s sensory capacity, which is a ratio of information rates involving a trajectory. Their rate quantities require additional definitions and calculations; see the [literature note](../01_Literature/Hartich%20et%20al%202016.md).
 
+As a check on the existing sensor–memory example at λ = 2, `python3 04_Experiments/coupled_sensor_memory.py` computes I(U;P,M) ≈ 0.009100386 nats and unrestricted C_MSE ≈ 0.018127547. The information lies between C_MSE/2 and (log 2)C_MSE as expected. State probabilities are exact rational solutions; logarithms are evaluated in floating point. This is instantaneous mutual information, not an evaluation of sensory capacity.
+
 Special channels can have stronger relations: [Guo, Shamai and Verdú (2005)](https://arxiv.org/abs/cs/0412108) derive an information–MMSE identity for additive Gaussian noise channels under their assumptions. That result does not turn the two scores above into interchangeable measures for arbitrary physical models.

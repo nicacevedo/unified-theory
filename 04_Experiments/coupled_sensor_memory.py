@@ -33,20 +33,26 @@ def analyze(relaxation):
     sensor = sum((sum(joint[p][m][1]-joint[p][m][0] for m in range(2)))**2
                  / sum(joint[p][m][u] for m in range(2) for u in range(2))
                  for p in range(2))
+    # U is fair. Mutual information is in nats, evaluated from exact probabilities.
+    information = sum(float(v) * math.log(float(2*v/sum(joint[p][m])))
+                      for p in range(2) for m in range(2) for v in joint[p][m] if v)
+    assert float(both) / 2 - 1e-12 <= information <= math.log(2) * float(both) + 1e-12
     mismatch = sum(pi[i] for i, (_, p, m) in enumerate(states) if p != m)
     switching_work_factor = sum(pi[i] * (F(1) if p else (F(1, 2) if u == 0 else F(3, 2)))
                                 * (1 if p == m else -1)
                                 for i, (u, p, m) in enumerate(states))
     assert sensor == F(1, 60) and both >= sensor
-    return sensor, both, mismatch, switching_work_factor
+    return sensor, both, mismatch, switching_work_factor, information
 
 
 def main():
     print("rate    sensor       sensor+memory  gain        mismatch    work/kBT/time")
     for rate in (F(1, 5), F(1), F(2), F(10), F(100)):
-        sensor, both, mismatch, work = analyze(rate)
+        sensor, both, mismatch, work, information = analyze(rate)
         print(f"{float(rate):5.1f}   {float(sensor):.9f}  {float(both):.9f}    "
               f"{float(both-sensor):.9f}  {float(mismatch):.9f}  {float(work)*math.log(9):.9f}")
+        if rate == 2:
+            print(f"        instantaneous I(U; P,M) = {information:.9f} nats")
     print("All eight-state stationary equations verified exactly.")
 
 
