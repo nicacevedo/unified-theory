@@ -37,3 +37,7 @@ The [noisy RC note](../03_Theory/RC%20readout%20noise%20and%20memory.md) adds in
 ## Follow-up: physical noise model
 
 The [thermal RC note](../03_Theory/RC%20thermal%20fluctuations.md) connects an ideal equilibrium noise scale to the one-sample memory task. It explicitly distinguishes time-correlated thermal fluctuations from independent measurement noise and distinguishes expected signed input-source work from total energy consumption. The model is conditional and excludes measurement overhead.
+
+## Follow-up: restricted source-work budget
+
+The [budgeted RC example](../03_Theory/RC%20source-work%20budget.md) analyzes a one-step memory task under an expected signed input-source work bound. It gives an explicit conditional accuracy expression and a unique optimal persistence parameter within its ideal design space. This is a mathematical example, not a universal thermodynamic limit or complete energy budget.
