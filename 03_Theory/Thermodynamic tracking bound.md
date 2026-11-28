@@ -246,6 +246,14 @@ The same proof also gives a complementary bound that is stronger at sufficiently
 
 Indeed, for X = |m| and v = E[X] > 0, two Cauchy–Schwarz inequalities give E[X⁴] ≥ C³/v². The series for F yields E[F(m²)] ≥ C+E[X⁴]/3, while atanh(rv/(2A)) ≥ rv/(2A). Combining these estimates with the stronger v-dependent inequality and applying the arithmetic–geometric mean inequality gives the displayed result. For the preceding numerical parameters it gives C ≤ 0.09893. Both bounds are necessary and may be used together; neither is shown sharp. The stronger small-C term does not imply a universal linear efficiency gap.
 
+The dependence on confidence can be retained in a one-variable optimization. For 0 < C < min(1,2A/r), the feasible v = E|m| satisfies C < v ≤ √C and rv/(2A) < 1. Tilt the stationary measure by |m|/v. Under that measure E|m| = C/v; convexity of atanh then gives E[F(m²)] = E[|m|atanh|m|] ≥ v atanh(C/v). Thus
+
+    b ≥ inf_v v[atanh(C/v)+atanh(rv/(2A))],
+
+where v ranges over (C,min(√C,2A/r)), including √C when it is strictly below 2A/r. The objective is strictly convex in v and diverges at the open singular endpoints, so its minimizer is unique, possibly at the included √C endpoint. This necessary bound is stronger than the capacity-only bound above; it does not assert that a physical device realizes the minimizing confidence distribution or saturates the entropy inequality. Numerical minimization for the same r, A and b gives C ≤ approximately 0.09464; that displayed decimal is not a certified enclosure.
+
+At fixed A/r and C → 0⁺, choosing v = [2A/(3r)]^(1/4) C^(3/4) and using the preceding lower bound shows that the optimized right-hand side is C + √[2r/(3A)] C^(3/2) + O(C²). This is an asymptotic statement about the **necessary bound**, not an achieved device frontier.
+
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
 - Compare 400 random passive devices of 2–5 states with the best direct-memory design meeting both budgets (b and A), searched over a γ grid.

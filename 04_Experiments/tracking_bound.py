@@ -102,6 +102,11 @@ def check_chain(res, tol=1e-9):
         assert lhs + 1e-8*max(1.0, lhs) >= lower, "joint work–activity bound"
         explicit = res['r']*(res['C'] + math.sqrt(2*res['r']/(3*res['activity']))*res['C']**1.5)
         assert lhs + 1e-8*max(1.0, lhs) >= explicit, "low-capacity activity bound"
+        if res['mean_abs_m'] > 1e-12:
+            confidence_ratio = res['C']/res['mean_abs_m']
+            assert confidence_ratio < 1, "finite posterior confidence"
+            tilted = res['r']*res['mean_abs_m']*(math.atanh(confidence_ratio)+math.atanh(traffic))
+            assert lhs + 1e-8*max(1.0, lhs) >= tilted, "optimized-confidence precursor"
     # Kinetic bound (no thermodynamics): r C <= sum J |Delta m| <= 2 A.
     assert res['r'] * res['C'] <= res['weighted_activity'] + tol <= 2 * res['activity'] + 2 * tol, "activity"
     return res['r'] * F(res['C']) / lhs if lhs > 1e-12 else 0.0
