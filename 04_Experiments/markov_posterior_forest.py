@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a passive forest realization for a three-state Markov signal.
+"""Check passive posterior realizations for a three-state Markov signal.
 
 The finite example illustrates the construction in Thermodynamic tracking
 bound.md. Energies are measured in θ; rates use one common time unit.
@@ -154,6 +154,69 @@ def main():
         gaps.append(W_check-limit)
     assert 0 < gaps[1] < gaps[0]
     print(f'Irreducible bridges preserve the ensemble; work gaps={gaps}')
+
+    # Four device states produce a genuine fixed-input K2,2 cycle. The common
+    # source/sink potential should make every edge passive even on the cycle.
+    weights_c = (.25,)*4
+    post_c = ((1/3+.1, 1/3-.1, 1/3),
+              (1/3+.05, 1/3-.1, 1/3+.05),
+              (1/3-.08, 1/3+.05, 1/3+.03),
+              (1/3-.07, 1/3+.15, 1/3-.08))
+    assert max(abs(sum(weights_c[i]*post_c[i][x] for i in range(4))-1/3)
+               for x in range(3)) < 1e-12
+    d_c = [[weights_c[i]*sum(post_c[i][y]*Q[y][x] for y in range(3))
+            for x in range(3)] for i in range(4)]
+    V_c = sum(abs(value) for row in d_c for value in row)
+    A_c, z_c = V_c, .5
+    energy_c = [[-math.log(weights_c[i]*post_c[i][x])
+                 + math.atanh(z_c)*((d_c[i][x] > 0)-(d_c[i][x] < 0))
+                 for i in range(4)] for x in range(3)]
+    rates_c = [[[0.0]*4 for _ in range(4)] for _ in range(3)]
+    for x in range(3):
+        supply = sum(max(d_c[i][x], 0) for i in range(4))
+        for i in range(4):
+            for j in range(4):
+                if d_c[i][x] > 0 and d_c[j][x] < 0:
+                    current = d_c[i][x]*(-d_c[j][x])/supply
+                    traffic = current/z_c
+                    forward = (traffic+current)/(2*weights_c[i]*post_c[i][x])
+                    reverse = (traffic-current)/(2*weights_c[j]*post_c[j][x])
+                    rates_c[x][i][j], rates_c[x][j][i] = forward, reverse
+                    assert abs(math.log(forward/reverse)+(energy_c[x][j]-energy_c[x][i])) < 1e-12
+    assert sum(rates_c[0][i][j] > 0 for i in range(4) for j in range(i+1, 4)) == 4
+    idx_c = lambda x, i: 4*x+i
+    joint_c = [[0.0]*12 for _ in range(12)]
+    for x in range(3):
+        for i in range(4):
+            for y in range(3):
+                if y != x:
+                    joint_c[idx_c(x, i)][idx_c(y, i)] = Q[x][y]
+            for j in range(4):
+                if j != i:
+                    joint_c[idx_c(x, i)][idx_c(x, j)] = rates_c[x][i][j]
+    for k in range(12):
+        joint_c[k][k] = -sum(joint_c[k])
+    reachable, pending = {0}, [0]
+    while pending:
+        i = pending.pop()
+        for j in range(12):
+            if i != j and joint_c[i][j] > 0 and j not in reachable:
+                reachable.add(j)
+                pending.append(j)
+    assert len(reachable) == 12
+    pi_c = stationary(joint_c)
+    assert max(abs(pi_c[idx_c(x, i)]-weights_c[i]*post_c[i][x])
+               for x in range(3) for i in range(4)) < 1e-12
+    A_check = sum(pi_c[idx_c(x, i)]*rates_c[x][i][j]
+                  for x in range(3) for i in range(4) for j in range(4) if i != j)
+    W_check = sum(pi_c[idx_c(x, i)]*Q[x][y]*(energy_c[y][i]-energy_c[x][i])
+                  for x in range(3) for y in range(3) if x != y for i in range(4))
+    l_c = -sum(weights_c[i]*sum(
+        sum(post_c[i][y]*Q[y][x] for y in range(3))*math.log(3*post_c[i][x])
+        for x in range(3)) for i in range(4))
+    assert abs(A_check-A_c) < 1e-12
+    assert abs(W_check-l_c-V_c*math.atanh(z_c)) < 1e-12
+    print('Cyclic passive compatibility graph saturates the bound.')
 
 
 if __name__ == '__main__':
