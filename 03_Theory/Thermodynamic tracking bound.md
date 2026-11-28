@@ -187,6 +187,8 @@ The proof needs the current target. For a strictly past target X_{t−h}, a devi
 - 800 random generic and chain devices;
 - the strong-coupling random passive devices in `tracking_bound.py`.
 
+Recent [work on rare-observation prediction](../01_Literature/Dobrynin%20and%20Stroujkova%202026.md) is closely related, but studies a held sensor and predictive information under a different rate and resource boundary. Its reported bounds do not by themselves prove or refute this delayed-reconstruction conjecture.
+
 For the direct **single-bit** memory, this weaker bound holds analytically at every horizon. Cauchy–Schwarz gives f_h² ≤ q, so C_h = η²f_h² ≤ η²q. Because atanh(x)/x is increasing on (0,1),
 
     F(C_h) ≤ F(η²q) = η√q atanh(η√q) ≤ qη atanh(η) = b.
