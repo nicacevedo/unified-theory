@@ -141,3 +141,19 @@ Now let H ≥ 0 be a random scoring horizon independent of the entire signal and
 For instance, the memory's loss for coefficient a is 1+a²−2aηf_h. Averaging over an independent hidden H gives optimum a = ηf̄. When H is revealed, the optimum is a(H) = ηf_H. Thus the exact score gain from revealing the horizon is η² Var(f_H) for memory, or Var(f_H)/[q+θ/(A²C)] for the RC affine decoder. The binary-memory formulas also optimize over all functions of its current bit; the RC comparison is limited to affine voltage decoders. Side-information generation, communication and decoder adaptation are ideal and costless here.
 
 For γ = r = 1 s⁻¹, η = 0.5, and H equally likely to be 0 or 1 s, the memory score is approximately 0.069145 with hidden H and 0.069313 with revealed H. This is an illustrative average-risk comparison, not the preceding worst-case criterion. If H depends on the signal, device state, or a protocol decision, these formulas need not apply: its distribution and correlations must be modeled explicitly.
+
+### Predicting a future telegraph signal
+
+The same autonomous telegraph model also gives an exact limit for a different task: estimate X_{t+u}, u ≥ 0, from any observation O available by time t. Assume O is adapted to the past and present, the physical system does not affect X, and future telegraph jumps are conditionally independent of the device's past given X_t. The Markov property gives
+
+    E[X_{t+u} | O] = exp(−ru) E[X_t | O].
+
+Since each target is a fair sign with variance 1, unrestricted minimum-MSE capacity for the future target is therefore exactly
+
+    C_future(u;O) = exp(−2ru) C_current(O) ≤ exp(−2ru).
+
+The upper bound is attained if the observation reveals X_t exactly. The equality of scores also holds for a specified affine observation class: its future-target covariances are exp(−ru) times the current-target covariances. This is a conditional-expectation consequence of the specified Markov input, not a universal prediction bound for physical systems.
+
+If the same protocols, resource budgets and allowed observations are available for all u, this common factor leaves their relative MSE rankings unchanged as u varies. That conclusion fails if the signal has additional predictive state, the device receives future side information, feedback changes the input, or the horizon changes observation, storage or decision costs. It also differs from reconstructing X_{t−h}: the past-target dependence need not be a common exponential factor.
+
+[Becker, Mugler and ten Wolde (2015)](https://doi.org/10.1103/PhysRevLett.115.258103) study prediction in cellular signaling with noise suppression and temporal processing. The present simple Markov bound does not reproduce their general results or establish a novelty claim.

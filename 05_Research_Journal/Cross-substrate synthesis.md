@@ -99,4 +99,6 @@ The shared benchmark now treats an uncertain target horizon using one fixed deco
 
 For an independently randomized horizon, the same note distinguishes average performance when the horizon is hidden from the performance when it is revealed. The gap is governed by the variance of the horizon-dependent response; access to this side information is idealized and its costs are not included.
 
+For prediction of the future autonomous telegraph signal, the shared baseline derives an exact model-wide factor exp(−2ru) relating future and current MSE capacities for any causal observation. Under unchanged feasible protocols and costs, the ranking is therefore unchanged by prediction horizon. This does not apply automatically to non-Markov inputs, feedback or horizon-dependent resource costs.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.
