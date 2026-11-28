@@ -411,6 +411,15 @@ This shifted-potential work is not the previously used capacitor-source work on 
 
 The boundary term has zero **mean change** in stationarity; independently, the exact finite-N formulas above give the common mean work rate θrqs. Their finite-time work distributions need not agree. The convergence is joint weak convergence for a finite horizon and fixed observation list, not path-space or total-variation convergence. It does not include energy required to create the common input, implement the switches, read the array or maintain the devices; nor does it match all heat or resource fluctuations. In particular, it does not remove the divergent flip-rate and state-count costs above.
 
+This boundary distinction is quantitatively controlled at fixed parameters. Let B_T = C(U_TV_T−U_0V_0). Because |U| = A and the stationary voltage has second moment A²q+θ/C,
+
+    E[B_T²] ≤ 4θ²(s²q+s),
+    Pr(|W_electrical/T−W_Φ/T| > δ) ≤ 4θ²(s²q+s)/(δ²T²),   δ > 0.
+
+The first bound uses (a−b)² ≤ 2(a²+b²); the second uses Markov's inequality. Thus their time-averaged **difference** tends to zero in L² as T → ∞, without assuming independent endpoints. It does not show that either individual work rate concentrates, and the bound is not uniform if the circuit parameters vary with T.
+
+The energy boundary likewise matters for heat. The array's endpoint energy Σ_iE_i converges jointly to −CUV, whereas the physical RC capacitor energy is CV²/2. Using ΔE = W−Q separately for each ideal model, the limiting array heat is W_Φ+CΔ(UV) = W_electrical, while the RC resistor heat is W_electrical−Δ(CV²/2). They differ by the capacitor's endpoint-energy change on a finite interval. These are net ideal heat definitions for the declared boundaries, not statements about the implementation energy of real memory cells or readout circuits.
+
 ### A delayed task reverses the ideal-family comparison
 
 The global current-target comparison below does not extend to all delays. In fact, for a sufficiently old target, one ideal RC design with an affine decoder can outperform **every** single-bit direct-memory design, even if the latter has no work limit. Let u = rh > 0 and write the common target–filter covariance as
