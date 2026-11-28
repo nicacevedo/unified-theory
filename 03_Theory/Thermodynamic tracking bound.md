@@ -471,6 +471,14 @@ Necessity is the traffic inequality. For the converse, given any feasible u with
 
 For a fair binary telegraph with correlation decay rate r and zero–one classification, V=r E|m| and the optimal error is (1−E|m|)/2. The activity-only limit is therefore max{0, 1/2−A/r}. This recovers the binary result and shows how to compute its multi-state, task-specific analogue. It is not a bound on complete physical implementation costs or on temporal tasks.
 
+The inverse problem has a sharp finite-work feasibility test. Let R_perf=Σₓπₓ minₐc(x,a) be the loss with perfect input knowledge, and R_prior=minₐΣₓπₓc(x,a) the best constant-action loss. For R_perf<R<R_prior, define the LP value
+
+    A_min(R) = ½ min { V(u) : u≥0, Σₐuₓₐ=πₓ, Σₓ,ₐuₓₐc(x,a)≤R }.
+
+Then 0<A_min(R)<∞, and a finite-work device in the declared model can meet loss R with activity budget A **if and only if A>A_min(R)**. Necessity includes strictness: informative finite-work devices require V<2A. For sufficiency, start from an LP minimizer with V<2A. Mix slightly with a perfect-information action assignment to make the loss strictly below R while retaining activity slack, then slightly with the independent full-support matrix πₓ/L. The resulting posterior ensemble is interior, still has loss below R and V<2A, and is realizable with finite work by the passive construction.
+
+If R≥R_prior, a constant action works with zero work and activity. If R<R_perf, no decision rule can meet the target. At R=R_perf, finite work is possible exactly when one action is optimal for every signal state, in which case R_perf=R_prior and a constant action already suffices. Otherwise perfect loss requires a boundary posterior and is unattainable at finite work. These threshold statements rely on finite actions and losses, finite device rates, and the same stationary autonomous input and ideal resource boundary.
+
 The repository check `python3 04_Experiments/tracking_bound.py` independently solves six-state joint generators with a nonreversible three-state signal: first for a passive binary device, then for a device constructed to saturate the bound for a prescribed posterior ensemble. It checks both driven and passive energy assignments for the latter rates. `python3 04_Experiments/markov_posterior_forest.py` additionally checks passive forests, reversible bridges and a cyclic compatibility graph. These floating-point examples check the implementation and the nonreversible case; they are not a substitute for the derivation.
 
 #### A family connecting the two losses
