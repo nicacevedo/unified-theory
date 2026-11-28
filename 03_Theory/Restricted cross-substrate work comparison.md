@@ -48,6 +48,8 @@ where the latter has one solution η ∈ (0,1). Their optimal normalized errors 
 
 For example, choose γ = r = 1, h = 0 and work in units where θ = 1 and the unit of time is fixed. Then q = f₀ = 1/2. At equal work 0.137326536 per unit time, η = 0.5 and s = η atanh η; the optimal affine capacities are approximately 0.060373 for RC and 0.062500 for memory. At equal work 0.870095891, η = 0.95 and the corresponding capacities are approximately 0.232634 for RC and 0.225625 for memory. These are model-conditional reversals for the **affine** comparison, not rankings of complete devices. The memory's single-bit decoder is also Bayes optimal; an unrestricted RC decoder could do better than the affine RC score.
 
+For an explicitly delayed target with the same parameters but h = 1, f₁ = 3/(2e). At the first work rate the capacities become approximately 0.073535 for RC and 0.076126 for memory; at the second they become 0.283352 and 0.274815. The ordering is the same here because γ is held fixed in both systems. The two physical observations need not contain the same information despite yielding comparable scores on this one target.
+
 At fixed γ,r and equal work, the common f_h² factor cancels in the ordering for any finite h. The RC affine score is higher exactly when
 
     (1−qη²) atanh(η) > η.
