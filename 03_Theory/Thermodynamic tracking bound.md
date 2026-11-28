@@ -294,6 +294,14 @@ For a fixed interior mixture p_δ → p > 0, choosing ε = p/4 gives an Ω(1/δ)
 
 The equality conditions determine when the frontier is attained. If its unique minimizing v is the included endpoint √C, the ordinary passive bit above attains it with finite rates. If the minimizer has v < √C, **no finite-rate irreducible device in the stated class can attain it**, although irreducible devices approach it. Equality in the tilted Jensen step would require |m| to be either 0 or a fixed positive value, with both occurring. At a quiet state m = 0, the signal-flip divergence vanishes. Equality in the divergence triangle inequality then forces every resolved device current incident to that state to vanish. Irreducibility nevertheless requires a positive-traffic device edge connecting the quiet and informative sets. Positive capacity also requires a nonzero-current edge. The entropy–traffic Jensen inequality is then strict because x atanh(x) is strictly convex and the normalized currents are not all equal. This contradicts equality. The argument covers resolved reversible channels and allowed external driving; it does not assign a cost to slow mixing.
 
+Rate restrictions can turn that nonattainment into a positive design gap. Fix a finite state count, an allowed connected device-transition graph, r and θ. Let K be a compact set of models on that graph with each allowed resolved rate in [k_min,k_max], 0 < k_min ≤ k_max < ∞, and bounded thermodynamic labels. For a specified C₀ > 0 and A₀ > 0, suppose K contains at least one device with C = C₀ and A ≤ A₀, and suppose the ideal confidence optimizer at (C₀,A₀) is interior. Then some ε > 0 exists such that every such device has
+
+    b ≥ B_A₀(C₀) + ε,
+
+where B_A₀(C₀) is the ideal one-variable frontier. The joint chains are irreducible; their stationary laws, C, A and b vary continuously over K. The exact-capacity feasible set is therefore compact. If a feasible device uses A < A₀, its work bound is strictly larger because the scalar frontier decreases strictly with activity. If it uses A = A₀, interior nonattainment makes the inequality strict. A continuous positive excess has a positive minimum on the compact feasible set.
+
+This result is nonquantitative and requires exact C = C₀ and a nonempty feasible set. It does not yield a uniform gap if the state count grows, allowed rates can vanish or diverge, or the allowed graph changes. An actual design comparison would still need justified values for K and the omitted physical costs.
+
 The optimal architecture changes at an explicit activity threshold. Fix 0 < C < 1 and write a = √C. Let z_c ∈ (0,a) be the unique solution of
 
     atanh(z_c) + z_c/(1−z_c²) = a/(1−a²) − atanh(a).
