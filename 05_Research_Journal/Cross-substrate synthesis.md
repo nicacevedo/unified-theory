@@ -65,4 +65,6 @@ The [one-bit comparison](../03_Theory/Restricted%20cross-substrate%20work%20comp
 
 For the current binary target, the comparison now also gives an analytic sufficient condition under which the binary memory's one-bit observation dominates the prescribed zero-threshold RC bit at equal ideal work. It does not order the full analog voltage or establish a complete-device advantage.
 
+In the opposite, unbounded ideal-work limit, the same current-target one-bit model gives a strict advantage to the RC sign. Thus at least one ordering reversal exists by continuity for fixed response and input rates. Neither the location nor uniqueness is established, and the limit omits the physical cost of the actual readout and controller.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

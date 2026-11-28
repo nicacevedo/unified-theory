@@ -123,6 +123,8 @@ where the strict inequality follows from erf(z) < 2z/√π for z > 0, symmetry, 
 
 The ratio atanh(η)/η is strictly increasing from 1 to infinity, so this sufficient condition holds for 0 < η ≤ η₀, where η₀ is the unique root of atanh(η₀)/η₀ = π/2, approximately 0.882252. In particular, the η = 0.5 example is covered. The strict ordering follows even at the root because the error-function bound is strict. For η > η₀ this argument is inconclusive; it does not say the RC sign is better. The result concerns the prescribed zero-threshold RC readout, not all possible one-bit encoders or the full analog voltage, and assumes the same ideal-work and omitted-cost boundaries.
 
+The opposite ordering does occur at sufficiently high modeled work. As η → 1⁻, equal-work matching makes s = η atanh(η) → ∞, so dominated convergence gives ρ_RC → E|Y|, while ρ_M → q = E[Y²]. For a nondegenerate stationary telegraph filter, 0 < |Y| < 1 with positive probability, hence E|Y| > E[Y²]. By continuity, the RC sign channel is strictly more informative about the current target for η sufficiently close to 1. Combined with the small-η condition, this proves that at least one equal-work ordering reversal exists for every fixed γ,r > 0. It does not prove a unique crossing or locate it. The high-work limit is an ideal unbounded-resource limit and need not be physically attainable.
+
 At fixed γ,r and equal work, the common f_h² factor cancels in the ordering for any finite h. The RC affine score is higher exactly when
 
     (1−qη²) atanh(η) > η.
