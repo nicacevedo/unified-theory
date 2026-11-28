@@ -59,4 +59,6 @@ At that one-bit interface, symmetry makes each fixed-time channel a binary symme
 
 The binary memory's work boundary is now also expressed as a four-state, single-bath Markov model with a state-dependent ideal pure-work channel on signal flips. Its stationary entropy production equals its modeled input work divided by temperature. This closes the balance of that declared ideal model, not the physical costs of constructing or maintaining the controller and readout.
 
+The [shared benchmark](../03_Theory/Shared%20temporal%20estimation%20baseline.md#a-stronger-relationship-the-binary-state-is-a-randomized-readout) now identifies an exact decision-theoretic relationship: the binary memory's current-state channel is a randomized postprocessing of the noise-free exponential filter, for tasks depending on the specified input history. It gives a strict delayed-task score comparison in that ideal limit, but does not rank the finite-temperature RC implementation or include the cost of randomization.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

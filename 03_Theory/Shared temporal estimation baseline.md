@@ -81,6 +81,20 @@ The voltage variance follows by integrating the signal autocovariance through th
 
 If θ/(A²C) = η⁻²−q, the two affine scores agree for **every** h despite different state distributions. At T > 0, the voltage observation is continuous while M/η is binary, so their one-time output laws are mutually singular on a common real-valued output space. Equal affine scores thus do not imply a small total-variation distance or equivalence for arbitrary tasks. All these are theoretical model calculations, not hardware measurements. Related temporal filtering and memory models appear in [Hartich et al. (2016)](../01_Literature/Hartich%20et%20al%202016.md); no originality is claimed.
 
+### A stronger relationship: the binary state is a randomized readout
+
+Let H_t be the entire input history through t, and define the *noise-free* filtered signal
+
+    Y_t = γ∫₀∞ exp(−γs) X_{t−s} ds,    −1 ≤ Y_t ≤ 1.
+
+In the stationary binary-memory model, the conditional mean equation implies E[M_t | H_t] = ηY_t. Since M_t ∈ {−1,+1}, its whole conditional distribution is therefore
+
+    Pr(M_t=m | H_t) = [1+mηY_t]/2.
+
+Thus an observer given Y_t can generate a synthetic bit by drawing m with this probability. The synthetic bit has the same joint distribution with the entire input history as M_t. It follows directly that, for any specified decision problem whose target depends on that history, a decoder with unrestricted access to Y_t and independent randomization can reproduce every expected loss achievable from M_t. This is a standard randomized comparison of observations, related to [Blackwell's comparison of experiments](https://doi.org/10.1214/aoms/1177729032), not a claimed new principle.
+
+For the delayed squared-error target, a stronger simple check holds. From Y_t alone an affine decoder achieves capacity f_h²/q; the binary memory has capacity η²f_h². Since 0 < η < 1 and 0 < q < 1, the former is strictly larger at every finite h ≥ 0. This comparison uses an ideal noiseless mathematical state Y_t. The physical RC observation is Y_t plus thermal noise; it cannot in general generate the same bit channel by the rule above. Implementing randomized postprocessing also has unspecified costs. Therefore this dominance is neither a finite-temperature hardware ranking nor a contradiction of the equal-ideal-work examples.
+
 ### How the target horizon affects memory speed
 
 For the binary memory, fix η ∈ (0,1) and r > 0, and vary γ > 0 without imposing a work constraint. At h = 0, f₀ = γ/(γ+r) increases strictly toward 1, so the capacity increases toward η² and has no finite maximizing γ. For any h > 0, f_h tends to 0 as γ → 0⁺ and to exp(−rh) as γ → ∞. Moreover, for large γ,
