@@ -340,6 +340,15 @@ The atanh argument is below one for every feasible finite-work design. This is a
 
 The check `python3 04_Experiments/tracking_bound.py` constructs a two-state example with λ₊ = 0.3, λ₋ = 0.7, m₀ = 0.4, posterior values 0.8 and −0.2, and A = 0.4. It independently solves the four-state stationary generator and checks the posterior, activity and signal work against this formula. Floating-point agreement is a check of this example, not an exhaustive verification of the proof.
 
+The prior bias also changes the best low-work classification scaling. Suppose 0 < m₀ < 1 and A > 0 is fixed. Without observing the device, always guessing +1 gives error e₀ = (1−m₀)/2. For any posterior law, its optimal classification improvement is Δ = e₀−e = E[(-m)₊]. Define
+
+    g(y) = (y−m₀)[atanh(y)−atanh(m₀)],
+    K(m₀) = max_{−1<y<0} [−y/g(y)].
+
+The ratio tends to zero at both endpoints and has a finite positive interior maximum. Pointwise, Δ ≤ K(m₀)L(ν) ≤ K(m₀)b. This bound is asymptotically sharp as b → 0⁺: put probability ε at a maximizing y < 0 and the rest at (m₀−εy)/(1−ε). Then Δ = ε(−y), L = εg(y)+O(ε²), and the activity term is O(ε²). The passive two-state construction realizes this law at the fixed activity budget, so the optimal improvement satisfies Δ/b → K(m₀). Reflecting the signal gives the corresponding result for m₀ < 0.
+
+For the fair prior m₀ = 0, the exact classification frontier instead gives Δ ∼ ½√[b/(1+r/(2A))]. The two small-work asymptotics are not uniform as m₀ → 0. For m₀ = 0.4, numerical maximization gives K ≈ 0.59175 at y ≈ −0.36534; these decimals are illustrative, not certified. The sharp biased-prior construction permits rates to grow as b shrinks and excludes the cost of preparing and reading the device. This is not a hardware prediction or a bound for non-Markov signals.
+
 For the fair-prior signal, there is also a finite-state reduction for K specified binary losses, including asymmetric losses, with finite attainable posterior Bayes risks. Given a finite-state device, let m_i be its signed posterior values, ρ_k(m_i) the kth loss's posterior risk, v = E|m| and R_k its Bayes risks. Solve the finite linear program
 
     minimize   Σ_i w_i m_i atanh(m_i)

@@ -477,6 +477,20 @@ def main():
     assert actual_work >= coarse
     print('Non-fair telegraph posterior construction verified.')
 
+    negative_posterior = -.3653356841349783
+    bias_slope = .5917517963592878
+    errors = []
+    for rare in (1e-3, 1e-4, 1e-5):
+        high = (prior_mean-rare*negative_posterior)/(1-rare)
+        law = ((rare, negative_posterior), (1-rare, high))
+        v_bias = sum(w*abs(m-prior_mean) for w, m in law)
+        learning = sum(w*(m-prior_mean)*(math.atanh(m)-math.atanh(prior_mean)) for w, m in law)
+        work = learning+v_bias*math.atanh(v_bias/(2*A))
+        improvement = rare*(-negative_posterior)
+        errors.append(abs(improvement/work-bias_slope))
+    assert errors[2] < errors[1] < errors[0] and errors[2] < 1e-4
+    print('Biased-prior low-work classification slope checked.')
+
     for exponent in (1.1, 1.5, 2.0):
         score = branch*confidence**exponent
         recovered = (score/v)**(1/(exponent-1))
