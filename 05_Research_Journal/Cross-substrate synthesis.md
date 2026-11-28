@@ -91,4 +91,6 @@ A subsequent stationarity argument gives a stronger rate-only condition, J ≥ c
 
 In the ideal direct-memory family, increasing coupling improves the task score while reducing the mean memory-flip rate and increasing modeled signal work. This explicit counterexample shows that a switching-rate requirement is not itself an energy requirement; it depends on the chosen physical transition and work model.
 
+The same family now has an explicit feasibility test for simultaneous accuracy, mean memory-switching and modeled-work constraints. A worked example shows how the constraints combine; it remains a fixed-architecture ideal model and excludes physical controller and readout costs.
+
 The common framework now connects physical modeling, abstraction and design to the actual notes and states where their assumptions have not yet been bridged. Further general abstraction work is deferred unless a physical comparison needs it; the priority is obtaining defensible input, observation, controller and reuse boundaries.

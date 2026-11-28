@@ -218,6 +218,21 @@ The first strictly **decreases** for η > 0; the second strictly **increases** a
 
 For γ = r = 1 s⁻¹, q = 1/2: at η = 0.5 the model has J_M = 0.4375 s⁻¹ and P_M/θ ≈ 0.1373 s⁻¹; at η = 0.95 it has J_M = 0.2744 s⁻¹ and P_M/θ ≈ 0.8701 s⁻¹. These are expectations in one idealized family. They do not say all memory technologies exhibit this trade-off, or account for controller, readout or fuel-generation costs. They show why the necessary output-switching bound cannot be converted into an energy bound without a separate physical mechanism and a justified accounting rule.
 
+#### A joint accuracy, switching and work feasibility test
+
+The same simple family gives a concrete example of a multi-resource decision. Fix γ,r,h,T and allow η ∈ [0,1), including the uninformative η = 0 limit. Suppose a design must satisfy all three requirements:
+
+    capacity ≥ C_req,    mean memory-flip rate J_M ≤ J_max,
+    modeled mean signal-work rate P_M ≤ W_max.
+
+Take C_req ≥ 0, J_max ≥ 0 and W_max ≥ 0. Since f_h > 0 and q ∈ (0,1), the first two requirements impose η ≥ η_lo, where
+
+    η_lo = max{ √C_req/f_h,  √[max(0, (1−2J_max/γ)/q)] }.
+
+The work requirement imposes η ≤ η_hi, where η_hi is the unique solution in [0,1) of η_hi atanh(η_hi) = W_max/(θrq), with η_hi = 0 when W_max = 0. Therefore a design is feasible **within this family** exactly when η_lo < 1 and η_lo ≤ η_hi. If feasible, the least modeled work satisfying the accuracy and switching limits is obtained at η = η_lo. The switching rate here counts memory flips, not signal flips, and all three quantities use the stated ideal model and observation boundary.
+
+For example, let γ = r = 1 s⁻¹ and h = 0, so q = f₀ = 1/2. Require C_req = 0.04 and J_max = 0.45 s⁻¹. Then η_lo = √0.2 ≈ 0.4472, producing capacity 0.05 and J_M = 0.45 s⁻¹. The minimum modeled work rate is P_M/θ ≈ 0.1076 s⁻¹. Thus a budget W_max/θ = 0.10 s⁻¹ is infeasible and 0.11 s⁻¹ is feasible in this family. This is an analytical toy design comparison, not a claim about a specific material or a global optimum.
+
 This result makes output-switch rate an explicit timing requirement for this task without treating it as an energy cost. Converting J into work or power requires a physical switching mechanism and accounting boundary. The result also needs a fair readout and autonomous input; feedback, biased readouts or access to a richer observation history require a different calculation.
 
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
