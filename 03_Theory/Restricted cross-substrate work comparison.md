@@ -121,6 +121,24 @@ For any binary target Z ∈ {−1,+1}, the optimal single-bit squared-error risk
 
 For scale only, impose a symmetric total hysteresis width of 17 mV, so a = 8.5 mV, on the preceding C = 1 pF ideal-voltage example. Since the bounded signal is within ±A and thermal voltage is Gaussian, a Gaussian tail bound gives Pr(|V| ≥ a) < 10⁻³⁷⁵⁹. Thus the bound based on p_band is essentially vacuous. It is **not** valid to conclude that the hysteretic bit carries no information: while V is in the band, B retains information about prior crossings. Predicting its capacity requires the joint dynamics and initialization, not just the stationary voltage marginal. These symmetric ideal thresholds are illustrative; the actual device's threshold, offset, delay, loading and calibration need not match them.
 
+#### Bounding the information in a rarely switching relay
+
+The input's mixing time provides a more informative bound than band occupancy alone. Assume X is autonomous with symmetric switching rate λ = r/2, and B is the ideal relay above. For H ≥ h ≥ 0, B_{t−H} is determined by the past at time t−H, while X evolves independently of the relay. Hence
+
+    |E[X_{t−h} B_t]| ≤ exp[−r(H−h)]
+                        + 2 Pr(B switches during (t−H,t]).
+
+To see this, replace B_t by B_{t−H}: their contribution differs by at most 2 on the event of a switch. The remaining correlation is at most exp[−r(H−h)] because E[X_{t−h} | X_{t−H}, past] = exp[−r(H−h)]X_{t−H}. This does **not** assume that the event of no comparator switch is independent of X.
+
+One may bound the switch probability without solving a first-passage problem. Let σ = √(θ/C), γ = 1/(RC), A be the signal amplitude, and choose A < b < a−A. A switch requires |V| to reach a. On an interval of length H, the explicit RC solution and a union bound imply
+
+    Pr(B switches) ≤ 2 Q((b−A)/σ)
+                    + 4 Q((a−A−b)/[σ√(exp(2γH)−1)]),
+
+where Q is the standard-normal upper tail. The first term bounds |V_{t−H}| ≥ b using |V_signal| ≤ A. For the second, condition on |V_{t−H}| < b: the bounded input contribution is at most A, and the remaining exponentially weighted Brownian integral is bounded via the reflection principle. The expression can exceed 1 and may then be clipped to 1. It assumes independent ideal thermal noise and an instantaneous relay, not the real comparator's complete dynamics.
+
+In the earlier numerical scale example, set h = 0, H = 3 s, γ = r = 1 s⁻¹, a = 8.5 mV and b = 4.25 mV. The switch-probability upper bound is about 0.002184 and the resulting absolute correlation bound is about 0.05416. If the stationary joint law is sign-symmetric, B is a fair bit, so its optimal current-bit MSE capacity is at most 0.00294. The ideal binary memory at η = 0.5 has capacity 0.0625 for this same current-input task. This proves an ordering **within these hypothetical models and assumptions**, without treating the in-band output as information-free. It is not a measured TLV3691 result or a comparison including physical readout costs, and an asymmetric or delayed relay would require a new analysis.
+
 For this stationary symmetric binary task, the conditional one-bit channel is determined by ρ = E[ZB]:
 
     Pr(B=b | Z=z) = (1+ρbz)/2,    b,z ∈ {−1,+1}.
