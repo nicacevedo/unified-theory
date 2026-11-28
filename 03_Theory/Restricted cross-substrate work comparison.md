@@ -345,6 +345,13 @@ Then the RC score is larger exactly when q < q_crit(η); memory is larger when q
 
 Consequently, when q ≤ 1/3 the RC affine score is strictly higher at every positive finite matched work budget. When 1/3 < q < 1, memory is strictly better at sufficiently low work and RC is strictly better at sufficiently high work, with **exactly one** tie between them. Indeed W/θ = rqη atanh(η) strictly increases with η from zero to infinity. For r = γ = 1 s⁻¹, q = 1/2 and the tie occurs at η ≈ 0.92258, corresponding to W/θ ≈ 0.74089 s⁻¹. These are scores for a specified target and decoder class, not a channel dominance claim, a result for the sign comparator, or a complete implementation-energy comparison. The high-work regime may be excluded by physical constraints.
 
+The same result can be read in the other direction. Fix a positive normalized work rate b = W/(θr), and vary the common response ratio q = γ/(γ+r), adjusting η so that qη atanh(η) = b. The coupling η decreases strictly as q increases, while q_crit(η) also decreases; therefore q crosses q_crit exactly once. At the crossover the coupling is the unique solution of
+
+    atanh(η)/η − 1 = b,
+    q = b/[η atanh(η)].
+
+The first left-hand side is strictly increasing from zero to infinity. Below the resulting q, RC has the higher affine score; above it, memory does. For b = 0.14 the crossover is η ≈ 0.57652, q ≈ 0.36949, or γ/r ≈ 0.58601. This analytically explains the change of ordering between the two rates in the example below; it does not optimize either architecture over rates. As before, the comparison holds for every finite delay h only because the same positive target-dependent factor multiplies both scores at a fixed common rate. The low-q limit requires η → 1 and unbounded s; physical design limits can remove the crossover from the admissible range.
+
 ### A task-dependent response-rate comparison
 
 To make that distinction concrete, keep the **same** telegraph input with r = 1 s⁻¹, the same ideal work budget W/θ = 0.14 s⁻¹ and the same current-state observation rules, but allow a choice between two response rates. At each rate choose s and η to saturate the respective ideal work budget. The following are normalized capacities; the RC decoder is affine and the binary-memory decoder is optimal for its single bit.
