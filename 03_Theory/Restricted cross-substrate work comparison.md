@@ -106,6 +106,18 @@ For scale only, a continuously powered [TLV3691](../01_Literature/TLV3691%20comp
 
 The datasheet also lists a 30 pA typical input-bias current at 25 °C under its stated test conditions. For scale, A/R in this ideal circuit is approximately 3.37 × 10⁻¹⁷ A, far smaller. A real connection therefore cannot be assumed non-loading merely because its specified bias current is called small. This is a comparison of nominal scales, not a calculation of the actual connected circuit: bias current depends on operating conditions, voltage can vary, and buffering or compensation changes both the dynamics and the resource boundary.
 
+#### A minimal loading model
+
+To see how an interface can alter the physical system, add an ideal grounded input capacitance C_in ≥ 0 and a constant current sink I_b to the original capacitor node. Let C_T = C+C_in and U = AX, with zero-mean stationary telegraph X. The explicitly assumed linear circuit has
+
+    C_T dV = [(U−V)/R − I_b]dt + √(2θ/R)dW.
+
+Here the current sink and added capacitance are a **hypothetical** readout model; C_in is not a TLV3691 specification. The constant-current model need not remain valid across the actual comparator's input range. If I_b is constant, the shifted state Ṽ = V+RI_b has the same ideal dynamics as an unloaded RC element with capacitance C_T. Thus γ_eff = 1/(RC_T), the thermal variance is θ/C_T, and the previous affine formulas apply to Ṽ using s_eff = A²C_T/θ. An affine decoder with an intercept may remove the known mean shift; a fixed-threshold bit readout generally cannot do so without a corresponding threshold adjustment.
+
+With an ideal zero-mean input voltage source and thermal noise independent of X, its mean delivered work rate in this model is A²(1−q_eff)/R, where q_eff = γ_eff/(γ_eff+r). This is only the **input-source** term. The current sink, its supply, the additional capacitor, comparator activity and any reference or compensation circuit have separate energy boundaries. In particular a prescribed current sink is an active idealization and can exchange signed power; it must not be treated automatically as a passive energy cost.
+
+For an illustrative—not datasheet-derived—choice C_in = C = 1 pF, with R, A, r and T fixed at the earlier η = 0.5 example, γ falls from 1 to 0.5 s⁻¹. The ideal current-target affine score changes from approximately 0.06037 to 0.05159, while the modeled input-source work rate rises from about 0.13733θ/s to 0.18310θ/s. These changes arise before comparator decoding. They are predictions of the stipulated loading circuit, not measurements of the selected part. If the datasheet's nominal 30 pA bias were naively treated as constant through 1 TΩ, RI_b would be 30 V, outside the example's low-voltage operating range; that inconsistency is a reason not to extrapolate the constant-current model, not a prediction that the actual input voltage becomes 30 V.
+
 This example shows why an ideal source-work frontier alone does not determine a practical design ranking. It does not establish which architecture is more efficient after **both** systems' readout and control costs are modeled.
 
 #### A physical scale ambiguity in the ideal RC frontier

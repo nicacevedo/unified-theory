@@ -104,6 +104,8 @@ The mixing bound also applies to a selected delayed target: with the same hypoth
 
 The RC comparison now identifies a scaling ambiguity: changing amplitude, resistance and capacitance together can leave ideal response, normalized accuracy and source work unchanged while changing the readout's absolute voltage scales. Thus an ideal frontier cannot by itself establish physical feasibility or readout cost; absolute component and interface constraints matter.
 
+An illustrative capacitive and constant-current loading model now shows how a readout can alter RC response, variance and input-source work before decoding. Its parameters are hypothetical, and the constant-bias approximation is not valid beyond its operating assumptions; the calculation does not predict a commercial comparator's connected behavior.
+
 For a declared box of absolute component ranges, the comparison now derives the feasible coupling interval and restricted budget optimum. An explicitly hypothetical range excludes a previously considered ideal budget, illustrating dependence on design assumptions rather than establishing a device ranking.
 
 The target-correlation argument now gives a necessary output-switch-rate condition for any adapted stationary fair binary readout driven by the autonomous telegraph process. It is a task-dependent timing constraint, not an energy bound; a physical mechanism is needed to connect switching to work.
