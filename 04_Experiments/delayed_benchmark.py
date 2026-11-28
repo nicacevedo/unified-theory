@@ -73,6 +73,23 @@ def main():
     assert required_work > .10 and required_work < .11
     assert abs((1-eta_min*eta_min*.5)/2-.45) < 1e-12
     print(f"Joint constraint example: minimum eta={eta_min:.9f}, work/theta={required_work:.9f}")
+    scores = {}
+    for gamma in (.2, 2.):
+        q = gamma/(gamma+1)
+        s = .14/(gamma*(1-q))
+        lo, hi = 0., 1.-1e-15
+        for _ in range(80):
+            mid = (lo+hi)/2
+            if mid*math.atanh(mid) < s:
+                lo = mid
+            else:
+                hi = mid
+        eta = (lo+hi)/2
+        scores[gamma] = [(kernel(gamma, 1., h)**2/(q+1/s),
+                          eta*eta*kernel(gamma, 1., h)**2) for h in (0., 3.)]
+        print(f"gamma={gamma:g}, eta={eta:.9f}: RC/M at h=0 {scores[gamma][0]}, h=3 {scores[gamma][1]}")
+    assert all(scores[2.][0][i] > scores[.2][0][i] and
+               scores[.2][1][i] > scores[2.][1][i] for i in (0, 1))
 
 
 if __name__ == "__main__":

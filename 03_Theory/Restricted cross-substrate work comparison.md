@@ -296,6 +296,17 @@ At fixed γ,r and equal work, the common f_h² factor cancels in the ordering fo
 
 Different task horizons can still change the preferred response rate if γ is also optimized; that is a separate design problem. This comparison fixes γ and is not evidence of a general horizon-independent ranking.
 
+### A task-dependent response-rate comparison
+
+To make that distinction concrete, keep the **same** telegraph input with r = 1 s⁻¹, the same ideal work budget W/θ = 0.14 s⁻¹ and the same current-state observation rules, but allow a choice between two response rates. At each rate choose s and η to saturate the respective ideal work budget. The following are normalized capacities; the RC decoder is affine and the binary-memory decoder is optimal for its single bit.
+
+| Response rate | RC, h = 0 | RC, h = 3 s | Memory, h = 0 | Memory, h = 3 s |
+| ---: | ---: | ---: | ---: | ---: |
+| γ = 0.2 s⁻¹ | 0.02047 | 0.03445 | 0.01725 | 0.02903 |
+| γ = 2 s⁻¹ | 0.08187 | 0.00171 | 0.08690 | 0.00181 |
+
+At h = 0 the faster response wins within each substrate; at h = 3 s the slower response wins. The associated matched parameters are s = 0.84 and η ≈ 0.78796 for γ = 0.2, and s = 0.21 and η ≈ 0.44217 for γ = 2. The mechanism is the balance between responsiveness to recent inputs and retention of older ones, with coupling adjusted to the same modeled work budget. This comparison selects only between **two stipulated rates**; it does not locate the global optimum over γ or include full implementation costs. The input generation, decoder access and physical design constraints must still be specified for a real design decision.
+
 For a reproducible numerical check, run `python3 04_Experiments/delayed_benchmark.py`. It checks the response kernel against midpoint integration, the binary memory's current correlation against a four-state stationary master equation in exact rational arithmetic, and the two illustrative ordering reversals. The integration and logarithms use floating point; this checks the formulas, not the physical implementations or all parameter values.
 
 ### What the abstraction results do and do not certify
