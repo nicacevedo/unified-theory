@@ -90,6 +90,24 @@ def main():
                for x in range(3) for y in range(3) if x != y for i in range(3))
     assert abs(actual_activity-activity) < 1e-12
     assert abs(work-learning-V*math.atanh(z)) < 1e-12
+    # Independently evaluate the convex action-mass formulation, including
+    # its nonreversible-signal divergence and a convex-mixture check.
+    def objective(mass):  # rows are signal states; columns are actions
+        columns = len(mass[0])
+        dissipation = sum(prior[x]*Q[x][y]*(
+            (mass[x][i]/prior[x])*math.log((mass[x][i]/prior[x])/(mass[y][i]/prior[y]))
+            - mass[x][i]/prior[x] + mass[y][i]/prior[y])
+            for i in range(columns) for x in range(3) for y in range(3) if x != y)
+        velocity = sum(abs(sum(mass[y][i]*Q[y][x] for y in range(3)))
+                       for i in range(columns) for x in range(3))
+        assert velocity < 2*activity
+        return dissipation + velocity*math.atanh(velocity/(2*activity))
+    mass = [[weights[i]*posteriors[i][x] for i in range(3)] for x in range(3)]
+    swapped = [[row[1], row[0], row[2]] for row in mass]
+    mixture = [[.37*mass[x][i]+.63*swapped[x][i] for i in range(3)] for x in range(3)]
+    assert abs(objective(mass)-work) < 1e-12
+    assert objective(mixture) <= .37*objective(mass)+.63*objective(swapped)+1e-12
+    print('Convex action-mass objective matches constructed work for nonreversible input.')
     inverse_activity = V/(2*math.tanh((work-learning)/V))
     assert abs(inverse_activity-activity) < 1e-12
     merged_weight = weights[0]+weights[1]
