@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Stationary joint Markov model with a one-way driven memory; stdlib only."""
+import math
+import runpy
+from fractions import Fraction as F
+from pathlib import Path
+
+solver = runpy.run_path(str(Path(__file__).with_name("molecular_stationary.py")))["solve"]
+
+
+def main():
+    # State (input sign, sensor bit, memory bit), all indices 0 or 1.
+    states = [(u, p, m) for u in range(2) for p in range(2) for m in range(2)]
+    index = {state: i for i, state in enumerate(states)}
+    q = [[F(0) for _ in states] for _ in states]
+    for i, (u, p, m) in enumerate(states):
+        sensor_rate = F(1) if p else (F(1, 2) if u == 0 else F(3, 2))
+        memory_rate = F(1, 5) if p == m else F(9, 5)
+        jumps = [((1-u, p, m), F(1)), ((u, 1-p, m), sensor_rate),
+                 ((u, p, 1-m), memory_rate)]
+        for state, rate in jumps:
+            q[i][index[state]] += rate
+            q[i][i] -= rate
+    matrix = [[q[j][i] for j in range(8)] for i in range(8)]
+    matrix[-1] = [F(1)] * 8
+    pi = solver(matrix, [F(0)] * 7 + [F(1)])
+    assert min(pi) > 0 and sum(pi) == 1
+    assert all(sum(pi[i] * q[i][j] for i in range(8)) == 0 for j in range(8))
+    joint = [[[F(0) for _ in range(2)] for _ in range(2)] for _ in range(2)]
+    for prob, (u, p, m) in zip(pi, states):
+        joint[p][m][u] += prob
+    both = sum((v[1]-v[0])**2 / sum(v) for row in joint for v in row)
+    sensor = sum((sum(joint[p][m][1]-joint[p][m][0] for m in range(2)))**2
+                 / sum(joint[p][m][u] for m in range(2) for u in range(2))
+                 for p in range(2))
+    mismatch = sum(pi[i] for i, (_, p, m) in enumerate(states) if p != m)
+    switching_work_factor = sum(pi[i] * (F(1) if p else (F(1, 2) if u == 0 else F(3, 2)))
+                                * (1 if p == m else -1)
+                                for i, (u, p, m) in enumerate(states))
+    assert sensor == F(1, 60) and both >= sensor
+    print(f"sensor capacity: {float(sensor):.9f}")
+    print(f"sensor and memory capacity: {float(both):.9f}")
+    print(f"capacity gain: {float(both-sensor):.9f}")
+    print(f"sensor-memory mismatch probability: {float(mismatch):.9f}")
+    print(f"switching work rate / kBT: {float(switching_work_factor) * math.log(9):.9f}")
+    print("All eight-state stationary equations verified exactly.")
+
+
+if __name__ == "__main__":
+    main()
