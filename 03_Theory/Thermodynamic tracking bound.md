@@ -300,6 +300,10 @@ At equality the bit remains optimal. Below the threshold the minimizer is interi
 
 At that same C = 0.0625 and A = 0.4375r, numerical minimization gives gated modeled work b ≈ 0.08466, versus b ≈ 0.13733 for the best direct bit at the same activity. The gated model's reduction is about 38% under this boundary. It uses an active-branch fraction p ≈ 0.17468 and is subject to the stationary preparation or slow-mixing qualifications above; this number is not a measured or complete-device energy saving.
 
+If work is **not** bounded, the activity-only capacity supremum is exactly min(1,2A/r). The upper bound follows from rC ≤ 2A and C ≤ 1. For the lower bound, choose any active fraction p < min(1,2A/r), take γ > r and η² = 1−(r/γ)² in the gated memory. Then η²q = (γ−r)/γ, so its activity is exactly pr/2 < A, while its capacity pη²q² tends to p as γ → ∞. Letting p approach the ceiling proves the result. Rare-gate irreducible approximations with activity slack have the same supremum.
+
+For positive capacity the ceiling is not attained by a finite-rate, finite-work device: finite work gives |m| < 1 almost surely, so E|m| > C, while the divergence bound gives rE|m| ≤ 2A. In the construction the modeled work diverges as the ceiling is approached. This distinguishes a sharp activity-only limit from a complete resource trade-off and does not assign a physical cost to arbitrarily fast rates.
+
 **Negative result.** Under *joint* dissipation and activity budgets, the binary memory is **not** optimal.
 
 - Compare 400 random passive devices of 2–5 states with the best direct-memory design meeting both budgets (b and A), searched over a γ grid.

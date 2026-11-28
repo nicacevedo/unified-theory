@@ -342,6 +342,16 @@ def main():
     assert .08466 < gated_work < .08467 and .13732 < direct_work < .13734
     print(f"at equal C and activity: gated b≈{gated_work:.6f}, bit b≈{direct_work:.6f}")
 
+    previous_score = 0.0
+    for gamma_limit in (10., 100., 1000.):
+        eta_limit = math.sqrt(1-1/gamma_limit**2)
+        active_limit = binary_memory(gamma_limit, eta_limit, r=1.0)
+        assert abs(.5*active_limit['activity']-.25) < 1e-10
+        score = .5*active_limit['C']
+        assert previous_score < score < .5
+        previous_score = score
+    print(f"activity-only gated sequence approaches C=0.5: C≈{previous_score:.6f}")
+
     # Rare passive gates make that mixture irreducible; their stationary
     # limit must agree with the prepared mixture, including gate activity.
     ell = math.atanh(eta)
