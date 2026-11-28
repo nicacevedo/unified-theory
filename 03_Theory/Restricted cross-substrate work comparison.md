@@ -320,6 +320,18 @@ For every fixed h > 0, both scores tend to zero as γ → 0⁺ and have finite p
 
 The conclusion assumes the same ideal work budget and allows arbitrarily large or small γ with no component, switching-rate, observation or control constraints. In particular the memory's mean flip rate can grow without bound as γ grows. It does not establish the optimum for an unrestricted nonlinear RC decoder or for a real device.
 
+#### Adding a finite memory-switching budget
+
+For the binary-memory family, impose in addition J_M ≤ J_max, where J_max > 0 is a bound on the **mean** memory-flip rate. Keep r > 0 and W > 0 fixed. At any fixed γ, increasing η improves the score and decreases J_M, so saturating the modeled work budget remains optimal for both requirements. On that work-saturated curve,
+
+    J_M(γ) = γ[1−qη²]/2,    η atanh(η) = b/q.
+
+This rate increases strictly from zero to infinity as γ runs from 0⁺ to infinity. Consequently there is exactly one finite γ_J with J_M(γ_J) = J_max. For the current target h = 0, where the work-saturated capacity increases strictly with γ, γ_J is the unique optimal response rate within this two-budget ideal family. If J_max = 0 there is no admissible positive γ; if W = 0 all the scores in this family vanish, so the uniqueness statement does not apply.
+
+For the monotonicity check, put t(q) = qη(q)². Implicit differentiation of η atanh(η)=b/q gives 0 < t'(q) < η². Since J_M = rq(1−t)/[2(1−q)], its derivative has the sign of 1−t−q(1−q)t', which is greater than 1−q(2−q)η² > 0. Its limits follow from η → 1 as γ → 0⁺ and η → η∞ < 1 as γ → ∞.
+
+For r = 1 s⁻¹, W/θ = 0.14 s⁻¹ and J_max = 0.2 s⁻¹, solving the equations gives γ_J ≈ 0.45443 s⁻¹, η ≈ 0.61917 and current-target capacity ≈ 0.03743. This replaces the earlier unattained infinite-speed optimum with a finite optimum **only inside the specified ideal memory family**. It does not account for peak switching, controller work beyond the assigned signal term, readout, or physical component limits. The past-target optimum under both budgets is not characterized here.
+
 For a reproducible numerical check, run `python3 04_Experiments/delayed_benchmark.py`. It checks the response kernel against midpoint integration, the binary memory's current correlation against a four-state stationary master equation in exact rational arithmetic, and the two illustrative ordering reversals. The integration and logarithms use floating point; this checks the formulas, not the physical implementations or all parameter values.
 
 ### What the abstraction results do and do not certify

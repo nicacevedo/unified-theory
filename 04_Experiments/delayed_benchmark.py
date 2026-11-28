@@ -91,6 +91,31 @@ def main():
     assert all(scores[2.][0][i] > scores[.2][0][i] and
                scores[.2][1][i] > scores[2.][1][i] for i in (0, 1))
 
+    def memory_at(gamma):
+        q = gamma/(gamma+1.)
+        budget = .14/q
+        lo, hi = 0., 1.-1e-15
+        for _ in range(80):
+            eta = (lo+hi)/2
+            if eta*math.atanh(eta) < budget:
+                lo = eta
+            else:
+                hi = eta
+        eta = (lo+hi)/2
+        return eta, gamma*(1-q*eta*eta)/2, (eta*q)**2
+
+    lo, hi = .2, 2.
+    for _ in range(80):
+        gamma = (lo+hi)/2
+        if memory_at(gamma)[1] < .2:
+            lo = gamma
+        else:
+            hi = gamma
+    gamma = (lo+hi)/2
+    eta, flips, capacity0 = memory_at(gamma)
+    assert abs(flips-.2) < 1e-12
+    print(f"work and flip budgets: gamma={gamma:.9f}, eta={eta:.9f}, capacity={capacity0:.9f}")
+
 
 if __name__ == "__main__":
     main()

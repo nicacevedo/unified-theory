@@ -69,6 +69,8 @@ For one telegraph input and the same ideal-work budget, the cross-substrate comp
 
 Within the idealized family that varies all positive response rates at a fixed modeled work budget, the affine RC and single-bit memory scores have no finite maximizing rate for the current target, but each has at least one finite maximizer for any strictly past target. This existence result does not establish uniqueness and can change under component, switching or control constraints.
 
+Adding a positive mean memory-switching budget produces a unique finite current-target optimum in the stated direct-memory family: its work-saturated switching rate rises strictly with response rate. This is not an optimum over architectures or an accounting of peak rates and full physical costs.
+
 For the current binary target, the comparison now also gives an analytic sufficient condition under which the binary memory's one-bit observation dominates the prescribed zero-threshold RC bit at equal ideal work. It does not order the full analog voltage or establish a complete-device advantage.
 
 In the opposite, unbounded ideal-work limit, the same current-target one-bit model gives a strict advantage to the RC sign. Thus at least one ordering reversal exists by continuity for fixed response and input rates. Neither the location nor uniqueness is established, and the limit omits the physical cost of the actual readout and controller.
