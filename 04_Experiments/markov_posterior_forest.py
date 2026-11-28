@@ -90,6 +90,67 @@ def main():
     print(f'Passive 3-by-3 forest: V={V:.9f}, A={activity:.9f}, work/theta={work:.9f}')
     print('Stationary posterior ensemble and work–activity equality verified numerically.')
 
+    # A separate ensemble with an isolated prior-posterior state; a reversible
+    # bridge makes its joint chain irreducible without changing the ensemble.
+    weights_b = (.25, .25, .5)
+    post_b = (posteriors[0], (1/6, 11/30, 7/15), (1/3, 1/3, 1/3))
+    d_b = [[weights_b[i]*sum(post_b[i][y]*Q[y][x] for y in range(3))
+            for x in range(3)] for i in range(3)]
+    V_b = sum(abs(value) for row in d_b for value in row)
+    A_b = 1.0
+    l_b = -sum(weights_b[i]*sum(
+        sum(post_b[i][y]*Q[y][x] for y in range(3))*math.log(3*post_b[i][x])
+        for x in range(3)) for i in range(3))
+    limit = l_b+V_b*math.atanh(V_b/(2*A_b))
+    gaps = []
+    for delta in (.01, .001):
+        main_activity = A_b-2*delta
+        ratio = V_b/(2*main_activity)
+        rates_b = [[[0.0]*3 for _ in range(3)] for _ in range(3)]
+        energy_b = [[0.0]*3 for _ in range(3)]
+        for x in range(3):
+            current = d_b[0][x]  # state 0 -> state 1, signed
+            traffic = abs(current)/ratio
+            k01 = (traffic+current)/(2*weights_b[0]*post_b[0][x])
+            k10 = (traffic-current)/(2*weights_b[1]*post_b[1][x])
+            rates_b[x][0][1], rates_b[x][1][0] = k01, k10
+            energy_b[x][1] = -math.log(k01/k10)
+        k02 = delta/(weights_b[0]*post_b[0][0])
+        k20 = delta/(weights_b[2]*post_b[2][0])
+        rates_b[0][0][2], rates_b[0][2][0] = k02, k20
+        energy_b[0][2] = -math.log(k02/k20)
+        joint_b = [[0.0]*9 for _ in range(9)]
+        for x in range(3):
+            for i in range(3):
+                for y in range(3):
+                    if y != x:
+                        joint_b[index(x, i)][index(y, i)] = Q[x][y]
+                for j in range(3):
+                    if j != i:
+                        joint_b[index(x, i)][index(x, j)] = rates_b[x][i][j]
+        for k in range(9):
+            joint_b[k][k] = -sum(joint_b[k])
+        reachable, pending = {0}, [0]
+        while pending:
+            i = pending.pop()
+            for j in range(9):
+                if i != j and joint_b[i][j] > 0 and j not in reachable:
+                    reachable.add(j)
+                    pending.append(j)
+        assert len(reachable) == 9
+        pi_b = stationary(joint_b)
+        assert max(abs(pi_b[index(x, i)]-weights_b[i]*post_b[i][x])
+                   for x in range(3) for i in range(3)) < 1e-11
+        A_check = sum(pi_b[index(x, i)]*rates_b[x][i][j]
+                      for x in range(3) for i in range(3) for j in range(3) if i != j)
+        W_check = sum(pi_b[index(x, i)]*Q[x][y]*(energy_b[y][i]-energy_b[x][i])
+                      for x in range(3) for y in range(3) if x != y for i in range(3))
+        assert abs(A_check-A_b) < 1e-11
+        assert abs(W_check-(l_b+V_b*math.atanh(ratio))) < 1e-11
+        gaps.append(W_check-limit)
+    assert 0 < gaps[1] < gaps[0]
+    print(f'Irreducible bridges preserve the ensemble; work gaps={gaps}')
+
 
 if __name__ == '__main__':
     main()
