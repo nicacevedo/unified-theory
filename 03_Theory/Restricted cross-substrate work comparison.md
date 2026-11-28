@@ -390,6 +390,12 @@ This reversal occurs for sufficiently long delays at **every fixed positive work
 
 This lower bound is Θ(1/u), whereas B(u)² is O(1/u²). Consequently a finite threshold u₀(b) exists beyond which that RC design is strictly better than every one-bit direct-memory design. The bound is sufficient and does not locate the crossover or assert uniqueness. It contrasts with the earlier current-target result, where a finite-rate memory beats the whole single-voltage RC family even with nonlinear decoding. The long-delay construction requires γ → 0 and s → ∞ as h increases; bounded components, observation, control and complete physical work can change the conclusion. No claim is made about memory architectures with multiple states, additional observations, or physical devices generally.
 
+The two global comparisons also imply at least one task-horizon crossover. For fixed b > 0, let V_RC(h) and V_M(h) be the supremal capacities over the respective admissible ideal families, using unrestricted decoding of the single observed voltage or memory bit. Every decoder may be clipped to [−1,1] without increasing its squared loss. For two horizons h,h′, the loss of any such decoder changes by at most 4 when X_{t−h} and X_{t−h′} differ, and by zero otherwise. The telegraph process gives
+
+    |V_S(h)−V_S(h′)| ≤ 2[1−e^(−r|h−h′|)],    S ∈ {RC,M}.
+
+The bound is uniform over all admissible designs and decoders, so it persists after taking their suprema. Both value functions are therefore continuous. At h = 0 the memory value is strictly higher; for all sufficiently large h the RC value is strictly higher. The intermediate-value theorem guarantees at least one finite h* > 0 at which V_RC(h*) = V_M(h*). Each design and decoder may be chosen for its known horizon; an unknown-horizon task is different. This does not prove a unique crossover, give its location, or require either supremum to be attained. The same unequal observation alphabets and incomplete ideal-work boundary apply throughout.
+
 ### Optimizing response rate under the ideal work budget
 
 The full positive response-rate family admits a limited analytical conclusion. Fix r > 0, h ≥ 0 and a positive modeled mean work budget W. Set w = W/θ, b = w/r > 0 and q = γ/(γ+r). For each γ > 0, both models maximize their stated scores by using the budget, so
