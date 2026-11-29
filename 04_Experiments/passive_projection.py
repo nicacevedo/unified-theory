@@ -93,7 +93,7 @@ def run(rec, seconds, seed=0):
     th0 = theta_from_rates(fam, KP)
     h = rec["h"]
     if rec["task"] == "cd":
-        obj = cd.make_obj(fam, h, rec["B"], "budget")
+        obj = cd.make_obj(fam, h, rec["B"], "budget", rec.get("A"))
     else:
         obj = rf.objective_factory(fam, h, rf.G(h), rec["bmin"])
     def value(th):
@@ -116,11 +116,13 @@ def run(rec, seconds, seed=0):
         if r2.fun < v:
             th, v = r2.x, r2.fun
     if rec["task"] == "cd":
-        th = cd.polish(fam, th, h, rec["B"])
+        th = cd.polish(fam, th, h, rec["B"], rec.get("A"))
     else:
         th = polish_ret(fam, th, rec)
     val, b = value(th)
     feas = b <= rec["B"] * (1 + 1e-6) if rec["task"] == "cd" else b >= rec["bmin"] * (1 - 1e-6)
+    if rec["task"] == "cd" and rec.get("A"):
+        feas = feas and cd.stats(fam.rates(th), h)["act"] <= rec["A"] * (1 + 1e-6)
     return dict({k: v for k, v in rec.items() if k != "K"}, driven_value=rec["value"],
                 proj_value=v_proj, proj_b=b_proj, passive_value=val, passive_b=b,
                 feasible=bool(feas), hops=hops, K=fam.rates(th).tolist())

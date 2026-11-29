@@ -111,7 +111,7 @@ So I(G; Z_t) ≤ (1 + rh)·b for every statistic G of the input path on the wind
 
 *Retention ratio R (question C).*
 - At (rh, b) = (0.5, 3): certified passive values are R = 0.558478789 (8-state comb) and **0.581239243** (12-state pruned forest, b = 3.0000312). The best driven record is 0.558340.
-- At (1, 3): certified passive R = 0.439145 (10-state chain), against the certified 12-state driven record 0.438898. The earlier 0.4455 was a 16-state ring at b ≈ 2.9996, just under the floor. *A 14/16-state rerun under the exact floor was running when this section was written; its outcome is recorded in a later addendum.*
+- At (1, 3): certified passive R = 0.439145 (10-state chain), against the certified 12-state driven record 0.438898. The earlier 0.4455 was a 16-state ring at b ≈ 2.9996, just under the floor. **Addendum (14/16-state rerun under the exact floor b ≥ 3, 104 tasks).** At (1, 3) a passive 14-state comb reaches a **certified R = 0.460397386**, above every driven run (best 0.4394 at n = 16) and above the earlier 0.4455 that was slightly under the floor. At (0.5, 3) the best driven value at n = 14–16 is 0.5711, below the certified passive 0.581239.
 
 **Residual gaps.**
 - *The largest one.* The largest initial gap was change detection at n = 8, h = 0.5, b ≤ 10: driven 0.563767, against 0.5405 for the best feasible passive device from the first passes.

@@ -87,7 +87,7 @@ def run(rec, seconds, seed=0):
     th0 = fam.theta(K)
     v_pruned, b_pruned = evaluate(fam.rates(th0), rec)
     h = rec["h"]
-    obj = (cd.make_obj(fam, h, rec["B"], "budget") if rec["task"] == "cd"
+    obj = (cd.make_obj(fam, h, rec["B"], "budget", rec.get("A")) if rec["task"] == "cd"
            else rf.objective_factory(fam, h, rf.G(h), rec["bmin"]))
     rng = np.random.default_rng(seed)
     t0 = time.time()
@@ -100,9 +100,11 @@ def run(rec, seconds, seed=0):
                       method="L-BFGS-B", options={"maxiter": 400})
         if r2.fun < v:
             th, v = r2.x, r2.fun
-    th = cd.polish(fam, th, h, rec["B"]) if rec["task"] == "cd" else polish_ret(fam, th, rec)
+    th = cd.polish(fam, th, h, rec["B"], rec.get("A")) if rec["task"] == "cd" else polish_ret(fam, th, rec)
     val, b = evaluate(fam.rates(th), rec)
     feas = b <= rec["B"] * (1 + 1e-6) if rec["task"] == "cd" else b >= rec["bmin"] * (1 - 1e-6)
+    if rec["task"] == "cd" and rec.get("A"):
+        feas = feas and cd.stats(fam.rates(th), h)["act"] <= rec["A"] * (1 + 1e-6)
     # share of the driven device's traffic carried by the dropped (cycle-closing) edges
     tot = drop = 0.0
     for x in range(2):
