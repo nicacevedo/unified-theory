@@ -83,3 +83,5 @@ At rh=1/2 and delta<=0.009 this is <=delta²/[16(1-e^-1)]<8.4375e-6, since 1-e^-
 ## 6. Next proof obligations
 
 Separate referee for new results in §§1,3,4, including the activity/modulation formula and passive rate-only refinement. Read Dechant in full; check exact overlap of posterior/coupling frontiers. Extend physical coupling constraints to general finite-state input energy families; investigate sharp history-task dependence. Preserve complete source, control, preparation, readout and reuse costs as separate open resources. The unrestricted nonlinear retention conjecture is not a prerequisite to these advances.
+
+**Subsequent proof closure:** [Posterior frontier proof closure](Posterior%20frontier%20proof%20closure.md) supplies the boundary proofs, reproduces the inherited I3 witness using independent exact-rational uniformization, and maps K8 to Dechant's primary text §§IV–V. It also derives the fixed-graph specialization. This is author proof closure, not an independent audit upgrade.

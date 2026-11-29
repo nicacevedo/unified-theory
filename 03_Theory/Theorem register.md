@@ -98,6 +98,18 @@ Dechant (2022) is direct prior art for the fixed-activity device entropy term in
 | U3 | Posterior-law completeness for finite one-time decisions, unrestricted quadratic operator, symmetry restrictions and autonomous future-only decision reduction. | [Unified computational theory](Unified%20computational%20theory.md) §3 | Standard decision/projection identities and restricted corollaries; no novelty claim |
 | U4 | Labeled independent mixtures convexify expected resource/risk vectors, not physical composition; fallback mixing removes expected-budget slack with quantified loss penalty under stated assumptions. | unified theory §§4–5 | Proved; established convexity plus scoped deduction; separate referee pending |
 
+## Simultaneous-task architecture refinement (29 November 2026)
+
+| ID | Result | Where | Status |
+| --- | --- | --- | --- |
+| S1 | Exact J posterior-orbit work/activity variational frontier for three simultaneous sign-character tasks, finite-value attainment with <=5 orbit types (<=20 states), dual certificate template. | [Simultaneous tasks and architectural optimality](Simultaneous%20tasks%20and%20architectural%20optimality.md) §2 | Proved from K8; separate referee pending |
+| S2 | Exact factorized-local and local/parity-specialist portfolio moment frontiers, <=5 atom types; exact work-only local sufficiency for d12<=d1*d2. | simultaneous tasks §3 | Proved; separate referee pending |
+| S3 | For d=(1/4,1/4,1/4), a finite irreducible passive four-state joint device at A/r=20, w=0.5 ln 5+atanh(1/40), beats every local/parity-specialist prepared portfolio (w>=0.85 even without activity cap). | simultaneous tasks §4 | Proved by analytic rational certificate; generator checked; separate referee pending |
+| S4 | Exact finite-rate three-bit concurrent-hybrid evaluation via character recursion; no global hybrid optimum claimed. | simultaneous tasks §5 | Proved; 41 full-generator checks; separate referee pending |
+| S5 | Fixed-input graph transport posterior frontier W/theta=ell+2J_G atanh(J_G/A); conservative attainment, subject to free energy/rates. | [Proof closure](Posterior%20frontier%20proof%20closure.md) §5 | Specialization of Dechant 2022; proof supplied; no novelty claim |
+
+Proof closure §§1–4 supplies K8/I1 compatibility, compression, finite-action and rate-cap details, I2 threshold boundary proof, independent exact-rational I3 witness enclosure, and U1 extension to simultaneous forward/reverse lumpability. The contributor authored the earlier refinements; this does not upgrade them to independently audited. The [independent local review](../05_Research_Journal/Independent%20review%20of%20Track%20I%20and%20II%202026-11-29.md) remains the separate reviewer record. S3 applies only to specialist portfolios, not arbitrary concurrent hybrids or communicating devices.
+
 ## Rules for this register
 
 - An entry is not upgraded to "audited" by its own author.
