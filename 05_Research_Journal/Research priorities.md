@@ -89,3 +89,29 @@ The retention conjecture is a focused Track I problem, not the centre of the pro
 - [x] Separate the universal bound, sharpness and passive optimality: questions A, B and C.
 - [ ] Targeted counterexample searches (falsification agent running).
 - [x] Extract implications for the unified theory: the synthesis note, plus the new multi-horizon module.
+
+## 6. Status when paused (29 November 2026, at the user's request)
+
+All work is committed. Background agents were stopped.
+
+**Done since the external review:**
+- Module split and theorem register.
+- Independent audit of the joint work–activity frontier: no errors, eight wording fixes.
+- Codex audit and correction of the driven weak-coupling proof.
+- Questions A, B and C separated.
+- Multi-horizon capability module, audited by Codex.
+- Theoretical synthesis note.
+- Seven literature notes; Mancini et al. (2015) credited for the single-bit retention ratio.
+- Conjecture A proved for every two-state device with equal relaxation rates.
+
+**Interrupted: targeted falsification of conjecture A.**
+- The agent was stopped before writing `04_Experiments/retention_falsification.py` or verifying candidates at high precision. Its partial results are only in session scratch files, which may not persist.
+- 166 recorded optimizations covered complete graphs with 4–8 states, rings with 3–8 states and driven clock-type designs, all passive and driven, mostly at rh = 0.5 and b ≥ 0.3.
+- None exceeded the bound. The largest ratio was J_h/(4G(rh)b) ≈ 0.93, for a passive 8-state ring. The largest values found were F(C_h)/b ≈ 0.72 and (J_h/4)/b ≈ 0.73.
+- These are unverified floating-point values.
+- Untested: directional delay lines, metastable and rare-state designs, singular families, and long delays at higher work.
+
+**Next decisions on resumption:**
+1. Rerun the falsification with a reproducible script and high-precision checks of the best candidates.
+2. Time-box the unequal-rate two-state case as the next proof target.
+3. Extend the multi-horizon question to activity budgets, or return to the cross-substrate implementation comparison (Track II).
