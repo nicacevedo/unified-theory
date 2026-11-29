@@ -7,6 +7,7 @@ This question extends the single-target results to the capability-profile view s
 **Status:**
 - The weak-coupling statements are elementary consequences of the audited [linear-response proposition](Weak-coupling%20retention.md).
 - The finite-coupling results are numerical, apart from one analytic separation.
+- Audit: Codex refereed this module on 28 November (late). It verified the operator formula, the product-bit converse and the analytic separation, and corrected the driven case (inequality only), the optimization statements and the headline ratio (1.515, not 1.53). The corrections are applied.
 - Nothing here is claimed as novel. Multi-timescale memory is a familiar idea in synaptic-memory theory (compare the memory-frontier work of Lahiri and Ganguli recorded in the [conjecture module](Nonlinear%20retention%20conjecture.md#prior-work-on-past-information-and-retention-frontiers)). A targeted prior-art check of this specific work-budget statement has not been done.
 
 ## Setting
@@ -23,28 +24,34 @@ The model, work accounting and notation are those of the [tracking-bound note](T
 
     lim_{ε→0} M/b = Σ_k w_k φ(λ_k)φ(λ_k)ᵀ,      w_k = c_k²q(λ_k) / Σ_l c_l²q(λ_l).
 
-In particular, the limiting profile per unit work is Σ_k w_k g(λ_k), a point in the convex hull of the single-mode curve {g(λ)}. Conversely, every finite convex combination is attained to leading order by a product of independent direct bits at rates λ_k, or by a prepared mixture of single bits. The same holds for driven devices with an equilibrium base, by the [driven extension](Weak-coupling%20retention.md), because driving only adds dissipation.
+In particular, the limiting profile per unit work is Σ_k w_k g(λ_k), a point in the convex hull of the single-mode curve {g(λ)}. Conversely, every finite convex combination is attained to leading order by a product of direct bits at rates λ_k, with η_i = tanh(εc_i/θ). The bits share the input, so they are not independent after averaging over input histories, but their modes are orthogonal. If reducible devices are admitted, a prepared mixture of single bits also attains it. Degenerate eigenvalues cause no difficulty: only the squared projection of the coupling onto each eigenspace matters.
+
+For driven devices with an equilibrium base, the [driven extension](Weak-coupling%20retention.md) gives only an inequality. The limiting operator per unit *total* work is t·Σ_k w_k φφᵀ with 0 ≤ t ≤ 1, because driving adds dissipation without changing the response. Driven devices therefore lie in the convex hull of the single-mode operators together with the origin, and never outside it.
 
 *Proof.* In the proposition's step 2, the first-order device law is p₀[1 + (ε/θ)Σ_k c_k v_k Y^{(k)}_t]. The leading posterior mean of Y is therefore (ε/θ)Σ_k c_k v_k(z)·Σ_j a_j f_{h_j}(λ_k). Orthonormality of the v_k gives aᵀMa = (ε/θ)² Σ_k c_k² (a·f(λ_k))², and b = (ε/θ)² Σ_k c_k² q(λ_k). Dividing gives the formula.
 
 For a product of independent bits with energy −θΣ_i atanh(η_i)s_i x, the uncoupled eigenfunctions include each s_i, with eigenvalue −γ_i, and c_i ∝ atanh η_i. Any nonnegative weights can therefore be realized. For a prepared mixture, C_h, M and b are all branch-weighted averages. ∎
 
 **Consequences.**
-1. *Linear objectives favor one compromise timescale.* For any nonnegative weighted sum Σ μ_j C_{h_j}, and more generally any linear functional of M, the best value per unit work is attained by a single mode: max_λ μ·g(λ). A maximum of a linear function over a convex hull lies at an extreme point. At weak coupling, combining mechanisms never helps a fixed weighted average of tasks. The case n = 1 is the retention factor G(rh).
-2. *Simultaneous requirements can need several timescales.* For requirements C_{h_j} ≥ α_j b, the least work is a linear program over mode weights, and an optimal design needs at most n distinct rates (Carathéodory). A single mode is strictly worse whenever the requirement points outside the region dominated by the single-mode curve. This happens when the Pareto part of that curve is not concave. In grid computations (`python3 04_Experiments/multi_horizon_check.py` and scratch scripts) the largest single-mode-to-combination work ratios found were:
+1. *Linear objectives favor one compromise timescale.* For a nonnegative weighted sum Σ μ_j C_{h_j}, the best value per unit work over all combinations equals the single-mode value sup_λ μ·g(λ). For a general linear functional L of M it is sup_λ L(φ(λ)φ(λ)ᵀ). A linear function has the same supremum over a convex hull as over the generating curve. The supremum is attained at a finite rate when the maximizer is interior; it is only approached as λ → ∞ when the objective puts enough weight on the present target. At weak coupling, combining mechanisms never helps a fixed weighted average of tasks. The case n = 1 is the retention factor G(rh).
+2. *Simultaneous requirements can need several timescales.* Fix absolute demands C_{h_j} ≥ d_j. At leading order, the least work is the linear program
+
+       minimize Σ_i B_i  subject to  Σ_i B_i g_j(λ_i) ≥ d_j,  B_i ≥ 0,
+
+   where B_i is the work assigned to mode i. At an attained optimum at most n modes are needed (a supporting-face argument; plain Carathéodory gives n+1). With infinite-rate limits the optimum may be only an infimum. For n = 2, let D be the downward closure of the single-mode curve and H the downward closure of its convex hull. Some demand direction gives a strict advantage to combinations if and only if H extends beyond D, that is, if the upper Pareto frontier lies strictly below its concave envelope somewhere. For a particular demand, compare the radial intersections of its direction with D and with H. (Corrected after a Codex audit, 28 November late.) In grid computations (`python3 04_Experiments/multi_horizon_check.py` and scratch scripts) the largest single-mode-to-combination work ratios found were:
 
    | horizons rh | largest work ratio, single mode / best combination | example optimal combination |
    | --- | ---: | --- |
    | 0, 1 | 1.05 | 68% fast mode, 32% mode at λ ≈ 1.5r |
-   | 0, 3 | 1.53 | 75% very fast mode (λ → ∞), 25% slow mode at λ ≈ 0.26r |
+   | 0, 3 | 1.515 (refined) | about 80% of the work on the infinite-rate limit, the rest on a slow mode at λ ≈ 0.26r |
    | 0, 0.5, 2 | 1.24 | coarse 41-point grid |
    | 0, 1, 3 | 1.47 | coarse 41-point grid |
    | 0.3, 1, 3 | 1.14 | coarse 41-point grid |
    | 1, 3 and 0.3, 2 | none found | the Pareto part of the curve was numerically concave |
 
-   The ratios are maxima over requirement directions. They are floating-point grid values, not certified optima. The 1.53 entry uses fast rates up to 3×10³r; the supremum is approached as λ → ∞.
+   The ratios are maxima over requirement directions. They are floating-point grid values, not certified optima. A coarse single-mode grid slightly *overestimates* single-mode work and so inflates the ratio: our 281-point grid gave 1.53 for (0, 3). An independent Codex computation (100,001 points in q, concave hull, radial intersections) gave 1.51485, at demand ratio d₃/d₀ ≈ 0.0694. The three-horizon entries use coarse grids and may be similarly inflated.
 3. *Future targets add nothing.* C_future(u) = e^{−2ru}C₀ holds device by device ([corollary](Thermodynamic%20tracking%20bound.md#corollaries)), so present-and-future requirements reduce to tracking.
-4. *Mixtures and integrated devices coincide at weak coupling.* Both realize the same convex hull. The [gated-memory frontier](Tracking%20and%20activity%20frontiers.md#exact-joint-estimationclassification-region) is the same convexification principle along a different resource axis: time-sharing between a direct bit and an idle state.
+4. *Mixtures and integrated devices coincide at weak coupling.* Both realize the same convex hull, with mixtures admissible only if reducible devices are allowed. The [gated-memory frontier](Tracking%20and%20activity%20frontiers.md#exact-joint-estimationclassification-region) is the same convexification principle along a different resource axis: time-sharing between a direct bit and an idle state.
 
 ## Finite coupling: the advantage grows
 
@@ -62,11 +69,11 @@ The two-bit designs came from scratch hill-climbing and are not certified optima
 
 ## What this adds to the unified theory
 
-- **Computational equivalence.** For one-time current-target decisions, every device is equivalent to prepared passive branches ([decision equivalence](Tracking%20and%20activity%20frontiers.md#signed-posterior-laws-and-one-time-decision-equivalence)). Here, at weak coupling, every device is equivalent, per unit work, to a convex combination of single relaxation modes.
+- **Computational equivalence.** For one-time current-target decisions, every device is equivalent to prepared passive branches ([decision equivalence](Tracking%20and%20activity%20frontiers.md#signed-posterior-laws-and-one-time-decision-equivalence)). Here the statement is narrower. For each fixed passive device at leading order in the coupling, the linear-target explained-variance operator per unit work equals that of a convex combination of single relaxation modes; for equilibrium-base driven devices it is at most that. This is not a general computational equivalence.
 - **Specialization versus combination.** The answer depends on the *form of the task specification*, not only on the tasks:
   - a fixed weighted average of horizons favors one compromise timescale;
-  - simultaneous requirements favor combined timescales;
-  - beyond weak coupling the combination's advantage grows and can become qualitative.
+  - simultaneous requirements *can* favor combined timescales, depending on the demand direction;
+  - in the finite-coupling comparisons with single direct bits, the advantage grew with work and became qualitative. No general monotonic law is claimed.
 - **Convexification as a common principle.** Time-sharing with a quiet state (activity), mixing relaxation modes (multiple horizons) and prepared branch mixtures (one-time decisions) all generate convex hulls of simple mechanisms. Where the specification is linear, extreme points, which are simple mechanisms, suffice. Where it is a set of constraints, interior combinations can be required.
 
 ## Limitations and open questions

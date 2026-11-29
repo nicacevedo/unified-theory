@@ -5,7 +5,8 @@ Checks the claims in 03_Theory/Multi-horizon capability.md (r = theta = 1):
 1. Weak coupling. Per unit work, the achievable (C_0, C_h) of passive devices is
    the convex hull of the single-mode curve g(gamma) = (q, f_h^2/q). For h = 3,
    the requirement direction (0.996, 0.087) needs about 1.53 times more work
-   from the best single mode than from a two-mode combination.
+   from the best single mode on this grid than from a two-mode combination
+   (a finer independent computation gives a maximum of about 1.515).
 2. Finite coupling. Exact two-bit devices (a fast and a slow direct bit
    observing the same telegraph signal) meet requirements C_0 >= 0.80 b0 and
    C_3 >= 0.0702 b0 with much less work than the best single direct bit; and

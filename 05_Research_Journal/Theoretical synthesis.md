@@ -24,7 +24,7 @@ where L_τ is the task loss, W the modeled work, A the activity and R any furthe
 ## Four principles, each with its proved instance and its limit
 
 1. **Computational equivalence.**
-   - *Instance.* For one-time decisions about the current state of a fixed Markov signal, every finite device is equivalent to prepared passive two-state branches at no more modeled work and the same activity. At weak coupling, every device is equivalent per unit work to a convex combination of single relaxation modes.
+   - *Instance.* For one-time decisions about the current state of a fixed Markov signal, every finite device is equivalent to prepared passive two-state branches at no more modeled work and the same activity. At weak coupling, each fixed passive device has the same linear-target explained-variance operator per unit work as a convex combination of single relaxation modes; equilibrium-base driven devices do no better.
    - *Limit.* The equivalence is one-time and decision-specific. It fails for temporal tasks: two devices with identical one-time laws and mean resources can differ on a past target. It also assumes free branch preparation and readout, and ignores implementation costs.
 
 2. **Convexification creates heterogeneous optima.**
