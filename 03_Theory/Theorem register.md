@@ -1,0 +1,57 @@
+# Theorem register: thermodynamic tracking and retention module
+
+**Purpose.** This register gives one line per result, so that any result can be checked without reading the full notes. Each line states the result, its location, its status and who has checked it.
+
+The model and notation are frozen in the [tracking-bound note](Thermodynamic%20tracking%20bound.md#model-class): an autonomous symmetric telegraph signal at rate r; a finite-state bipartite device with local detailed balance and one bath; b = W_tot/(rθ); A is the total device jump rate.
+
+Created 28 November 2026 (late) during consolidation; it is updated as audits finish.
+
+**Status labels.**
+- *Established*: a standard known result, cited.
+- *Proved*: a full argument appears in the repository.
+- *Proved, audited*: the argument has also been reconstructed or refereed by an agent other than its author.
+- *Leading order*: proved only as ε → 0 for each fixed device.
+- *Conjecture*, *Refuted* and *Numerical*: as named.
+
+No result is claimed as novel. Several are elementary consequences of known stochastic thermodynamics.
+
+## Current-target tracking
+
+| ID | Result | Where | Status | Checked by |
+| --- | --- | --- | --- | --- |
+| T1 | W_tot/θ = Q̇/θ ≥ l_Z = rE[m atanh m] ≥ rF(C), so C ≤ F⁻¹(b). Equality only at b = C = 0. The bound is a supremum, approached as γ → ∞ by a direct bit. | [hub](Thermodynamic%20tracking%20bound.md#theorem-current-target) | First step established (Horowitz–Esposito 2014; Barato–Hartich–Seifert 2014); rest proved, audited | Codex referee pass |
+| T2 | Exact decomposition b = F(C) + Jensen gap + σ_Z/r. | hub | Proved (identity) | — |
+| T3 | Future targets: C_future(u) = e^{−2ru}C, device by device, so the frontier is e^{−2ru}F⁻¹(b). | hub, corollaries | Proved | Codex referee pass |
+| T4 | RC element: E[m atanh m] ≤ 2bq/(1+q) < b. | [restricted comparison](Restricted%20cross-substrate%20work%20comparison.md) | Proved | Codex (author); not separately audited |
+
+## Activity and joint work–activity frontiers
+
+| ID | Result | Where | Status | Checked by |
+| --- | --- | --- | --- | --- |
+| K1 | Kinetic bound rC ≤ Σ J\|Δm\| ≤ 2A (no thermodynamics). | [frontiers](Tracking%20and%20activity%20frontiers.md) | Proved | — |
+| K2 | Joint bound b ≥ inf_v v[atanh(C/v) + atanh(rv/(2A))]. | frontiers | Proved; audit in progress | Codex (author); Claude subagent auditing |
+| K3 | Attainment by a prepared gated memory (reducible). Interior points are not attainable by finite-rate irreducible devices, only approached by rare-gate families with mixing time Ω(1/δ). | frontiers | Proved; audit in progress | as K2 |
+| K4 | Activity-only ceiling sup C = min(1, 2A/r); not attained at finite work. | frontiers | Proved; audit in progress | as K2 |
+| K5 | The direct bit is work-optimal iff A ≥ A_crit(C) ∼ 3r/(2C). | frontiers | Proved; audit in progress | as K2 |
+| K6 | Classification: b ≥ v[atanh v + atanh(rv/(2A))], attained by one direct bit. | frontiers | Proved; audit in progress | as K2 |
+| K7 | One-time decision equivalence: any finite posterior law is realized by prepared passive two-state branches at no more work and the same activity. | frontiers | Proved; audit in progress | as K2 |
+| K8 | Extensions to asymmetric and general finite Markov signals, convex finite-action benchmark, rate caps, state-count compressions, closed-form d-state frontier. | frontiers | Proved by the author; not audited | Codex (author) |
+| K9 | Sentinel: C = A/r (singular ideal limit); superseded as an optimum by K4. | [activity note](Activity-limited%20tracking.md) | Proved; suboptimal | — |
+
+## Retention (past targets)
+
+| ID | Result | Where | Status | Checked by |
+| --- | --- | --- | --- | --- |
+| R1 | Passive devices, weak coupling: lim C_h/b ≤ G(rh), attained by a single mode at γ*(h). | [weak coupling](Weak-coupling%20retention.md) | Leading order, audited | Codex (leading coefficients) |
+| R2 | Driven devices with an equilibrium base, weak coupling: same bound for total work. Driven cost = passive cost + cycle cost + baseline cost. | weak coupling | Leading order, audited after correction; pointwise, uniformity open | Claude (author); Codex audit found and fixed an error in the dissipation step |
+| R3 | Strong conjecture C_h ≤ G(rh)F⁻¹(b). | [conjecture](Nonlinear%20retention%20conjecture.md) | Refuted (analytic clipping argument) | Codex and Claude |
+| R4 | Question B: C_h ≤ F⁻¹(b). | conjecture | Conjecture; proved for the single bit and the RC element | — |
+| R5 | Question A: J_h/4 ≤ G(rh)·b. | conjecture | Conjecture; proved at h = 0, b = 0, weak coupling and for the single bit; numerical searches | targeted falsification in progress |
+| R6 | Question C: passive optimality at finite coupling. | conjecture | Open; not implied by A | — |
+| R7 | m_h′(0⁺) = rm₀, hence C_h′(0⁺) = 2rC₀. | conjecture | Proved | Codex (derived), Claude (written proof, finite-difference check) |
+
+## Rules for this register
+
+- An entry is not upgraded to "audited" by its own author.
+- If an assumption changes in a module, every entry that depends on it is downgraded until rechecked.
+- Numerical results are labelled *Numerical* and never count as proofs.

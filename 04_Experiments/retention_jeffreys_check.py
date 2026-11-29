@@ -5,8 +5,7 @@
 where J_h is the Jeffreys divergence between P(Z_t | X_{t-h} = +1) and
 P(Z_t | X_{t-h} = -1), b is the total device work rate divided by r*theta,
 and G(u) = sup_gamma f_u(gamma)^2 / q(gamma) is the linear-response
-retention factor. See "Thermodynamic tracking bound.md", section
-"Past targets". Standard library only; theta = 1 and r = 1.
+retention factor. See "03_Theory/Nonlinear retention conjecture.md". Standard library only; theta = 1 and r = 1.
 
 These are floating-point random-sample checks, not proofs or certified
 bounds. Adversarial hill-climbing (scratch scripts) is reported in the note.
