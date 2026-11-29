@@ -29,12 +29,12 @@ No result is claimed as novel. Several are elementary consequences of known stoc
 | ID | Result | Where | Status | Checked by |
 | --- | --- | --- | --- | --- |
 | K1 | Kinetic bound rC ≤ Σ J\|Δm\| ≤ 2A (no thermodynamics). | [frontiers](Tracking%20and%20activity%20frontiers.md) | Proved | — |
-| K2 | Joint bound b ≥ inf_v v[atanh(C/v) + atanh(rv/(2A))]. | frontiers | Proved; audit in progress | Codex (author); Claude subagent auditing |
-| K3 | Attainment by a prepared gated memory (reducible). Interior points are not attainable by finite-rate irreducible devices, only approached by rare-gate families with mixing time Ω(1/δ). | frontiers | Proved; audit in progress | as K2 |
-| K4 | Activity-only ceiling sup C = min(1, 2A/r); not attained at finite work. | frontiers | Proved; audit in progress | as K2 |
-| K5 | The direct bit is work-optimal iff A ≥ A_crit(C) ∼ 3r/(2C). | frontiers | Proved; audit in progress | as K2 |
-| K6 | Classification: b ≥ v[atanh v + atanh(rv/(2A))], attained by one direct bit. | frontiers | Proved; audit in progress | as K2 |
-| K7 | One-time decision equivalence: any finite posterior law is realized by prepared passive two-state branches at no more work and the same activity. | frontiers | Proved; audit in progress | as K2 |
+| K2 | Joint bound b ≥ inf_v v[atanh(C/v) + atanh(rv/(2A))]. | frontiers | Proved, audited | Codex (author); independent Claude referee (no errors; wording fixed) |
+| K3 | Attainment by a prepared gated memory (reducible). Interior points (all small-C points at fixed A) are not attainable by finite-rate irreducible devices, only approached by rare-gate families with mixing time Ω(1/δ); whether every near-frontier irreducible device mixes slowly is open. The gated frontier is the time-sharing convexification of the direct-bit frontier. | frontiers | Proved, audited | as K2 |
+| K4 | Activity-only ceiling sup C = min(1, 2A/r); not attained at finite work. | frontiers | Proved, audited | as K2 |
+| K5 | The direct bit is work-optimal iff A ≥ A_crit(C) ∼ 3r/(2C). | frontiers | Proved, audited | as K2 |
+| K6 | Classification: b ≥ v[atanh v + atanh(rv/(2A))], attained by one direct bit. | frontiers | Proved, audited | as K2 |
+| K7 | One-time decision equivalence: any finite posterior law is realized by prepared passive two-state branches at no more work and the same activity. | frontiers | Proved, audited | as K2 |
 | K8 | Extensions to asymmetric and general finite Markov signals, convex finite-action benchmark, rate caps, state-count compressions, closed-form d-state frontier. | frontiers | Proved by the author; not audited | Codex (author) |
 | K9 | Sentinel: C = A/r (singular ideal limit); superseded as an optimum by K4. | [activity note](Activity-limited%20tracking.md) | Proved; suboptimal | — |
 

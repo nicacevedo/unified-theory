@@ -4,17 +4,23 @@
 
 *Consolidation note, 28 November 2026 (late).* This material was moved verbatim from the [tracking-bound note](Thermodynamic%20tracking%20bound.md), apart from heading levels and cross-file links, so that each module has one scope. The model, notation and accounting boundary are those of that note's [model class](Thermodynamic%20tracking%20bound.md#model-class). Status labels for every result are collected in the [theorem register](Theorem%20register.md).
 
+*Audit, 28 November 2026 (late).* An independent Claude referee reconstructed the joint work–activity bound, gated-memory attainment, activity-only ceiling, irreducible nonattainment, the A_crit threshold, the classification frontier and the signed-posterior transport construction. It worked from the model class before reading these proofs, then compared line by line.
+- It found **no mathematical error**.
+- It reproduced every quoted number, and found no violation of the joint bound in 3,889 random irreducible devices with 2–5 states, half of them driven.
+- It requested eight scope and wording corrections, which are applied below: the reducible-versus-irreducible status of small-C points, the activity definition, budget form, time-sharing interpretation, finite-rate (not finite-work) nonattainment, the family-specific mixing bound, the stale sentinel claim, and the non-bipartite B_t = X_t limit.
+- The extensions to asymmetric and general Markov signals, the finite-action convex benchmark and the rate caps were **not** audited.
+
 ## An activity constraint is different
 
 Finite-rate devices motivate a second, kinetic resource. Let A be a jump device's mean total jump rate. Write ΔJ for the stationary jump fluxes and Δm for the change in posterior mean across each jump. The signal is exogenous and Markov, so E[X_t | past at t−H] = e^{−rH}X_{t−H}, and
 
     C(1 − e^{−rH}) = E[X_t (m(Z_t) − m(Z_{t−H}))] ≤ H Σ_jumps J·|Δm| ≤ 2AH.
 
-Letting H → 0⁺ gives **rC ≤ Σ J|Δm| ≤ 2A**. This holds for any stationary jump device driven by the autonomous telegraph, with no thermodynamic assumption. It extends the repository's [binary-readout switching bound](Restricted%20cross-substrate%20work%20comparison.md#stronger-bound-using-stationarity) to multi-state devices and to the posterior itself. It is tight for the idealized B_t = X_t, where C = 1 and A = r/2. It gives nothing for diffusions, whose jump activity is unbounded. Activity limits therefore separate jump-like from diffusive substrates in a way that dissipation limits do not.
+Letting H → 0⁺ gives **rC ≤ Σ J|Δm| ≤ 2A**. This holds for any stationary jump device driven by the autonomous telegraph, with no thermodynamic assumption. It extends the repository's [binary-readout switching bound](Restricted%20cross-substrate%20work%20comparison.md#stronger-bound-using-stationarity) to multi-state devices and to the posterior itself. It is tight for the idealized B_t = X_t, where C = 1 and A = r/2. That limit lies outside the bipartite class, because device and signal jump together. It gives nothing for diffusions, whose jump activity is unbounded. Activity limits therefore separate jump-like from diffusive substrates in a way that dissipation limits do not.
 
 ### A joint work–activity capacity bound
 
-Under the finite-state, one-bath bipartite assumptions of the [tracking theorem](Thermodynamic%20tracking%20bound.md#theorem-current-target), the two resources also constrain capacity **jointly**. Let A > 0 count all actual resolved device-transition channels, including hidden ones; write v = E|m(Z)| and C = E[m(Z)²]. For finite b = W_tot/(rθ),
+Under the finite-state, one-bath bipartite assumptions of the [tracking theorem](Thermodynamic%20tracking%20bound.md#theorem-current-target), the two resources also constrain capacity **jointly**. Let A > 0 be the stationary total jump rate, summed over every resolved device-transition channel (hidden ones included) and over both directions; write v = E|m(Z)| and C = E[m(Z)²]. For finite b = W_tot/(rθ),
 
     b ≥ E[F(m²)] + v atanh(rv/(2A))
       ≥ F(C) + C atanh(rC/(2A)).
@@ -58,13 +64,15 @@ The posterior means are 0 in the quiet branch and ±a in the active branch. Cons
 
     b = v atanh(η) = v[atanh(a)+atanh(z)].
 
-This is exactly the objective in the confidence optimization. Choosing its minimizer therefore attains the minimum work at the declared capacity and activity; with an activity **budget**, the objective decreases as A increases, so using the full budget is optimal within this mathematical class. The C^(3/2) expression above is consequently the leading small-capacity expansion of an achieved class frontier, not merely of a relaxation.
+This is exactly the objective in the confidence optimization. Choosing its minimizer therefore attains the minimum work at the declared capacity and activity; with an activity **budget**, the objective decreases as A increases, so using the full budget is optimal within this mathematical class. The C^(3/2) expression above is consequently the leading small-capacity expansion of a frontier attained by reducible prepared mixtures, not merely of a relaxation. At fixed A and small C the regime is A < A_crit(C), so over irreducible devices this frontier is a supremum, not attained (see below).
 
 The construction is deliberately nonergodic: its branch occupancy is a prepared stationary mixture and the quiet and active branches never communicate. It assumes free preparation, branch identification and decoding, and excludes source generation, control, hidden hardware and physical switching costs. For r = 1, A = 0.4375 and b ≈ 0.13733, the numerical optimum has C ≈ 0.09464, p ≈ 0.22654, γ ≈ 7.35117 and η ≈ 0.73426; these values are illustrative, not certified decimal enclosures.
 
+**Interpretation: the gated frontier is time-sharing (audit, 28 November late).** The quantities C, b and A of a reducible device are ensemble averages over its prepared branches. In each realization the device is either idle or a direct bit with activity A/p and work b/p. Indeed p·B_bit(a, A/p) = v[atanh a + atanh(rv/(2A))], so the gated frontier is exactly the convexification of the direct-bit frontier with the zero device. Long-time averages along a single realization therefore differ from these ensemble values. The irreducible rare-gate device behaves the same way over windows much shorter than 1/δ. The branch label is part of Z and independent of X, so it is not hidden information about the signal. It is, however, an uncosted design-and-preparation resource and a three-way readout.
+
 #### Exact joint estimation–classification region
 
-The same calculation characterizes both losses simultaneously. For finite work budget b ≥ 0 and resolved-activity budget A > 0, define C = E[m²] and v = E|m|. In the stated finite-state class, allowing reducible stationary devices, the achievable pairs consist exactly of (0,0) and the points satisfying
+The same calculation characterizes both losses simultaneously. For finite work budget b ≥ 0 and resolved-activity budget A > 0, define C = E[m²] and v = E|m|. In the stated finite-state class, allowing reducible stationary devices with free preparation, and reading the budgets as W_tot ≤ bθr and activity ≤ A, the achievable pairs consist exactly of (0,0) and the points satisfying
 
     C > 0,    C < v ≤ √C,    rv < 2A,
     v[atanh(C/v)+atanh(rv/(2A))] ≤ b.
@@ -438,7 +446,7 @@ The slow mixing has a quantitative lower bound. Start the device in its quiet st
 
     T ≥ −log(1−p_δ+ε)/(δu).
 
-For a fixed interior mixture p_δ → p > 0, choosing ε = p/4 gives an Ω(1/δ) worst-initial-state mixing-time lower bound. This establishes a time cost for this frontier-approaching family, not an initialization-energy or measurement-cost lower bound, and it does not rule out other devices with different finite-time behavior.
+For a fixed interior mixture p_δ → p > 0, choosing ε = p/4 gives an Ω(1/δ) worst-initial-state mixing-time lower bound. This establishes a time cost for this frontier-approaching family only. Whether *every* irreducible device near an interior frontier point must mix slowly is open; a conductance argument is plausible but has not been carried out. It is not an initialization-energy or measurement-cost lower bound, and it does not rule out other devices with different finite-time behavior.
 
 The equality conditions determine when the frontier is attained. If its unique minimizing v is the included endpoint √C, the ordinary passive bit above attains it with finite rates. If the minimizer has v < √C, **no finite-rate irreducible device in the stated class can attain it**, although irreducible devices approach it. Equality in the tilted Jensen step would require |m| to be either 0 or a fixed positive value, with both occurring. At a quiet state m = 0, the signal-flip divergence vanishes. Equality in the divergence triangle inequality then forces every resolved device current incident to that state to vanish. Irreducibility nevertheless requires a positive-traffic device edge connecting the quiet and informative sets. Positive capacity also requires a nonzero-current edge. The entropy–traffic Jensen inequality is then strict because x atanh(x) is strictly convex and the normalized currents are not all equal. This contradicts equality. The argument covers resolved reversible channels and allowed external driving; it does not assign a cost to slow mixing.
 
@@ -464,7 +472,7 @@ At that same C = 0.0625 and A = 0.4375r, numerical minimization gives gated mode
 
 If work is **not** bounded, the activity-only capacity supremum is exactly min(1,2A/r). The upper bound follows from rC ≤ 2A and C ≤ 1. For the lower bound, choose any active fraction p < min(1,2A/r), take γ > r and η² = 1−(r/γ)² in the gated memory. Then η²q = (γ−r)/γ, so its activity is exactly pr/2 < A, while its capacity pη²q² tends to p as γ → ∞. Letting p approach the ceiling proves the result. Rare-gate irreducible approximations with activity slack have the same supremum.
 
-For positive capacity the ceiling is not attained by a finite-rate, finite-work device: finite work gives |m| < 1 almost surely, so E|m| > C, while the divergence bound gives rE|m| ≤ 2A. In the construction the modeled work diverges as the ceiling is approached. This distinguishes a sharp activity-only limit from a complete resource trade-off and does not assign a physical cost to arbitrarily fast rates.
+For positive capacity the ceiling is not attained by any finite-rate device: finite reversible rates already give |m| < 1 almost surely, so E|m| > C, while the divergence bound gives rE|m| ≤ 2A. In the construction the modeled work diverges as the ceiling is approached. This distinguishes a sharp activity-only limit from a complete resource trade-off and does not assign a physical cost to arbitrarily fast rates.
 
 ### A different task: classify the current signal
 
@@ -489,10 +497,10 @@ The standard-library calculator `python3 04_Experiments/tracking_frontier.py --w
 - A three-state device exceeded that memory optimum by a factor of up to 6.9 at low activity (b ≈ 0.0063, A ≈ 0.030); driven devices did so by up to 37.
 - The memory flips at rate at least γ(1−η²q)/2 even when it carries little information. Devices with a quiet state can spend fewer jumps per unit of capacity.
 
-The speed-limited frontier therefore needs a different extremal family. This used scratch scripts, not the repository check. The follow-up [activity-limited tracking note](Activity-limited%20tracking.md) identifies the mechanism:
+The speed-limited frontier therefore needs a different extremal family; it was later identified as the gated memory above. This used scratch scripts, not the repository check. The follow-up [activity-limited tracking note](Activity-limited%20tracking.md) identifies the mechanism:
 
 - the direct memory obeys C < (2A/r)²;
-- an idealized quiet-state "sentinel" attains C = A/r, the refined kinetic bound;
+- an idealized quiet-state "sentinel" attains equality in rC = ΣJ|Δm|, giving C = A/r. It is suboptimal: the activity-only ceiling is min(1, 2A/r), approached by gated bits;
 - a passive three-state chain reaches about 0.92·A/r.
 
 Dissipation-limited and activity-limited tracking therefore favor different architectures.
