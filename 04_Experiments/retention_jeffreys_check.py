@@ -189,6 +189,20 @@ def main():
         assert j4 <= f_h(g, h) ** 2 / q * b + 1e-12
     print("direct-bit special case checked")
 
+    # Two-state device with equal relaxation rates and bias: J_h/4 = K(e f_h), b = q K(e).
+    def K(t, p):
+        return t / 2 * math.log((p + t) * (1 - p + t) / ((p - t) * (1 - p - t)))
+    for lam, p, e, h in [(0.4, 0.3, 0.2, 1.0), (3.0, 0.8, -0.15, 3.0), (1.0, 0.5, 0.45, 0.3)]:
+        bp, bm = lam * (p + e), lam * (p - e)           # rate - -> + at x = +1, -1 (state 0 = +)
+        rates = {(0, 1, 0): bp, (0, 0, 1): lam - bp, (1, 1, 0): bm, (1, 0, 1): lam - bm}
+        Q = generator(rates, 2)
+        pz, j4, C = delayed_stats(Q, 2, h)
+        b = heat_rate(rates, pz, 2) / R
+        q = lam / (lam + R)
+        assert abs(b - q * K(e, p)) < 1e-9 and abs(j4 - K(e * f_h(lam, h), p)) < 1e-9
+        assert j4 <= G(R * h) * b + 1e-12
+    print("equal-rate biased two-state case checked")
+
 
 if __name__ == "__main__":
     main()

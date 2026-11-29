@@ -111,6 +111,16 @@ where the inequality is the posterior Jensen step used throughout. At h = 0, J�
 2. *b = 0.* Zero total entropy production makes the stationary joint chain reversible. The signal is then independent of Z_t at every time, so J_h = 0 (observation by the read-only Codex consultation of 28 November). This case is contained in the equilibrium bipartite corollary of [Bo, Del Giudice and Celani (2015)](../01_Literature/Bo%20et%20al%202015.md), p. 6.
 3. *Weak coupling.* The [linear-response proposition](Weak-coupling%20retention.md) gives the passive case; its [driven-device extension](Weak-coupling%20retention.md#driven-devices-at-weak-coupling-around-equilibrium-derived-by-claude-28-november-evening-proof-corrected-after-a-codex-audit-28-november-late) gives the case with an equilibrium base. In both, J_h/4 = C_h + O(m⁴).
 4. *Direct single bit, every coupling and every h.* Its posterior magnitude is constant, so J_h/4 = F(η²f_h²). Because F(v)/v is increasing, F(η²f_h²) ≤ f_h²F(η²) = (f_h²/q)·qη atanh η ≤ G(rh)·b.
+4′. *Every two-state device with equal conditional relaxation rates, any bias, any coupling, any h* (proved by Codex, 28 November late, as a time-boxed proof target; checked by Claude by hand and numerically). Every two-state device is passive when energies may depend on x, because each fixed x has a single device edge. Write the rates of + → − and − → + at input x as α_x and β_x, and suppose α₊+β₊ = α₋+β₋ = λ. Put q = λ/(λ+r), p = (β₊+β₋)/(2λ) and e = (β₊−β₋)/(2λ), with |e| < min(p, 1−p). Given the full input history,
+
+       P(Z_t = + | X_{≤t}) = p + e·λ∫₀^∞ e^{−λs}X_{t−s} ds,
+
+   so P(Z_t = + | X_{t−h} = ±1) = p ± e f_h(λ). Let K(t) = (t/2) log[(p+t)(1−p+t)/((p−t)(1−p−t))]. Then J_h/4 = K(e f_h(λ)) and b = qK(e). Since
+
+       K(t)/t² = atanh(t/p)/t + atanh(t/(1−p))/t
+
+   is nondecreasing in |t| and 0 ≤ f_h ≤ 1, J_h/4 ≤ f_h²K(e) = (f_h²/q)·b ≤ G(rh)·b. ∎
+   This extends case 4 (p = 1/2) to biased devices. **Unequal relaxation rates (λ₊ ≠ λ₋) remain open**: the relaxation kernel then depends on the input history and the filter representation fails. Adversarial searches over all four rates found no ratio above 1. The maxima approach 1 only as b → 0, where the ratios are sensitive to cancellation.
 5. *RC element.* Only the weaker J_h/4 ≤ s·E[L²] ≤ sq = b is known. The coupling argument above loses the factor G, because E[L²] ≥ f_h².
 
 **An exact local identity.** For every device in the class, m_h′(0⁺) = r·m₀(z) on the support. Hence

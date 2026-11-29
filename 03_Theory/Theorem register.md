@@ -46,7 +46,7 @@ No result is claimed as novel. Several are elementary consequences of known stoc
 | R2 | Driven devices with an equilibrium base, weak coupling: same bound for total work. Driven cost = passive cost + cycle cost + baseline cost. | weak coupling | Leading order, audited after correction; pointwise, uniformity open | Claude (author); Codex audit found and fixed an error in the dissipation step |
 | R3 | Strong conjecture C_h ≤ G(rh)F⁻¹(b). | [conjecture](Nonlinear%20retention%20conjecture.md) | Refuted (analytic clipping argument) | Codex and Claude |
 | R4 | Question B: C_h ≤ F⁻¹(b). | conjecture | Conjecture; proved for the single bit and the RC element | — |
-| R5 | Question A: J_h/4 ≤ G(rh)·b. | conjecture | Conjecture; proved at h = 0, b = 0, weak coupling and for the single bit; numerical searches | targeted falsification in progress |
+| R5 | Question A: J_h/4 ≤ G(rh)·b. | conjecture | Conjecture; proved at h = 0, b = 0, weak coupling, and for every two-state device with equal relaxation rates (Codex proof, checked by Claude); unequal-rate two-state devices open; numerical searches | targeted falsification in progress |
 | R6 | Question C: passive optimality at finite coupling. | conjecture | Open; not implied by A | — |
 | R7 | m_h′(0⁺) = rm₀, hence C_h′(0⁺) = 2rC₀. | conjecture | Proved | Codex (derived), Claude (written proof, finite-difference check) |
 
