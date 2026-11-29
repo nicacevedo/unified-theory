@@ -11,7 +11,7 @@
 - *Claude.* Checked those results numerically, extended the two-bit formula to all couplings, and ran the cluster search in the [experiment note](../04_Experiments/Change%20detection%20search.md).
 - *Audit.* Codex independently audited the search (see that note) and Claude's all-coupling two-bit formula (verdict: correct).
 - *Uniform bound.* The bound of §4a was proved by Codex and checked by Claude.
-- *Novelty.* No claim is made. The weak-coupling statement is an instance of standard second-order response (compare [Basu et al. 2015](../01_Literature/Basu%20et%20al%202015.md)). Targeted literature searches (about 20 searches in total) found no source stating the work-budget results or the bound of §4a; that is not evidence of a gap.
+- *Novelty.* No claim is made. The weak-coupling statement is an instance of standard second-order response (compare [Basu et al. 2015](../01_Literature/Basu%20et%20al%202015.md)). Targeted literature searches found no source stating the work-budget results. **Correction (29 November, late): the bound of §4a is a corollary of [Bo, Del Giudice and Celani (2015)](../01_Literature/Bo%20et%20al%202015.md), Eq. 6** (see the end of the prior-work section); the path-reversal proof below is an independent proof of a known inequality.
 
 ## Setting
 
@@ -89,7 +89,7 @@ With prepared mixtures (a visible branch label), both b and Var(E[Y|Z]) are bran
 - Let κ* = sup D_h/b. If a finite-work device attains it at b*, the frontier is exactly κ*·b on [0, b*], realized by time-sharing that device with idle.
 - *Status.* κ* is finite (§4a). Its attainment is open.
 
-## 4a. A uniform arrow-of-time bound (proved)
+## 4a. A uniform arrow-of-time bound (proved; corollary of Bo et al. 2015)
 
 **Theorem (Codex, 29 November; checked by Claude).** For every h > 0 and every device in the frozen class, passive or driven, of any size and with any rates,
 
@@ -178,4 +178,10 @@ where σ = r·b is the total stationary entropy production rate (natural logarit
     - The two results are related in spirit, since both make time-asymmetric statistics cost dissipation, but they are logically independent.
     - Their quantities are two-point, whereas the change target requires three-point correlations such as ⟨Z_tX_tX_{t−h}⟩.
 
-None of these studies a stationary-signal work budget for a comparison target. The specific step in §4a was not found in the sources read (about 20 searches in total). That step chooses a readout whose time-reversed law factorizes because the input is autonomous, so the path KL becomes a mutual information about a temporal feature. This is not evidence that it is new.
+**Correction (29 November 2026, late; after an external review and a full reading of Bo et al.).** The earlier text here said that the step in §4a was not found in the sources read. That was wrong: the inequality is a short corollary of [Bo, Del Giudice and Celani (2015)](../01_Literature/Bo%20et%20al%202015.md), Eq. 6.
+- *Their result.* For a Markov sensory process without feedback, from any initial law (including the joint stationary one), ⟨S_n⟩ − ⟨S^Y_n⟩ ≥ I(x_n; y_0…y_{n−1} | y_n). The paper asserts, but does not prove, the continuous-time extension. Sampling the window at spacing h/2^m and letting m → ∞ gives I(X_{[t−h,t)}; Z_t | X_t) ≤ h(σ − σ_X); the limit argument is recorded in the literature note (literature agent; not separately audited). σ_X = 0 for any stationary two-state input.
+- *The corollary.* For the symmetric telegraph every flip statistic F is independent of X_t, because X_{t−h} is uniform and independent of the flip configuration. So I(F; Z_t) ≤ I(F; X_t) + I(F; Z_t | X_t) = I(F; Z_t | X_t) ≤ I(X_{[t−h,t)}; Z_t | X_t) ≤ hσ.
+- *Which route is broader.* Bo's route gives the stronger conditional bound I(F; Z_t | X_t) ≤ hσ, and for an asymmetric telegraph it gives I(F; Z_t) ≤ I(F; X_t) + hσ, where the path-reversal route of this note fails. The retention–prediction corollary KL(P(X_{t−h}, Z_t) ‖ P(X_t, Z_{t−h})) ≤ hσ is not in Bo et al.; it follows from standard coarse-graining of the path KL (Kawai et al. 2007; Roldán and Parrondo 2012).
+- *Estimation form.* D_h ≤ [2h/(1−e^{−2h})]·b is the same bound as D ≤ hσ/(2p(1−p)) with p = P(Y = −1) = (1−e^{−h})/2 (here r = 1).
+- *Status.* No novelty is claimed for the inequality. What this note adds is its use for change statistics and the comparison with the numerical frontier.
+- *Terminology.* "Change detection" here means the endpoint comparison (temporal parity) Y = X_tX_{t−h}. It does not distinguish zero flips from two. Event detection 1{N > 0} and counting N are different targets; the flip-statistic form of the bound covers them.
