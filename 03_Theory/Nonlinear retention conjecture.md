@@ -174,3 +174,11 @@ Checked 28 November evening; partial reading.
     - *Differences.* Their resource is the number of states and synapses under ongoing plasticity events, not thermodynamic work.
     - *Reading depth.* Abstract and review record only.
   - No result bounding unconditional delayed-target information by G(rh)·b was found in this limited search.
+  - *Targeted follow-up search (29 November 2026; literature agent, about 10 searches plus full or partial reading; not exhaustive).* No published bound equivalent to A was found, and no source contradicts A, B or C.
+    - [Das, Iyengar and Rao (2017)](../01_Literature/Das%20et%20al%202017.md), Lemma III.1, contains the h = 0 case, J₀/4 ≤ b. Their Theorem 3, whose proof was not checked, contains the b = 0 case for any set of times.
+    - [Still et al. (2012)](../01_Literature/Still%20et%20al%202012.md) imply h = 0 for passive devices in a stationary limit; this derivation is the agent's, not the paper's.
+    - [Szymańska-Rożek et al. (2019)](../01_Literature/Szymanska-Rozek%20et%20al%202019.md) are numerical and leave the frozen class through prepared starts or feedback. The journal version of Mancini et al. (J. Stat. Phys. 2016) matches arXiv v1 in the parts compared.
+    - [Van Vu, Vo and Saito (2024)](../01_Literature/Van%20Vu%20et%20al%202024.md) give the only delay-dependent entropy-production bound found, on lagged correlation asymmetry with a factor τe^{−gτ}. Its constants grow with device size, so A does not follow from it, but it is a candidate proof ingredient.
+    - [Raux, Maier and Seifert (2026)](../01_Literature/Raux%20et%20al%202026.md) are of path-reversal type, with a bound growing like √(rh·b). This confirms that this route loses the delay factor.
+    - [Ganguli et al. (2008)](../01_Literature/Ganguli%20et%20al%202008.md) and [Loos et al. (2019)](../01_Literature/Loos%20et%20al%202019.md) are relevant to question C. Non-normal delay lines store more under a noise budget, while the entropy production of a non-reciprocal delay line grows roughly as n² as the delay sharpens.
+    - [Lahiri et al. (2016)](../01_Literature/Lahiri%20et%20al%202016.md) and [Becker et al. (2013)](../01_Literature/Becker%20et%20al%202013.md) treat current or future targets only.
