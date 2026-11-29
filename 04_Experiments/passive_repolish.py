@@ -32,16 +32,19 @@ def run(rec, seconds, seed=1):
     tight = dict(rec)
     if task == "cd":
         tight["B"] = rec["B"] * (1 - 1e-5)
-        obj = cd.make_obj(fam, h, tight["B"], "budget")
+        A = rec.get("A")
+        tight["A"] = A * (1 - 1e-4) if A else None
+        obj = cd.make_obj(fam, h, tight["B"], "budget", tight["A"])
     else:
         tight["bmin"] = rec["bmin"] * (1 + 1e-5)
         obj = rf.objective_factory(fam, h, rf.G(h), tight["bmin"])
 
     def finish(t):
         if task == "cd":
-            t = cd.polish(fam, t, h, tight["B"])
+            t = cd.polish(fam, t, h, tight["B"], tight["A"])
             s = cd.stats(fam.rates(t), h)
-            return t, s["D"], s["b"], s["b"] <= rec["B"]
+            ok = s["b"] <= rec["B"] and (not rec.get("A") or s["act"] <= rec["A"])
+            return t, s["D"], s["b"], ok
         t = polish_ret(fam, t, tight)
         s = rf.stats(fam.rates(t), h)
         return t, s["J4"] / (rf.G(h) * s["b"]), s["b"], s["b"] >= rec["bmin"]
@@ -61,7 +64,7 @@ def run(rec, seconds, seed=1):
         if r.fun < v:
             cur, v = r.x, r.fun
     out = {k: rec[k] for k in ("task", "h", "n", "mask", "driven_value") if k in rec}
-    out.update({"B": rec.get("B"), "bmin": rec.get("bmin"), "source": rec.get("source")})
+    out.update({"B": rec.get("B"), "bmin": rec.get("bmin"), "A": rec.get("A"), "source": rec.get("source")})
     if best is None:
         out.update(feasible=False)
     else:

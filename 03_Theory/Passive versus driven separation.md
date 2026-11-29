@@ -118,6 +118,13 @@ So I(G; Z_t) ≤ (1 + rh)·b for every statistic G of the input path on the wind
 - *How it was reduced.* Pruning the driven ring to a forest and re-optimizing under a budget continuation gives a **certified passive D = 0.562341328 at b = 9.9999985**. The gap is now 0.25%. Before re-optimization, removing the ring's lowest-traffic edge (traffic share 1.2·10⁻⁸) lowers D to 0.49, so that rarely used cycle edge matters to that particular optimum. A nearby passive device nevertheless nearly matches it.
 - *The rest.* A few other cells retain driven leads of 0.5–2.4%, for example 0.5% at n = 12, h = 1. These are attributed to optimization until shown otherwise.
 
+**Phase B: three states, low work and activity caps (630 tasks, then projection, pruning and certification).**
+- *Three-state sweep.* The sweep covers b ∈ [0.1, 30] and h ∈ {0.5, 1, 2}. Passive and driven values agree to 3–4 digits everywhere, except that the random-start search left driven ahead at b ≤ 0.3. Pruning those driven optima to a forest and re-optimizing removes the gap.
+- *Activity caps.* The caps are A ∈ {1, 10} at b ≤ 10. With A = 10 the classes agree within 0.5%. With A = 1, random-start search left the driven devices ahead by 4–17% at n = 6–8. In every such cell, the pruned driven optimum (dropped traffic ≤ 3·10⁻⁴), after re-optimization and a uniform slowdown of at most 0.1%, is a strictly feasible passive device. It matches or exceeds the driven value.
+- *Certified pairs* (passive vs driven): n = 6, h = 0.5, A ≤ 1: 0.377108 vs 0.376880; n = 6, h = 1: 0.343897 vs 0.343550; n = 8, h = 1: 0.341803 vs 0.341780; n = 8, h = 2: 0.248351 vs 0.248300; n = 3, b ≤ 0.1, h = 0.5: 0.0111096 vs 0.0111096.
+- *What certification covers.* The interval certificates cover D, b ≤ B and A ≤ 1 for all 11 cells.
+- *Conclusion.* "Fuel substitutes for activity" is not supported either. In every cell examined, the driven optimum is effectively a passive forest.
+
 **What this establishes and what it does not.**
 - *Established (numerical, with certified passive witnesses).* No numerical evidence remains that driving helps at fixed state count and work for these two tasks. The earlier statements "a driven 12-state timer beats every passive device found" and "driven counters beat passive devices (question C)" are withdrawn. The certified passive values above are rigorous *lower bounds* on the passive frontier.
 - *Not established.* Passive sufficiency itself, meaning C*_P = C*_D at fixed (n, b), is open; see §7.
@@ -137,7 +144,7 @@ So I(G; Z_t) ≤ (1 + rh)·b for every statistic G of the input path on the wind
 | Every device: I(window; Z_t) ≤ (1 + rh)·b (P2) | proved, audited |
 | Input acts only on kinetics: passive devices are nearly blind, while fuelled devices are not (P3) | proved, audited; witness certified |
 | Tracking: passive suffices at fixed work (P4) | proved |
-| Change detection and retention: passive matches driven at fixed (n, b) | numerical (key passive values certified); open as a theorem |
+| Change detection and retention: passive matches driven at fixed (n, b), and at fixed (n, b, A) for change detection | numerical (key passive values certified); open as a theorem |
 | A separation in the frozen class with no added constraint | not found; open |
 
 **Interpretation (hypothesis, not a result).**
