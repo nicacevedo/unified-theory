@@ -85,7 +85,7 @@ The retention conjecture is a focused Track I problem, not the centre of the pro
 - [x] Separate established results from conjectures: modules plus the register.
 - [x] Independently verify the exact tracking and activity frontiers. No errors were found; eight wording fixes were applied.
 - [x] Audit the weak-coupling passive-replacement argument. An error in the dissipation step was found and corrected; the conclusion holds; uniformity is open.
-- [ ] Review Mancini et al. and Chen & Limmer in depth (literature agent running).
+- [x] Review Mancini et al. and Chen & Limmer in depth: Mancini (arXiv v1) read in full and Chen–Limmer read with its supplement. Mancini already contains the single-bit retention ratio with a delay-tuned rate, so credit was added. Still unread: the Mancini journal version, and the Szymańska-Rożek et al. Entropy 2019 follow-up (access was blocked).
 - [x] Separate the universal bound, sharpness and passive optimality: questions A, B and C.
 - [ ] Targeted counterexample searches (falsification agent running).
 - [x] Extract implications for the unified theory: the synthesis note, plus the new multi-horizon module.
