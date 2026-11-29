@@ -44,3 +44,14 @@ Our future-target corollary, C_future(u) = e^{−2ru}C with the same fast-memory
 
 - Cite SI Eqs. S1–S2 and S6 in the [future-target corollary](../03_Theory/Thermodynamic%20tracking%20bound.md#corollaries) and in the [shared baseline](../03_Theory/Shared%20temporal%20estimation%20baseline.md#predicting-a-future-telegraph-signal).
 - No further reading is needed for the retention question.
+
+## Addendum (29 November 2026): derivative-sensing statements
+
+Read for the temporal change-detection question; source is the ar5iv rendering of the main Letter and SI (first ~75% of the text).
+
+- **Abstract:** "At low noise, these kernels exploit the signal derivative for extrapolation." Fig. 2D/3A: optimal kernels for low-noise, *non-Markovian* (oscillatory, η < 2) signals have "a sharply-peaked positive lobe followed by an undershoot", i.e. they estimate current value plus derivative. SI Eq. S17: in the noiseless limit the kernel is a δ plus a δ̇ term.
+- For **Markovian** signals the optimal kernel stays exponential (SI Eqs. S14–S15): no derivative-taking. For the telegraph signal this means derivative/change information is not useful for *prediction*, consistent with the Markov argument above.
+- **Chemotaxis (Fig. 4):** the adaptive kernel "integrates to 0" and "takes a time-derivative of the signal"; predictive information about the change s_τ − s correlates with chemotactic speed.
+- Implementation remarks: incoherent feedforward gives a single undershoot; negative feedback gives oscillatory kernels.
+- **No energy or dissipation** in the portion read.
+- **For H2:** the bilobed kernel is a *linear* two-timescale comparison giving a *signed* derivative (odd in the input). An *unsigned* change target such as X_t·X_{t−h} = 1 − (X_t − X_{t−h})²/2 needs an additional even nonlinearity (squaring or rectification) after the linear comparison. The paper does not address this.

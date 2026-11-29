@@ -58,6 +58,17 @@ No result is claimed as novel. Several are elementary consequences of known stoc
 | M2 | Linear multi-horizon objectives are optimized by one compromise mode. Simultaneous requirements can need up to n modes, with work savings up to ≈1.515 for horizons (0, 3/r) (refined). | multi-horizon | M1 consequence proved; ratios numerical | Codex (independent recomputation) |
 | M3 | Finite coupling: fast plus slow bits beat the best single direct bit by 1.5–2.3× for one requirement family. (C₀ ≥ 0.8, C₃ ≥ 0.05) is unreachable by any single bit, but two bits reach it at finite work. | multi-horizon | Separation proved, audited; ratios numerical | Codex |
 
+## Temporal change detection (target Y = X_tX_{t−h}, capacity D_h)
+
+| ID | Result | Where | Status | Checked by |
+| --- | --- | --- | --- | --- |
+| D1 | Symmetry lemma. Under a joint flip symmetry (x, z) → (−x, σz), E[Y\|z] = E[Y\|σz]. The symmetric direct bit therefore has D_h = 0 at every work. The two-state case has an exact closed form; D_h > 0 exactly when E[XZ]·d₁ ≠ 0. | [change detection](Temporal%20change%20detection.md) | Proved, audited | Codex (author); Claude (proof read, closed form checked against a generator to 10⁻¹⁵) |
+| D2 | Weak coupling: E[Y\|Z] − ρ = O(ε²) and D_h = O(ε⁴) for every regular analytic family. So D_h/b → 0 whenever b ≥ cε² or the driven base dissipates. | change detection | Leading order, pointwise; audited | Codex (author); Claude (checked) |
+| D3 | Two-bit comparator, exact at all couplings: D_h = η₁²η₂²H₁₂²/[(1−ρ²)(1−η₁²η₂²c₁₂²)], b = Σq_iη_i atanh η_i. | change detection | Proved. Leading coefficient by Codex; exact extension by Claude; numerically checked | Codex derivation; Claude extension. Extension not yet audited |
+| D4 | Sparse excursions, fixed generator: D_h/b → (posterior information per excursion)/(work per excursion). Two-state low-work slope κ₂ ≈ 0.0904, 0.1053, 0.0729, 0.0159 at h = 0.5, 1, 2, 4. | change detection | Formula proved under fixed-generator assumptions. κ₂ values numerical, and two independent computations agree to 4 digits. Optimality of the sparse family is open | Codex (formula, sparse optimum); Claude (cluster search) |
+| D5 | Numerical frontier for ≤ 8 states and lumped arrays up to 81 states. sup D/b ≈ 0.127–0.128 (h ≤ 1), 0.104 (h = 2), 0.063 (h = 4). Persistence detectors are best at moderate work and graded fast+slow comparators at high work. Weakly coupled symmetric designs are about 100× worse at b = 0.01. | [experiment](../04_Experiments/Change%20detection%20search.md) | Numerical | Codex audit: 44 top records reproduced at 40 digits (relative error ≤ 1.2·10⁻¹⁰); interpretation corrected |
+| D6 | Finiteness of κ* = sup D_h/b over all finite devices; any uniform D_h ≤ K(h)b. | change detection | Open | — |
+
 ## Rules for this register
 
 - An entry is not upgraded to "audited" by its own author.

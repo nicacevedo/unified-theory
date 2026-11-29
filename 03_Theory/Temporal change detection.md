@@ -1,0 +1,130 @@
+# Temporal change detection: a comparison task that linear response cannot see
+
+**Question.** The current-target and retention results all concern *linear* targets: X_t, X_{t−h} or linear combinations of them. Their extremal mechanisms are weakly coupled single relaxation modes, or convex combinations of them. Is that a general feature of temporal computation, or an artefact of linear targets? This note tests the simplest nonlinear temporal computation, deciding whether the signal is the same now as it was h ago:
+
+    Y = X_t · X_{t−h}   (+1: an even number of flips in (t−h, t]; −1: odd).
+
+**Why it matters.** It is the elementary *comparison* behind adaptation and change detection. It is also a degree-2 term in reservoir-computing capacity ([Dambre et al. 2012](../01_Literature/Dambre%20et%20al%202012.md)). It answers [Track II question 4](../05_Research_Journal/Theoretical%20synthesis.md#next-track-ii-questions) and the limitation stated in the [multi-horizon module](Multi-horizon%20capability.md#limitations-and-open-questions), which does not cover binary decisions about X_t·X_{t−h}.
+
+**Status (29 November 2026).** The statements below are labelled individually as proved, leading order, numerical or open.
+- *Codex.* Derived the theory in §§1–4, proved the fixed-generator sparse-excursion formula and computed the two-state sparse values.
+- *Claude.* Checked those results numerically, extended the two-bit formula to all couplings, and ran the cluster search in the [experiment note](../04_Experiments/Change%20detection%20search.md).
+- *Audit.* Codex independently audited the search (see that note).
+- *Novelty.* No claim is made. The weak-coupling statement is an instance of standard second-order response (compare [Basu et al. 2015](../01_Literature/Basu%20et%20al%202015.md)). A targeted literature search (about 12 searches) found no source stating the work-budget results; that is not evidence of a gap.
+
+## Setting
+
+The model, units and accounting are the frozen specification of the [tracking-bound note](Thermodynamic%20tracking%20bound.md#model-class), with r = θ = 1. The signal is a symmetric telegraph; the device is a finite bipartite device, passive or driven; b is the total stationary entropy production rate. Fix h > 0 and let ρ = E[Y] = e^{−h}.
+
+- **Capacity.** D_h = Var(E[Y | Z_t])/(1−ρ²) ∈ [0, 1], the normalized MMSE explained variance for Y.
+- **Pure synergy.** P(Y = y | X_t) and P(Y = y | X_{t−h}) do not depend on the conditioning value. A device therefore cannot learn Y from either endpoint alone.
+- **Ideal benchmarks.** Y is a function of the input path, so an observer of the whole path has D_h = 1. An observer of only the current sign and the time τ since the last flip has E[Y | τ] = 1 for τ ≥ h and −e^{−(h−τ)} for τ < h. This gives
+
+      D_τ(h) = (4/3)(e^{−h/2} − e^{−2h}) / (1 − e^{−2h}) = 0.867, 0.727, 0.475, 0.180  at h = 0.5, 1, 2, 4.
+
+  (Elementary: τ ~ Exp(1/2), and flips before the last one are independent. τ is not a sufficient statistic, since D_τ < 1. The Codex audit derived the same formula independently. Both are infinite-resource references, not bounds on finite devices.)
+
+## 1. Symmetric memories are blind to change (proved)
+
+**Lemma (Codex; checked by Claude).** Suppose the stationary joint path law is invariant under (X, Z) → (−X, σZ) for an involution σ of the device states. Then E[Y | Z = z] = E[Y | Z = σz].
+- *Consequence.* The symmetric direct bit, which is the extremal device for tracking the current value (theorem T1), has D_h = 0 at **every** work.
+- *Two-state devices.* An asymmetric two-state device has D_h > 0 exactly when its stationary correlation E[XZ] and the x-dependence of its total relaxation rate are both nonzero. Codex gives an exact closed form. Every two-state device is passive, so the passive and driven two-state classes coincide.
+- *Check.* Claude compared the closed form with an independent generator computation on random devices; they agree to 10⁻¹⁵.
+
+## 2. Weak coupling gives zero capacity per unit work (leading order)
+
+**Proposition (Codex; checked by Claude).** Take any fixed finite device whose rates are analytic in a coupling ε, with an irreducible x-independent generator at ε = 0 (passive or driven). Then E[Y | Z] − ρ = O(ε²), and so D_h = O(ε⁴).
+
+*Reason.* The first-order response of the device law is a linear functional of the input history. Its covariance with the flip-invariant Y vanishes, because odd moments of the symmetric telegraph are zero.
+
+- *Passive families.* Whenever b ≥ cε² for some c > 0, for example under nonconstant first-order energy coupling, D_h/b → 0.
+- *Driven families.* If the driven base dissipates, b → b₀ > 0 and again D_h/b → 0.
+- *Caveat.* b = Θ(ε²) is not automatic. For example, x-dependent barriers with x-independent energies give b = D = 0.
+
+**Contrast.** For the linear targets X_{t−h}, weak coupling is where capacity per unit work is *largest* (factor G(rh), [R1](Theorem%20register.md#retention-past-targets)). For the comparison target, linear response is blind. Every device in the linear-response regime is asymptotically useless per unit work. This mirrors the Volterra-series fact that even functionals of a symmetric input need even-order kernels.
+
+**Two-bit comparator, exact at all couplings (Codex leading order; Claude exact extension).** Consider two direct bits on the same input, with rates γ_i and couplings η_i, and with a decoder that reads the sign product s₁s₂. Conditional on the input history the bits are exactly independent, with E[s_i | history] = η_iF_i, where F_i = γ_i∫₀^∞e^{−γ_i u}X_{t−u}du. Hence
+
+    D_h = η₁²η₂² H₁₂² / [(1−ρ²)(1 − η₁²η₂² c₁₂²)],   b = Σ_i q_i η_i atanh η_i,
+
+where c₁₂ = E[F₁F₂] = γ₁γ₂(γ₁+γ₂+2)/[(γ₁+γ₂)(γ₁+1)(γ₂+1)] and H₁₂ = Cov(Y, F₁F₂).
+- *The integral H₁₂.* It is a double integral of four-point telegraph correlations. The region where both filter lags exceed h contributes zero.
+- *Small coupling.* D_h/b² stays bounded, so D_h/b → 0.
+- *Check.* At γ = (1, 3) and h = 1, D/ε⁴ → 0.078040, which matches Codex. The all-coupling formula matches 8-state generator computations at η up to 0.99 to quadrature precision (about 10⁻⁹).
+
+## 3. Sparse strong excursions give a positive slope (proved for fixed generators; values numerical)
+
+**Theorem (Codex; fixed-generator assumptions).** Let a finite device have a ground state 0. Entry rates from 0 are εA_{xz}, and all other rates are fixed, with finite mean excursion lifetime. As ε → 0,
+
+    D_h/b → [Σ_{z≠0} v_z²/t_z] / [(1−ρ²) w],
+
+where:
+- t_z is the expected time an excursion spends in z;
+- v_z is the expected time-integral of 1{Z = z}(Y − ρ) over an excursion;
+- w is the work per excursion, allocated from the long-run entropy production.
+
+So a strongly coupled device that operates only rarely has a *finite* ratio of information to work. It does not have the vanishing ratio of a weakly coupled device.
+
+**Two-state values.** κ₂(h) is the low-work slope of two-state devices.
+
+| h | κ₂(h): Codex, sparse variational problem | Claude, cluster search over all two-state rates |
+| --- | ---: | ---: |
+| 0.5 | 0.09041 | 0.0904 |
+| 1 | 0.10533 | 0.1053 |
+| 2 | 0.07287 | 0.0729 |
+| 4 | 0.01590 | 0.0159 |
+
+These are independent computations, but neither is a certified global maximum. Over two-state devices, sup D/b is approached as b → 0, at a rate boundary.
+
+**Mechanism at h = 1 (Codex).**
+- The device sits in its ground state.
+- During a minus interval it enters the rare state at a small rate and leaves at a moderate rate.
+- A flip to plus ejects it almost immediately.
+- Occupancy of the rare state therefore signals "no recent flip": E[Y | rare] → 0.628, against ρ = 0.368.
+
+## 4. Mixtures and the shape of the frontier (proved)
+
+With prepared mixtures (a visible branch label), both b and Var(E[Y|Z]) are branch averages. The achievable region is then the convex hull of single-device points together with the idle point (0, 0).
+- Let κ* = sup D_h/b. If a finite-work device attains it at b*, the frontier is exactly κ*·b on [0, b*], realized by time-sharing that device with idle.
+- *Open.* Finiteness of κ* and its attainment are open (§6).
+
+## 5. Numerical frontier (cluster search; details in the [experiment note](../04_Experiments/Change%20detection%20search.md))
+
+1114 optimizations covered two-state devices, complete graphs, rings, ladders and sensor–memory cascades with 3–8 states (passive and driven), and symmetric bit arrays and two-population fast+slow arrays lumped exactly up to 81 states. The search used h ∈ {0.5, 1, 2, 4} and b ∈ [0.01, 10].
+
+| h | best D/b found (κ estimate) | two-state κ₂ | best D at b = 0.01: general / symmetric arrays | best D at b = 10 (architecture) | timer benchmark D_τ |
+| --- | ---: | ---: | --- | --- | ---: |
+| 0.5 | 0.127 | 0.090 | 0.0012 / 0.000007 | 0.545 (8-state driven ring) | 0.867 |
+| 1 | 0.128 | 0.105 | 0.0012 / 0.000011 | 0.466 (81-state fast+slow array) | 0.727 |
+| 2 | 0.104 | 0.073 | 0.0010 / 0.000011 | 0.312 (81-state fast+slow array) | 0.475 |
+| 4 | 0.063 | 0.016 | 0.0006 / 0.000006 | 0.134 (81-state fast+slow array) | 0.180 |
+
+**Three regimes.**
+1. *Low work.* The frontier is nearly linear, D ≈ κ·b, from b ≈ 10⁻⁴ to b ≈ 1. It is realized by rare-excursion devices or by moderate-work persistence detectors run continuously. Symmetric weakly coupled designs fall short by factors of about 100–170 at b = 0.01.
+2. *Moderate work.* At h = 1, the best device (6-state passive ladder, b ≈ 0.71, D/b = 0.1280) is a **persistence detector**. It is approximately, not exactly, sign-symmetric.
+   - *Committed states.* m₀ ≈ ±0.845 and E[Y|z] = 0.722. A committed state is stable while the input agrees. After a flip one exit rate jumps to about 5·10⁴, which resets it at once.
+   - *Other states.* Two central states have m₀ ≈ 0 and E[Y|z] = −0.07 and 0.22; two more have m₀ ≈ ±0.29 and E[Y|z] = 0.32. Commitment rebuilds through these states while the input persists.
+   - *Interpretation.* The device qualitatively resembles a flip-reset timer (Codex audit). It is not a literal timer.
+3. *High work.* Capacity grows with state count. Two-state devices saturate at D ≈ 0.05. At h ≥ 1 the best designs are graded fast+slow comparators, i.e. two populations of bits with different rates. At h = 0.5 an 8-state driven ring does slightly better.
+
+## 6. Open problems
+
+- **Finiteness of κ*.** Is there a uniform bound D_h ≤ K(h)·b over all finite devices? The tracking theorem controls only the current endpoint, and Y is independent of it. No past-information bound for all devices is proved in this repository ([conjecture A](Nonlinear%20retention%20conjecture.md) is open). The numerical κ levels off at 0.127–0.128 (h ≤ 1) for 3–8 states, but this is not a proof.
+- **Exact κ₂(h).** Codex's sparse formula is a rigorous lower bound. It is not proved that the sparse family is optimal among two-state devices.
+- **Growth with size at high work.** It is unknown whether the gap to the timer benchmark closes, and at what state count and work.
+- **Activity.** Rare-excursion designs have small mean activity, but they rely on very fast resets. Joint work–activity costs are not studied.
+
+## What this adds to the unified theory
+
+- **Linear response is task-specific, not universal.** For linear targets the efficient mechanisms are weak and continuous; the convex hull of single relaxation modes generates the frontier. For a flip-invariant comparison target, weak coupling has zero efficiency. The extreme points of the frontier are *strongly coupled, nonlinear* devices: sparse excursions, persistence detectors and graded comparators. The frontier near zero work is still a convexification (time-sharing with idle, §4). But its generators are not single modes, so the weak-coupling operator theory of the [multi-horizon module](Multi-horizon%20capability.md) cannot produce it. This answers synthesis question 4 for this task: convexification survives, but its elementary mechanisms change with the task.
+- **Task-dependent suitability reverses.** The symmetric binary memory is optimal for tracking the present (T1) and useless for change detection (D = 0 at all work). Asymmetric or graded states are required. This is a clean instance of principle 4 in the [synthesis](../05_Research_Journal/Theoretical%20synthesis.md).
+- **Comparison needs timing.** The time since the last flip captures much of the ideal information: D_τ = 0.73 at h = 1. It is not sufficient, because earlier flips in the window also matter and the full path gives D = 1. The best moderate-work devices behave qualitatively like flip-reset timers. This connects change detection to clocks. Whether driving (a fuelled clock) helps at high work is suggested at h = 0.5 but is not established.
+
+## Relationship to prior work
+
+- *Response theory.* [Basu, Krüger, Lazarescu and Maes (2015)](../01_Literature/Basu%20et%20al%202015.md) give the second-order response expansion around equilibrium. The O(ε⁴) statement here is a direct consequence of that kind of expansion plus input symmetry.
+- *Reservoir computing.* [Dambre et al. (2012)](../01_Literature/Dambre%20et%20al%202012.md) and [Inubushi and Yoshimura (2017)](../01_Literature/Inubushi%20and%20Yoshimura%202017.md) describe the trade-off between linear memory and nonlinear capacity qualitatively, without energy accounting.
+- *Sensory adaptation.* [Sartori et al. (2014)](../01_Literature/Sartori%20et%20al%202014.md) and [Lan et al. (2012)](../01_Literature/Lan%20et%20al%202012.md) study fast-activity/slow-memory comparators under step stimuli. Sartori et al. bound work by measured information; Lan et al. give an energy–speed–accuracy trade-off.
+- *Logic gates.* [Wolpert and Kolchinsky (2020)](../01_Literature/Wolpert%20and%20Kolchinsky%202020.md) give clocked-gate costs for logic circuits, including XOR.
+
+None of these studies a stationary-signal work budget for a comparison target.

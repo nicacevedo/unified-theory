@@ -20,6 +20,7 @@ where L_τ is the task loss, W the modeled work, A the activity and R any furthe
 | [Weak-coupling retention](../03_Theory/Weak-coupling%20retention.md) | estimate X_{t−h} | capacity versus work, low work | single mode at rate γ*(h) |
 | [Multi-horizon](../03_Theory/Multi-horizon%20capability.md) | several horizons at once | profile or operator versus work | one compromise mode (linear objectives), or several modes (simultaneous requirements) |
 | [Retention conjecture](../03_Theory/Nonlinear%20retention%20conjecture.md) | estimate X_{t−h} | capacity versus work, all couplings | unknown |
+| [Change detection](../03_Theory/Temporal%20change%20detection.md) (added 29 Nov) | estimate Y = X_tX_{t−h} | capacity D_h versus work | not weak coupling: sparse strong excursions or persistence detectors at low work; graded fast+slow comparators at high work (numerical) |
 
 ## Four principles, each with its proved instance and its limit
 
@@ -37,9 +38,11 @@ where L_τ is the task loss, W the modeled work, A the activity and R any furthe
 3. **Resource-dependent architecture.**
    - *Instance.* The work-optimal current-target device switches from a direct bit to a gated memory below an explicit activity threshold A_crit(C) ∼ 3r/(2C).
    - *Limit.* Activity counts jumps, not switching energy, time or hardware.
+   - *Possible second instance (numerical, 29 Nov).* For past-value retention at high work, driven input-steered counters with 10–12 states beat every passive device found, including 65-state arrays; see question C in the [falsification search](../04_Experiments/Retention%20falsification%20search.md). If confirmed, fuel substitutes for state count. A passive upper bound is needed before this becomes a principle.
 
 4. **Task-dependent physical suitability.**
    - *Instance.* Saturating binary states are best for present tracking, because they have no Jensen loss. A graded RC observation beats every single direct bit for long-horizon retention at high work. Simultaneous present-and-past requirements are met by fast-plus-slow combinations that no single direct bit can match at any work.
+   - *Second instance (29 Nov).* The symmetric binary memory, which is extremal for present tracking, has zero change-detection capacity at every work (proved). A comparison target needs asymmetric or graded states ([change detection](../03_Theory/Temporal%20change%20detection.md)).
    - *Limit.* These are ideal benchmark comparisons, not rankings of complete substrates.
 
 ## What the module does **not** show
@@ -54,3 +57,4 @@ where L_τ is the task loss, W the modeled work, A the activity and R any furthe
 2. **Reuse and preparation.** Charge the gated memory and the branch mixtures for preparation, readout and mixing time. Does convexification survive once the gate is a physical controller?
 3. **Cross-substrate implementation comparison.** Return to RC versus molecular versus CMOS implementations of the same benchmark, now with the exact frontiers as reference points, including observation and source costs.
 4. **Beyond binary estimation.** Find a task family whose optimal architecture is *not* a convexification of single-mechanism designs, for example a nonlinear function of several inputs. Such a task would mark where a genuinely compositional theory is needed.
+   - *Partial answer (29 Nov), the [change-detection module](../03_Theory/Temporal%20change%20detection.md).* For Y = X_tX_{t−h}, weak coupling has zero capacity per unit work: D = O(ε⁴) while b = Θ(ε²). The low-work frontier is still a convexification (time-sharing with idle), but of *strongly coupled* devices. Those are sparse-excursion detectors, persistence detectors and graded comparators, not single relaxation modes. Convexification survives as a structural principle, but its generators depend on the task, and the linear-response operator theory cannot produce them. Whether sup D/b is finite over all devices is open.
