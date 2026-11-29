@@ -157,6 +157,7 @@ This is a statement about **individual devices**. It does not contradict the con
 - *Question C.* Unexpectedly, at high work driven devices beat every passive device found. At (rh, b) = (0.5, 3) the values are 0.5585 against at most 0.5235; at (1, 3), 0.4455 against at most 0.413.
 - *Mechanism.* The driven winners act as input-steered counters: the two input values drive the ring in opposite directions, with cycle affinities of about 8–15.
 - *Status.* This is numerical evidence that C fails at fixed state count. It is not a separation over passive devices of unbounded size.
+- **Correction (29 Nov, late).** The evidence was an artefact of the passive parameterization (energy span ≤ 20 k_BT). Certified passive devices reach R = 0.5812 at (0.5, 3) and 0.4391 at (1, 3), at or above every driven value. Question C is open again, with no numerical evidence against it ([passive versus driven](Passive%20versus%20driven%20separation.md)).
 
 At fixed delay the maximum decreases with b. Near-equality occurs only at weak coupling (the [weak-coupling proposition](Weak-coupling%20retention.md)) and at short delays, where the fast bit is close to the h = 0 equality. `python3 04_Experiments/retention_jeffreys_check.py` reproduces a 240-device random sample, the slope identity and the direct-bit case. These are floating-point checks of small devices, not a proof; larger devices or long delay lines may behave differently.
 

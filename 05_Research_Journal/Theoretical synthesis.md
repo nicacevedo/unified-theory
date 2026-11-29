@@ -43,6 +43,8 @@ where L_τ is the task loss, W the modeled work, A the activity and R any furthe
      - *Retention.* For past-value retention at high work, driven input-steered counters with 10–12 states beat every passive device found, including 65-state arrays; see question C in the [falsification search](../04_Experiments/Retention%20falsification%20search.md).
      - *Change detection.* At h ≤ 1 and b ≤ 10, a driven 12-state fuelled timer beats every passive device found, including 289-state arrays that need about 700× more activity ([phase 2](../04_Experiments/Change%20detection%20search.md#phase-2-larger-devices-202-runs)).
      - *Status.* Codex audited both. The common pattern is that dissipation spent on directed internal cycles replaces hardware (states) and switching (activity) in temporal tasks at high work. A passive finite-coupling upper bound for either task is needed before this becomes a principle.
+     - **Withdrawn (29 Nov, late).** Both observations were artefacts of a passive parameterization that capped the energy span at 20 k_BT. With cap-free passive families, passive devices match or beat the driven records. For retention, a certified passive R = 0.5812 beats the best driven value, 0.5583. For change detection, the certified passive and driven values agree within 0.25% at n = 4, 6, 8 (b ≤ 10, h = 0.5). See [passive versus driven](../03_Theory/Passive%20versus%20driven%20separation.md).
+     - *What replaces it.* (a) Driving matters only through fixed-input cycles (forest lemma). (b) If the input acts only on kinetics, passive devices are nearly blind and fuel is necessary (proved). (c) For tracking, passive devices suffice at fixed work (proved). (d) For the history tasks studied, the optimal mechanisms are event-triggered staircases (hourglasses) that the input flips pay for, which trees implement. A fuel advantage at fixed work remains undemonstrated in the frozen class.
 
 4. **Task-dependent physical suitability.**
    - *Instance.* Saturating binary states are best for present tracking, because they have no Jensen loss. A graded RC observation beats every single direct bit for long-horizon retention at high work. Simultaneous present-and-past requirements are met by fast-plus-slow combinations that no single direct bit can match at any work.
@@ -53,7 +55,7 @@ where L_τ is the task loss, W the modeled work, A the activity and R any furthe
 
 - It does not show that physical substrates are interchangeable outside the studied task class. The class is one-time and temporal estimation of an autonomous binary or finite Markov signal from a single device state. Multidimensional sensing, nonlinear transformation, combinatorial search and parallel computation are untouched.
 - It does not make implementation costs secondary. Readout, control, input generation, preparation and reuse are excluded from every frontier. Accounting for them is the open cross-substrate comparison.
-- It does not establish a fundamental retention limit. The all-coupling bound is a conjecture. Its passive-optimality counterpart (question C) is not implied even if it holds.
+- It does not establish a fundamental retention limit. The all-coupling bound is a conjecture. Its passive-optimality counterpart (question C) is not implied even if it holds. The proved whole-window bound I(X_{[t−h,t]}; Z_t) ≤ (1 + rh)·b (P2 in the [register](../03_Theory/Theorem%20register.md)) is weaker but holds for every device and every window target.
 
 ## Next Track II questions
 

@@ -31,6 +31,12 @@ Usage
   python3 certify_capacity.py record FILE.jsonl LINE [--B B] [--digits 12] [--out OUT.json]
   python3 certify_capacity.py rates RATES.json H [--B B]   (RATES.json: K[x][i][j] "p/q")
   python3 certify_capacity.py batch DATADIR OUT.json      (fixed witness list, h=0.5/1, B=10)
+  python3 certify_capacity.py records IN.jsonl OUT.json   (task cd: D, b<=B; task ret: R, b>=bmin)
+  python3 certify_capacity.py G U                         (rigorous enclosure of G(U), U rational)
+
+Retention ratio (question C): R = J4/(G(h) b), J4 = (1/2) sum_z (a-c) log(a/c).  G(u) =
+sup_gam f_h(gam,u)^2 (gam+1)/gam is enclosed by best-first branch and bound on [1e-3, 1e3]
+(monotone-factor bound and mean-value form) plus explicit analytic tail bounds outside.
 """
 import argparse
 import json
@@ -159,6 +165,9 @@ class Iv:
         with CUP:
             hi = max(a / b for a, b in pr)
         return Iv(lo, hi)
+
+    def __rtruediv__(self, o):
+        return Iv.q(o) / self
 
     def sq(self):
         with CDN:                       # exact (same precision)
@@ -296,7 +305,7 @@ def expm_enclosure(Q, h):
 
 
 # ---------------------------------------------------------------- certification
-def certify(K, h, B=None):
+def certify(K, h, B=None, bmin=None):
     """K: 2 x n x n nested lists of mpq (diagonal ignored); h: rational."""
     h = mpq(h)
     n = len(K[0])
@@ -344,6 +353,16 @@ def certify(K, h, B=None):
         eymin = e if eymin is None or e.lo < eymin.lo else eymin
         eymax = e if eymax is None or e.hi > eymax.hi else eymax
     D = Ds / one_m_rho2
+    # J4 = J_h/4 = (1/2) sum_z (a - c) log(a/c), a = P(X_{t-h}=+1, z), c = P(X_{t-h}=-1, z)
+    J4 = Iv.q(0)
+    for z in range(n):
+        if pz[z] == 0:
+            continue
+        a, c = J[0][0][z] + J[0][1][z], J[1][0][z] + J[1][1][z]
+        if not (a.lo > 0 and c.lo > 0):
+            raise ArithmeticError("a(z) or c(z) not certified positive")
+        J4 = J4 + (a - c) * (a / c).log()
+    J4 = J4 * HALF
     C0 = sum(((p[z] - p[n + z]) ** 2 / pz[z] for z in range(n) if pz[z] > 0), mpq(0))
     act = mpq(0)
     b = Iv.q(0)
@@ -354,7 +373,7 @@ def certify(K, h, B=None):
                     fl = p[x * n + i] * K[x][i][j]
                     act += fl
                     b = b + Iv.q(fl) * Iv.q(K[x][i][j] / K[x][j][i]).log()
-    r = dict(n=n, h=float(h), b=b.out(), D=D.out(), Ch=Ch.out(),
+    r = dict(n=n, h=float(h), b=b.out(), D=D.out(), Ch=Ch.out(), J4=J4.out(),
              C0=dict(exact_float=float(C0), **Iv.q(C0).out()),
              act=dict(exact_float=float(act), **Iv.q(act).out()),
              EYmin=eymin.out(8), EYmax=eymax.out(8),
@@ -363,7 +382,10 @@ def certify(K, h, B=None):
     if B is not None:
         r["B"] = float(B)
         r["b_le_B_certified"] = bool(mpq(b.hi) <= mpq(B))
-    r["_iv"] = dict(b=b, D=D)
+    if bmin is not None:
+        r["bmin"] = float(bmin)
+        r["b_ge_bmin_certified"] = bool(mpq(b.lo) >= mpq(bmin))
+    r["_iv"] = dict(b=b, D=D, J4=J4)
     return r
 
 
@@ -415,7 +437,9 @@ def rationalize(Kf, mode, digits=12):
     n = Kf.shape[1]
     Kq = [[[mpq(0)] * n for _ in range(n)] for _ in range(2)]
     for x in range(2):
-        if mode != "passive":
+        und = {frozenset((i, j)) for i in range(n) for j in range(n) if i != j and Kf[x, i, j] > 0}
+        comps = len(_components(n, und))
+        if mode != "passive" or len(und) == n - comps:   # driven, or a forest: no cycles
             for i in range(n):
                 for j in range(n):
                     if i != j and Kf[x, i, j] > 0:
@@ -446,6 +470,18 @@ def rationalize(Kf, mode, digits=12):
     return Kq, rel
 
 
+def _components(n, und):
+    par = list(range(n))
+    def f(i):
+        while par[i] != i:
+            i = par[i]
+        return i
+    for e in und:
+        i, j = tuple(e)
+        par[f(i)] = f(j)
+    return {f(i) for i in range(n)}
+
+
 def to_float(Kq):
     return np.array([[[float(v) for v in row] for row in Kx] for Kx in Kq])
 
@@ -454,18 +490,19 @@ def scale(Kq, c):
     return [[[v * c for v in row] for row in Kx] for Kx in Kq]
 
 
-def fit_budget(Kq, h, B, digits=12):
-    """If the certified b exceeds B, rescale all device rates by a rational c < 1
-    (found by a floating secant search; non-rigorous search, rigorous re-certification)."""
+def fit_budget(Kq, h, B=None, digits=12, bmin=None):
+    """If the certified b violates b <= B (or b >= bmin), rescale all device rates by a
+    rational c near 1 (floating secant search: non-rigorous search, rigorous re-certification)."""
     import change_detection_search as cds
-    r = certify(Kq, h, B)
-    if r["b_le_B_certified"]:
+    ok = lambda r: r.get("b_le_B_certified", True) and r.get("b_ge_bmin_certified", True)
+    r = certify(Kq, h, B, bmin)
+    if ok(r):
         return Kq, r, mpq(1)
     Kf = to_float(Kq)
     bf = lambda c: cds.stats(c * Kf, float(h))["b"]
     margin = 1e-10
     for _ in range(8):
-        target = float(B) * (1 - margin)
+        target = float(B) * (1 - margin) if not r.get("b_le_B_certified", True) else float(bmin) * (1 + margin)
         c0, c1 = 1.0, 1.0 - 1e-6
         f0, f1 = bf(c0) - target, bf(c1) - target
         for _ in range(30):
@@ -473,18 +510,110 @@ def fit_budget(Kq, h, B, digits=12):
                 break
             c0, c1, f0 = c1, c1 - f1 * (c1 - c0) / (f1 - f0), f1
             f1 = bf(c1) - target
-            if abs(f1) < 1e-3 * margin * float(B):
+            if abs(f1) < 1e-3 * margin * target:
                 break
         cq = round_sig(c1, digits)
         Kn = scale(Kq, cq)
-        r = certify(Kn, h, B)
-        if r["b_le_B_certified"]:
+        r = certify(Kn, h, B, bmin)
+        if ok(r):
             return Kn, r, cq
         margin *= 10
     raise RuntimeError("could not fit budget")
 
 
-def mp_independent(Kq, h, dps=80):
+# ---------------------------------------------------------------- G(u) of the retention conjecture
+def _phi(t, K=60, deriv=False):
+    """Enclosure at rational t of phi(t) = (e^t-1)/t = int_0^1 e^{ts} ds, or (deriv=True) of
+    phi'(t) = int_0^1 s e^{ts} ds = (e^t (t-1) + 1)/t^2.  Both are increasing in t."""
+    t = mpq(t)
+    if abs(t) >= mpq(1, 4):
+        e = Iv.q(t).exp()
+        if deriv:
+            return (e * (t - 1) + 1) / (t * t)
+        return (e - 1) / t if t > 0 else (1 - e) / (-t)
+    S = Iv.q(0)
+    for k in range(K - 1, -1, -1):        # phi: sum_{k<K} t^k/(k+1)!;  phi': sum (k+1) t^k/(k+2)!
+        S = S * t + (mpq(k + 1, math.factorial(k + 2)) if deriv else mpq(1, math.factorial(k + 1)))
+    # |tail| <= sum_{k>=K} |t|^k/(k+1)! <= |t|^K/((K+1)! (1-|t|)), |t| < 1/4
+    r = up(mpq(4, 3) / mpq(4) ** K / math.factorial(K + 1))
+    with CDN:
+        nr = -r
+    return S + Iv(nr, r)
+
+
+def _f_parts(ga, gb, u, ue):
+    """Interval enclosures over gam in [ga, gb] of f_h and d f_h / d gam, using monotone factors."""
+    G = Iv(dn(ga), up(gb))
+    ph = Iv(_phi((1 - gb) * u).lo, _phi((1 - ga) * u).hi)
+    dph = Iv(_phi((1 - gb) * u, deriv=True).lo, _phi((1 - ga) * u, deriv=True).hi)
+    ex = Iv(Iv.q(-gb * u).exp().lo, Iv.q(-ga * u).exp().hi)            # e^{-gam u}
+    r1 = Iv(dn(ga / (ga + 1)), up(gb / (gb + 1)))                       # gam/(gam+1)
+    r2 = Iv(dn(1 / (gb + 1) ** 2), up(1 / (ga + 1) ** 2))               # 1/(gam+1)^2
+    t1 = Iv((ue * ga * Iv.q(ph.lo)).lo, (ue * gb * Iv.q(ph.hi)).hi)    # gam u e^{-u} phi, monotone
+    t2 = Iv((Iv.q(r1.lo) * Iv.q(ex.lo)).lo, (Iv.q(r1.hi) * Iv.q(ex.hi)).hi)
+    f = t1 + t2
+    df = ue * (ph - G * u * dph) + ex * (r2 - r1 * u)
+    return G, f, df
+
+
+def g_box(ga, gb, u):
+    """Enclosure of g(gam) = f_h(gam,u)^2 (gam+1)/gam over gam in [ga, gb], 0 < ga <= gb, where
+    (retention_falsification.f_h)  f_h = gam (e^{-gam u} - e^{-u})/(1-gam) + gam e^{-gam u}/(gam+1)
+                                     = gam u e^{-u} phi((1-gam)u) + gam e^{-gam u}/(gam+1).
+    Upper bound = min(monotone-factor bound, mean-value form g(m) + g'([ga,gb]) (gam - m))."""
+    ga, gb, u = mpq(ga), mpq(gb), mpq(u)
+    ue = Iv.q(u) * Iv.q(-u).exp()
+    G, f, df = _f_parts(ga, gb, u, ue)
+    assert f.lo > 0
+    glo = (Iv(f.lo, f.lo).sq() * (1 + 1 / gb)).lo
+    ghi = (Iv(f.hi, f.hi).sq() * (1 + 1 / ga)).hi
+    if ga < gb:
+        m = (ga + gb) / 2
+        _, fm, _ = _f_parts(m, m, u, ue)
+        gm = fm.sq() * (1 + 1 / m)
+        dg = 2 * f * df * (1 + 1 / G) - f.sq() / G.sq()
+        mv = (gm + dg * Iv(dn(ga - m), up(gb - m))).hi
+        ghi = min(ghi, mv)
+    return glo, ghi
+
+
+def certify_G(u, tol=mpq(1, 10 ** 30), max_boxes=200000):
+    """Rigorous [G_lo, G_hi] for G(u) = sup_{gam>0} f_h(gam,u)^2 (gam+1)/gam (u > 0).
+    Tails: for gam <= g0 < 1, f_h <= gam*c0 with c0 = (1-e^{-u})/(1-g0) + 1, so g <= g0(1+g0)c0^2;
+    for gam >= G1 > 1, f_h <= G1/(G1-1) e^{-u} + e^{-G1 u}, so g <= (that)^2 (G1+1)/G1.
+    Middle [g0, G1]: best-first branch and bound with g_box."""
+    import heapq
+    u = mpq(u)
+    g0, G1 = mpq(1, 1000), mpq(1000)
+    emu = Iv.q(-u).exp()
+    c0 = (1 - emu) / (1 - g0) + 1
+    tail0 = (c0.sq() * (g0 * (1 + g0))).hi
+    tail1 = ((emu * (G1 / (G1 - 1)) + Iv.q(-G1 * u).exp()).sq() * ((G1 + 1) / G1)).hi
+    glo = mpfr(0)
+    lo, hi = g_box(g0, G1, u)
+    heap = [(-mpq(hi), g0, G1)]
+    nbox = 0
+    while heap:
+        nh, a, b = heapq.heappop(heap)
+        if -nh - mpq(glo) <= tol or nbox >= max_boxes:
+            heapq.heappush(heap, (nh, a, b))
+            break
+        m = (a + b) / 2 if b <= 2 * a else round_sig(math.sqrt(float(a) * float(b)), 6)
+        assert a < m < b
+        pl, _ = g_box(m, m, u)
+        glo = max(glo, pl)
+        for (x, y) in ((a, m), (m, b)):
+            l2, h2 = g_box(x, y, u)
+            glo = max(glo, l2)
+            heapq.heappush(heap, (-mpq(h2), x, y))
+            nbox += 1
+    ghi = max(-heap[0][0], mpq(tail0), mpq(tail1))
+    gmax = min(heap)[1]
+    return dict(lo=glo, hi=up(ghi), boxes=nbox, tail_small=float(tail0), tail_large=float(tail1),
+                argmax_approx=float(gmax))
+
+
+def mp_independent(Kq, h, dps=80, want_j4=False):
     """Independent non-interval recomputation (mpmath lu_solve + expm) on the exact rates."""
     import mpmath as mp
     mp.mp.dps = dps
@@ -505,6 +634,13 @@ def mp_independent(Kq, h, dps=80):
         ey = sum((1 if y == x else -1) * p[y * n + w] * P[y * n + w, x * n + z]
                  for y in range(2) for x in range(2) for w in range(n))
         D += (ey - rho * pz) ** 2 / pz
+    if want_j4:
+        J4 = mp.mpf(0)
+        for z in range(n):
+            a = sum(p[w] * P[w, x * n + z] for w in range(n) for x in range(2))
+            c = sum(p[n + w] * P[n + w, x * n + z] for w in range(n) for x in range(2))
+            J4 += (a - c) * mp.log(a / c) / 2
+        return D / (1 - rho ** 2), J4
     return D / (1 - rho ** 2)
 
 
@@ -551,6 +687,77 @@ def select_best(datadir, mode, n, h, B):
                     and r["B"] == B and "K" in r and (best is None or r["D"] > best[0]["D"])):
                 best = (r, f"{f}:{i}")
     return best
+
+
+def _mp_minus(x, ivl):
+    """(x - lo, x - hi) as floats for an mpmath value x and an interval; x inside <=> (>=0, <=0)."""
+    return [float(x - x.context.mpf(int(mpq(e).numerator)) / int(mpq(e).denominator))
+            for e in (ivl.lo, ivl.hi)]
+
+
+def run_record2(rec, Gcache, digits=12, src=None):
+    """Certify one record of the cap-free recheck (task cd: D and b <= B; task ret: R and b >= bmin)."""
+    import change_detection_search as cds
+    import retention_falsification as rf
+    mode = "passive" if rec.get("passive_by_structure") else "driven"
+    h = q_of(repr(rec["h"]))
+    B = q_of(repr(rec["B"])) if rec["task"] == "cd" else None
+    bmin = q_of(repr(rec["bmin"])) if rec["task"] == "ret" else None
+    Kq, rel = rationalize(rec["K"], mode, digits)
+    Kq, r, c = fit_budget(Kq, h, B, digits, bmin=bmin)
+    iv = r.pop("_iv")
+    Kf = to_float(Kq)
+    pas = []
+    for x in range(2):
+        nc, z, am = cycle_affinities(Kq, x)
+        pas.append(dict(x=x, n_cycles=nc, all_affinities_exactly_zero=z, max_abs_affinity_ub=am))
+    out = dict(src=src, task=rec["task"], fam=rec["fam"], n=rec["n"], h=rec["h"],
+               budget=("b<=%g" % float(B)) if B is not None else ("b>=%g" % float(bmin)),
+               mode=mode, passive_exact=all(p_["all_affinities_exactly_zero"] for p_ in pas),
+               max_abs_affinity=max(p_["max_abs_affinity_ub"] for p_ in pas), passivity=pas,
+               digits=digits, max_rel_rounding=rel, budget_scale=q_str(c),
+               budget_certified=r.get("b_le_B_certified", r.get("b_ge_bmin_certified")),
+               b=r["b"], record_value=rec["value"], record_b=rec["b"], certified=r)
+    if rec["task"] == "cd":
+        val = iv["D"]
+        fl = cds.stats(Kf, float(h))
+        dmp = mp_independent(Kq, h)
+        out["cross_check"] = dict(float_on_rational=fl["D"], float_b=fl["b"],
+                                  mp80_minus_cert=_mp_minus(dmp, val))
+    else:
+        if h not in Gcache:
+            Gcache[h] = certify_G(h)
+        Gd = Gcache[h]
+        Giv = Iv(Gd["lo"], Gd["hi"])
+        val = iv["J4"] / (Giv * iv["b"])
+        fl = rf.stats(Kf, float(h))
+        Gf = rf.G(float(h))
+        _, j4mp = mp_independent(Kq, h, want_j4=True)
+        out["G"] = dict(lo=dec(Gd["lo"], "down", 25), hi=dec(Gd["hi"], "up", 25), boxes=Gd["boxes"],
+                        argmax_approx=Gd["argmax_approx"], float_G=Gf)
+        out["J4"] = r["J4"]
+        out["cross_check"] = dict(float_on_rational=fl["J4"] / (Gf * fl["b"]), float_J4=fl["J4"],
+                                  float_b=fl["b"], mp80_J4_minus_cert=_mp_minus(j4mp, iv["J4"]))
+    out["value"] = val.out()
+    out["cross_check"]["float_minus_cert_lo"] = float(mpq(out["cross_check"]["float_on_rational"]) - mpq(val.lo))
+    out["K_rational"] = [[[q_str(v) for v in row] for row in Kx] for Kx in Kq]
+    return out
+
+
+def records(inpath, outpath):
+    Gc, res = {}, []
+    for i, l in enumerate(open(inpath)):
+        rec = json.loads(l)
+        w = run_record2(rec, Gc, src=f"{os.path.basename(inpath)}:{i}")
+        res.append(w)
+        print(f"{i:2d} {w['task']} h={w['h']} {w['budget']:6s} n={w['n']:2d} {w['fam']:13s} "
+              f"passive={w['passive_exact']!s:5s} val=[{w['value']['lo'][:14]}, {w['value']['hi'][:14]}] "
+              f"b=[{w['b']['lo'][:13]}, {w['b']['hi'][:13]}] ok={w['budget_certified']} "
+              f"scale={float(q_of(w['budget_scale'])):.12f} rec={w['record_value']:.12f}", flush=True)
+    meta = dict(model="r=theta=1 telegraph input; see certify_capacity.py docstring", prec_bits=PREC,
+                R="R = J4/(G(h) b), J4 = (1/2) sum_z (a-c) log(a/c); G(h) enclosed by certify_G",
+                note="Enclosures are for the rational rates K_rational listed.")
+    json.dump(dict(meta=meta, records=res), open(outpath, "w"), indent=1)
 
 
 def batch(datadir, outpath):
@@ -610,6 +817,22 @@ def check():
     # 3. passive rationalization gives exactly zero cycle affinities
     Kp, _ = rationalize(np.array(json.loads(json.dumps(_passive_example()))), "passive", 12)
     assert all(cycle_affinities(Kp, x)[1] for x in range(2))
+    # 4. G(u): point enclosures of g = f_h^2 (g+1)/g contain a direct 60-digit evaluation of
+    #    retention_falsification.f_h (incl. gam = 1), and the certified G brackets the float G
+    import retention_falsification as rf
+    mp.mp.dps = 60
+    tomp = lambda v: mp.mpf(int(mpq(v).numerator)) / int(mpq(v).denominator)
+    for u in (mpq(1, 2), mpq(1)):
+        um = tomp(u)
+        for gam in (mpq(1, 3), mpq(1), mpq(1001, 1000), mpq(7, 2), mpq(50)):
+            gm = tomp(gam)
+            f = (gm * um * mp.exp(-gm * um) if gam == 1 else
+                 gm * (mp.exp(-gm * um) - mp.exp(-um)) / (1 - gm)) + gm * mp.exp(-gm * um) / (gm + 1)
+            v = f ** 2 * (gm + 1) / gm
+            lo_, hi_ = g_box(gam, gam, u)
+            assert tomp(lo_) - mp.mpf(10) ** -50 <= v <= tomp(hi_) + mp.mpf(10) ** -50, (u, gam)
+        G = certify_G(u, tol=mpq(1, 10 ** 12))
+        assert float(G["lo"]) - 1e-12 <= rf.G(float(u)) <= float(G["hi"]) + 1e-12
     print("checks passed")
 
 
@@ -629,7 +852,7 @@ def _passive_example():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["check", "record", "rates", "batch"])
+    ap.add_argument("mode", choices=["check", "record", "rates", "batch", "records", "G"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--B", type=str, default=None)
     ap.add_argument("--digits", type=int, default=12)
@@ -648,6 +871,11 @@ def main():
         r = certify(K, q_of(a.args[1]), None if a.B is None else q_of(a.B))
         r.pop("_iv")
         print(json.dumps(r, indent=1))
+    elif a.mode == "records":
+        records(a.args[0], a.args[1])
+    elif a.mode == "G":
+        G = certify_G(q_of(a.args[0]))
+        print(json.dumps(dict(G, lo=dec(G["lo"], "down", 30), hi=dec(G["hi"], "up", 30)), indent=1))
     else:
         batch(a.args[0], a.args[1])
 

@@ -172,3 +172,35 @@ The user asked to continue with Track II. The roles were the same as in §7: Cla
 1. *Proof target shared by Tracks I and II.* A finite-coupling passive upper bound, either for change detection at (h, b) = (0.5, 10) below 0.592, or for retention at (0.5, 3) below 0.5585. Either would turn the "fuel substitutes for state count" pattern into a theorem.
 2. *Sharpen the arrow-of-time bound.* Combine it with a bound on past information; this depends on problem A.
 3. *Next Track II tasks.* Use the flip-statistic generalization of §4a (event counting or rate estimation) to test whether the universal I ≤ hσ structure, and the fuelled-timer advantage, carry over to counting tasks.
+
+## 9. Session of 29 November 2026, late: passive versus driven, after an external review
+
+**Input.** An external assessment recommended three things: (0) reconcile the arrow-of-time bound with Bo, Del Giudice and Celani (2015), and consolidate; (1) turn the numerical driven-over-passive advantage into a certified separation, or explain why it fails; (2) keep the task-mechanism synthesis central.
+
+**Roles.**
+- Claude orchestrated the session, ran the Slurm phases and wrote the notes.
+- Codex worked on separation theory (two rounds) and refereed the whole-window bound.
+- One Claude agent read the literature (Bo et al. in full, clocks, counting).
+- Another Claude agent built the interval-arithmetic certifier.
+
+**Done.**
+- *Correction (P0).* D6 is a corollary of Bo et al. Eq. 6 plus F ⊥ X_t, and Bo et al.'s route also gives the stronger conditional bound. The novelty text and register entry are corrected, and the literature note now covers the full reading, including the proofs.
+- *Exact results* ([passive versus driven](../03_Theory/Passive%20versus%20driven%20separation.md); register P1–P4):
+  - forest lemma: driving matters only through fixed-input cycles;
+  - whole-window bound I(X_{[t−h,t]}; Z_t) ≤ (1 + rh)·b for every device, audited;
+  - kinetic-only input coupling forces fuel: passive b ≤ δ/4, with a certified flat-energy driven witness;
+  - tracking: passive devices suffice at fixed work.
+- *Main finding: a negative result.* The numerical "fuel substitutes for state count" pattern (D5, R6) was an artefact of the passive parameterization, whose energy span was capped at 20 k_BT. With cap-free passive families, together with projection, forest pruning and re-polishing (about 1900 cluster tasks), passive devices match the driven records.
+  - Certified examples: change detection 0.409570 vs 0.409569 (n = 4), 0.505725 vs 0.505743 (n = 6) and 0.562341 vs 0.563767 (n = 8), all at h = 0.5, b ≤ 10.
+  - Retention R = 0.581239 (passive) vs 0.558340 (driven) at (0.5, 3).
+  - The withdrawn claims are labelled in place in the synthesis, the change-detection and retention notes, and the experiment notes.
+- *Certification tool.* `certify_capacity.py` gives rigorous enclosures of b, D, R (including G(h)) and A, and checks exact passivity.
+
+**Dead end and open problem.**
+- *Dead end.* A certified passive upper bound at fixed n (Codex): no reduction to few dimensions is justified, and the unbounded-rate boundary prevents a compact search.
+- *Open problem.* Passive sufficiency for history tasks (C*_P = C*_D at fixed n and b) is supported numerically but unproved.
+
+**Next decision (needs the user).** No separation exists in the frozen class without added constraints, as far as the evidence goes. Three directions are possible:
+- (a) *Extend the input class.* Use a hidden-state input with phase or periodic structure, with honest σ_input accounting, and look for a task where free-running, fuel-driven timing is necessary (Codex's candidate: phase inference between rare reset events).
+- (b) *Attempt a proof of passive sufficiency*, for example for the low-work slope κ or for retention.
+- (c) *Return to Track II*, using "event-triggered timing is paid by the input; fuel is needed only when the input cannot pay" as the working principle, and test it on counting and timing tasks.
