@@ -9,7 +9,8 @@
 **Status (29 November 2026).** The statements below are labelled individually as proved, leading order, numerical or open.
 - *Codex.* Derived the theory in §§1–4, proved the fixed-generator sparse-excursion formula and computed the two-state sparse values.
 - *Claude.* Checked those results numerically, extended the two-bit formula to all couplings, and ran the cluster search in the [experiment note](../04_Experiments/Change%20detection%20search.md).
-- *Audit.* Codex independently audited the search (see that note).
+- *Audit.* Codex independently audited the search (see that note) and Claude's all-coupling two-bit formula (verdict: correct).
+- *Uniform bound.* The bound of §4a was proved by Codex and checked by Claude.
 - *Novelty.* No claim is made. The weak-coupling statement is an instance of standard second-order response (compare [Basu et al. 2015](../01_Literature/Basu%20et%20al%202015.md)). A targeted literature search (about 12 searches) found no source stating the work-budget results; that is not evidence of a gap.
 
 ## Setting
@@ -43,7 +44,7 @@ The model, units and accounting are the frozen specification of the [tracking-bo
 
 **Contrast.** For the linear targets X_{t−h}, weak coupling is where capacity per unit work is *largest* (factor G(rh), [R1](Theorem%20register.md#retention-past-targets)). For the comparison target, linear response is blind. Every device in the linear-response regime is asymptotically useless per unit work. This mirrors the Volterra-series fact that even functionals of a symmetric input need even-order kernels.
 
-**Two-bit comparator, exact at all couplings (Codex leading order; Claude exact extension).** Consider two direct bits on the same input, with rates γ_i and couplings η_i, and with a decoder that reads the sign product s₁s₂. Conditional on the input history the bits are exactly independent, with E[s_i | history] = η_iF_i, where F_i = γ_i∫₀^∞e^{−γ_i u}X_{t−u}du. Hence
+**Two-bit comparator, exact at all couplings (Codex leading order; Claude exact extension, audited by Codex: correct).** Consider two direct bits on the same input, with rates γ_i and couplings η_i, and with a decoder that reads the sign product s₁s₂. Conditional on the input history the bits are exactly independent, with E[s_i | history] = η_iF_i, where F_i = γ_i∫₀^∞e^{−γ_i u}X_{t−u}du. Hence
 
     D_h = η₁²η₂² H₁₂² / [(1−ρ²)(1 − η₁²η₂² c₁₂²)],   b = Σ_i q_i η_i atanh η_i,
 
@@ -86,7 +87,30 @@ These are independent computations, but neither is a certified global maximum. O
 
 With prepared mixtures (a visible branch label), both b and Var(E[Y|Z]) are branch averages. The achievable region is then the convex hull of single-device points together with the idle point (0, 0).
 - Let κ* = sup D_h/b. If a finite-work device attains it at b*, the frontier is exactly κ*·b on [0, b*], realized by time-sharing that device with idle.
-- *Open.* Finiteness of κ* and its attainment are open (§6).
+- *Status.* κ* is finite (§4a). Its attainment is open.
+
+## 4a. A uniform arrow-of-time bound (proved)
+
+**Theorem (Codex, 29 November; checked by Claude).** For every h > 0 and every device in the frozen class, passive or driven, of any size and with any rates,
+
+    I(Y; Z_t) ≤ h·σ,    D_h ≤ [2h/(1 − e^{−2h})]·b,
+
+where σ = r·b is the total stationary entropy production rate (natural logarithms, r = 1). In physical units the first inequality reads I(X_tX_{t−h}; Z_t) ≤ h·Ẇ_tot/(k_BT): it is independent of the signal rate. Consequently κ*(h) = sup D_h/b is finite, with κ*(h) ≤ 2h/(1−e^{−2h}). This gives 1.58, 2.31, 4.07 and 8.0 at h = 0.5, 1, 2, 4.
+
+*Proof.*
+1. **Path reversal.** Let P be the stationary law of the joint path (X_s, Z_s) on a window of length h, and let Q be the law of the time-reversed path. For a stationary jump process with reciprocal support, KL(P‖Q) = h·σ, where σ is the total (Schnakenberg) entropy production rate. This is the standard path-likelihood identity (Seifert 2005; Kawai, Parrondo and Van den Broeck 2007; not re-read this session). Signal edges carry no medium entropy, so σ = b.
+2. **Mapping.** Apply φ(path) = (X_endX_start, Z_end). Under P its law is the law of (Y, Z_t). Under Q it is the P-law of (X_{t−h}X_t, Z_{t−h}).
+3. **Decorrelation.** X is autonomous, so given (X_{t−h}, Z_{t−h}) the future telegraph increments are independent of Z_{t−h}. Hence E[X_{t−h}X_t | X_{t−h}, Z_{t−h}] = ρ, and the Q-image of φ is exactly the product P_Y ⊗ P_Z.
+4. **Data processing and Pinsker.** Data processing gives I(Y; Z_t) = KL(φ_*P ‖ φ_*Q) ≤ KL(P‖Q) = hσ. Binary Pinsker gives Var(E[Y|Z]) ≤ 2I. ∎
+
+**Interpretation.** Knowing whether the signal changed requires the device to break time-reversal symmetry over the window. Under reversal the readout moves to the start of the window, where it cannot know the comparison. The same argument fails for the linear past target X_{t−h}: its reversed image (X_t, Z_{t−h}) is not independent.
+
+**Immediate corollary.** The same map with φ = (X_start, Z_end) gives KL(P(X_{t−h}, Z_t) ‖ P(X_t, Z_{t−h})) ≤ hσ. Work bounds the asymmetry between retaining the past and predicting the future.
+
+**Checks and tightness.**
+- *Numerical check.* The inequality holds for all 248 stored optimized devices.
+- *Tightness.* It is loose: the best I/(hσ) found is 0.12, 0.067, 0.028 and 0.008 at h = 0.5, 1, 2, 4, and the best D/b is 8% of the bound at h = 0.5 and under 1% at h = 4.
+- *The sharp constant is open.* The bound grows with h while the true κ falls. Information about X_{t−h} itself decays, and the argument does not use that.
 
 ## 5. Numerical frontier (cluster search; details in the [experiment note](../04_Experiments/Change%20detection%20search.md))
 
@@ -99,17 +123,18 @@ With prepared mixtures (a visible branch label), both b and Var(E[Y|Z]) are bran
 | 2 | 0.104 | 0.073 | 0.0010 / 0.000011 | 0.312 (81-state fast+slow array) | 0.475 |
 | 4 | 0.063 | 0.016 | 0.0006 / 0.000006 | 0.134 (81-state fast+slow array) | 0.180 |
 
-**Three regimes.**
+**Regimes and comparisons.**
 1. *Low work.* The frontier is nearly linear, D ≈ κ·b, from b ≈ 10⁻⁴ to b ≈ 1. It is realized by rare-excursion devices or by moderate-work persistence detectors run continuously. Symmetric weakly coupled designs fall short by factors of about 100–170 at b = 0.01.
 2. *Moderate work.* At h = 1, the best device (6-state passive ladder, b ≈ 0.71, D/b = 0.1280) is a **persistence detector**. It is approximately, not exactly, sign-symmetric.
    - *Committed states.* m₀ ≈ ±0.845 and E[Y|z] = 0.722. A committed state is stable while the input agrees. After a flip one exit rate jumps to about 5·10⁴, which resets it at once.
    - *Other states.* Two central states have m₀ ≈ 0 and E[Y|z] = −0.07 and 0.22; two more have m₀ ≈ ±0.29 and E[Y|z] = 0.32. Commitment rebuilds through these states while the input persists.
    - *Interpretation.* The device qualitatively resembles a flip-reset timer (Codex audit). It is not a literal timer.
-3. *High work.* Capacity grows with state count. Two-state devices saturate at D ≈ 0.05. At h ≥ 1 the best designs are graded fast+slow comparators, i.e. two populations of bits with different rates. At h = 0.5 an 8-state driven ring does slightly better.
+3. *One graded timescale versus two.* Arrays of identical symmetric bits are the family that [approaches the RC element](Restricted%20cross-substrate%20work%20comparison.md#an-array-of-binary-memories-approaches-the-rc-observation) in the weak-per-bit limit. A 32-bit array reaches D = 0.40, 0.36, 0.23 and 0.085 at b = 10 for h = 0.5, 1, 2, 4. Two populations of 8 bits each with different rates reach 0.53, 0.47, 0.31 and 0.13. So one graded timescale loses to two by a factor of 1.3–1.6. This is the change-detection analogue of the multi-horizon finding that simultaneous demands need several timescales. *Caveat.* The optimized arrays need not lie in the weak-per-bit regime, so this is not a statement about the RC element itself.
+4. *High work.* Capacity grows with state count. Two-state devices saturate at D ≈ 0.05. At h ≥ 1 the best designs are graded fast+slow comparators, i.e. two populations of bits with different rates. At h = 0.5 an 8-state driven ring does slightly better.
 
 ## 6. Open problems
 
-- **Finiteness of κ*.** Is there a uniform bound D_h ≤ K(h)·b over all finite devices? The tracking theorem controls only the current endpoint, and Y is independent of it. No past-information bound for all devices is proved in this repository ([conjecture A](Nonlinear%20retention%20conjecture.md) is open). The numerical κ levels off at 0.127–0.128 (h ≤ 1) for 3–8 states, but this is not a proof.
+- **Sharp κ*(h).** Finiteness is proved (§4a), but the bound exceeds the best devices found by factors of 12 (h = 0.5) to 130 (h = 4). The numerical κ levels off at 0.127–0.128 (h ≤ 1) for 3–8 states. A bound that also captures the decay of past information is needed.
 - **Exact κ₂(h).** Codex's sparse formula is a rigorous lower bound. It is not proved that the sparse family is optimal among two-state devices.
 - **Growth with size at high work.** It is unknown whether the gap to the timer benchmark closes, and at what state count and work.
 - **Activity.** Rare-excursion designs have small mean activity, but they rely on very fast resets. Joint work–activity costs are not studied.
