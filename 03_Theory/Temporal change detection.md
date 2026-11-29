@@ -98,7 +98,7 @@ With prepared mixtures (a visible branch label), both b and Var(E[Y|Z]) are bran
 where σ = r·b is the total stationary entropy production rate (natural logarithms, r = 1). In physical units the first inequality reads I(X_tX_{t−h}; Z_t) ≤ h·Ẇ_tot/(k_BT): it is independent of the signal rate. Consequently κ*(h) = sup D_h/b is finite, with κ*(h) ≤ 2h/(1−e^{−2h}). This gives 1.58, 2.31, 4.07 and 8.0 at h = 0.5, 1, 2, 4.
 
 *Proof.*
-1. **Path reversal.** Let P be the stationary law of the joint path (X_s, Z_s) on a window of length h, and let Q be the law of the time-reversed path. For a stationary jump process with reciprocal support, KL(P‖Q) = h·σ, where σ is the total (Schnakenberg) entropy production rate. This is the standard path-likelihood identity (Seifert 2005; Kawai, Parrondo and Van den Broeck 2007; not re-read this session). Signal edges carry no medium entropy, so σ = b.
+1. **Path reversal.** Let P be the stationary law of the joint path (X_s, Z_s) on a window of length h, and let Q be the law of the time-reversed path. For a stationary jump process with reciprocal support, KL(P‖Q) = h·σ, where σ is the total (Schnakenberg) entropy production rate. This is the standard path-likelihood identity for stationary Markov jump processes. [Roldán and Parrondo (2012)](../01_Literature/Roldan%20and%20Parrondo%202010-2012.md), Eqs. 8 and 13–15, give it per step for a fully observed chain; the finite-window continuous-time form follows directly. The concept of dissipation as forward/backward relative entropy is from [Kawai, Parrondo and Van den Broeck (2007)](../01_Literature/Kawai%20et%20al%202007.md), for Hamiltonian systems. Signal edges carry no medium entropy, so σ = b.
 2. **Mapping.** Apply φ(path) = (X_endX_start, Z_end). Under P its law is the law of (Y, Z_t). Under Q it is the P-law of (X_{t−h}X_t, Z_{t−h}).
 3. **Decorrelation.** X is autonomous, so given (X_{t−h}, Z_{t−h}) the future telegraph increments are independent of Z_{t−h}. Hence E[X_{t−h}X_t | X_{t−h}, Z_{t−h}] = ρ, and the Q-image of φ is exactly the product P_Y ⊗ P_Z.
 4. **Data processing and Pinsker.** Data processing gives I(Y; Z_t) = KL(φ_*P ‖ φ_*Q) ≤ KL(P‖Q) = hσ. Binary Pinsker gives Var(E[Y|Z]) ≤ 2I. ∎
@@ -152,4 +152,12 @@ where σ = r·b is the total stationary entropy production rate (natural logarit
 - *Sensory adaptation.* [Sartori et al. (2014)](../01_Literature/Sartori%20et%20al%202014.md) and [Lan et al. (2012)](../01_Literature/Lan%20et%20al%202012.md) study fast-activity/slow-memory comparators under step stimuli. Sartori et al. bound work by measured information; Lan et al. give an energy–speed–accuracy trade-off.
 - *Logic gates.* [Wolpert and Kolchinsky (2020)](../01_Literature/Wolpert%20and%20Kolchinsky%202020.md) give clocked-gate costs for logic circuits, including XOR.
 
-None of these studies a stationary-signal work budget for a comparison target.
+- *Arrow-of-time bounds (for §4a).*
+  - [Roldán and Parrondo (2012)](../01_Literature/Roldan%20and%20Parrondo%202010-2012.md): coarse-grained KL lower bounds on dissipation.
+  - [Roldán et al. (2015)](../01_Literature/Roldan%20et%20al%202015.md): decision times for telling time's arrow apart, with no sensor or mutual information.
+  - [Ohga, Ito and Kolchinsky (2023)](../01_Literature/Ohga%20et%20al%202023.md), full text read. Eq. 3 bounds a normalized short-lag asymmetry of two-time cross-correlations by the cycle affinity; the finite-lag version is conjectural (their Appendix C).
+    - Their result contains no mutual-information bound, and §4a does not follow from it.
+    - The two results are related in spirit, since both make time-asymmetric statistics cost dissipation, but they are logically independent.
+    - Their quantities are two-point, whereas the change target requires three-point correlations such as ⟨Z_tX_tX_{t−h}⟩.
+
+None of these studies a stationary-signal work budget for a comparison target. The specific step in §4a was not found in the sources read (about 20 searches in total). That step chooses a readout whose time-reversed law factorizes because the input is autonomous, so the path KL becomes a mutual information about a temporal feature. This is not evidence that it is new.
