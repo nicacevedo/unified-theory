@@ -62,3 +62,30 @@ Combined with Codex's long-delay result, this gives the repository's first *expl
 ## 4. Decision rule
 
 Keep the plan's rule: pursue a question only if resolving it improves the ability to decide which physical system is preferable for a task under constraints. A strong additional filter is whether the result holds over a *class* of mechanisms. A comparison of two fixed designs should now be justified as a test of a class-level statement.
+
+## 5. Plan after the external review of revision 79d2838 (28 November, late)
+
+The review's main points were accepted, with two qualifications.
+- Its new prediction identity, C_future(u) = e^{−2ru}C, was already a corollary in the repository.
+- Several of its audit concerns (prepared mixtures, irreducible approximation, mixing time) were already treated in the notes, but not stated prominently.
+
+**Two tracks.**
+- *Track I, fundamental bounds.* Tracking, activity and retention results are kept in separate modules, with a [theorem register](../03_Theory/Theorem%20register.md).
+- *Track II, unified theory.* General principles and new task families, recorded in the [theoretical synthesis](Theoretical%20synthesis.md).
+
+The retention conjecture is a focused Track I problem, not the centre of the project. Proof attempts are time-boxed and must name a specific intermediate result.
+
+**Roles.**
+- No agent certifies its own results.
+- Claude-authored results are audited by Codex; Codex-authored results by an independent Claude referee.
+- Literature and falsification run as separate agents that own their own files (`01_Literature/`, `04_Experiments/retention_falsification.py`).
+
+**Milestone checklist (review §13).**
+- [x] Freeze the model and notation: a frozen specification in the hub and in the conjecture module.
+- [x] Separate established results from conjectures: modules plus the register.
+- [x] Independently verify the exact tracking and activity frontiers. No errors were found; eight wording fixes were applied.
+- [x] Audit the weak-coupling passive-replacement argument. An error in the dissipation step was found and corrected; the conclusion holds; uniformity is open.
+- [ ] Review Mancini et al. and Chen & Limmer in depth (literature agent running).
+- [x] Separate the universal bound, sharpness and passive optimality: questions A, B and C.
+- [ ] Targeted counterexample searches (falsification agent running).
+- [x] Extract implications for the unified theory: the synthesis note, plus the new multi-horizon module.

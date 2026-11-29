@@ -1,0 +1,56 @@
+# Theoretical synthesis: what the thermodynamic module says about computational suitability
+
+**Purpose.** This note keeps the thermodynamic tracking and retention results (Track I) connected to the project's central question (Track II). That question is how physical mechanisms, computational capabilities and resource requirements determine which systems suit which tasks, and why. The note interprets results recorded elsewhere and adds no new theorem. Evidence levels are in the [theorem register](../03_Theory/Theorem%20register.md).
+
+Written 28 November 2026 (late), after the external review of revision 79d2838.
+
+## The common object: task-dependent achievable regions
+
+For a task τ, an admissible device class S_adm and a resource vector, define the achievable region
+
+    V(τ) = { (L_τ(S), W(S), A(S), R(S)) : S ∈ S_adm },
+
+where L_τ is the task loss, W the modeled work, A the activity and R any further resources. Every result in the module is a statement about one projection of one such region.
+
+| Result | Task τ | Projection of V(τ) | Extremal architecture |
+| --- | --- | --- | --- |
+| [Tracking theorem](../03_Theory/Thermodynamic%20tracking%20bound.md#theorem-current-target) | estimate X_t, squared error | capacity versus work | fast direct bit (supremum) |
+| [Joint frontier](../03_Theory/Tracking%20and%20activity%20frontiers.md#a-joint-workactivity-capacity-bound) | estimate X_t | capacity versus work and activity | gated memory: time-sharing between a direct bit and an idle state |
+| [Classification frontier](../03_Theory/Tracking%20and%20activity%20frontiers.md#a-different-task-classify-the-current-signal) | sign of X_t | error versus work and activity | single direct bit |
+| [Weak-coupling retention](../03_Theory/Weak-coupling%20retention.md) | estimate X_{t−h} | capacity versus work, low work | single mode at rate γ*(h) |
+| [Multi-horizon](../03_Theory/Multi-horizon%20capability.md) | several horizons at once | profile or operator versus work | one compromise mode (linear objectives), or several modes (simultaneous requirements) |
+| [Retention conjecture](../03_Theory/Nonlinear%20retention%20conjecture.md) | estimate X_{t−h} | capacity versus work, all couplings | unknown |
+
+## Four principles, each with its proved instance and its limit
+
+1. **Computational equivalence.**
+   - *Instance.* For one-time decisions about the current state of a fixed Markov signal, every finite device is equivalent to prepared passive two-state branches at no more modeled work and the same activity. At weak coupling, every device is equivalent per unit work to a convex combination of single relaxation modes.
+   - *Limit.* The equivalence is one-time and decision-specific. It fails for temporal tasks: two devices with identical one-time laws and mean resources can differ on a past target. It also assumes free branch preparation and readout, and ignores implementation costs.
+
+2. **Convexification creates heterogeneous optima.**
+   - *Instance.* Mixing simple mechanisms generates the convex hull of their resource–capability vectors:
+     - the gated memory is the convexification of the direct-bit frontier with the idle device;
+     - multi-mode devices convexify single-mode retention.
+   - *Requirements.* The selection must be independent of the input, the decoder must see the selected component, and resources must add.
+   - *Consequence.* When the specification is a linear objective, extreme points suffice, so one simple mechanism is optimal. When it is a set of simultaneous requirements, interior points can be needed, so a heterogeneous architecture is optimal. This holds for the work–activity pair and for the multi-horizon profile alike.
+
+3. **Resource-dependent architecture.**
+   - *Instance.* The work-optimal current-target device switches from a direct bit to a gated memory below an explicit activity threshold A_crit(C) ∼ 3r/(2C).
+   - *Limit.* Activity counts jumps, not switching energy, time or hardware.
+
+4. **Task-dependent physical suitability.**
+   - *Instance.* Saturating binary states are best for present tracking, because they have no Jensen loss. A graded RC observation beats every single direct bit for long-horizon retention at high work. Simultaneous present-and-past requirements are met by fast-plus-slow combinations that no single direct bit can match at any work.
+   - *Limit.* These are ideal benchmark comparisons, not rankings of complete substrates.
+
+## What the module does **not** show
+
+- It does not show that physical substrates are interchangeable outside the studied task class. The class is one-time and temporal estimation of an autonomous binary or finite Markov signal from a single device state. Multidimensional sensing, nonlinear transformation, combinatorial search and parallel computation are untouched.
+- It does not make implementation costs secondary. Readout, control, input generation, preparation and reuse are excluded from every frontier. Accounting for them is the open cross-substrate comparison.
+- It does not establish a fundamental retention limit. The all-coupling bound is a conjecture. Its passive-optimality counterpart (question C) is not implied even if it holds.
+
+## Next Track II questions
+
+1. **Multi-task specifications.** Find exact frontiers for simultaneous requirements beyond weak coupling, and with activity, to learn when the number of distinct timescales is forced by the task.
+2. **Reuse and preparation.** Charge the gated memory and the branch mixtures for preparation, readout and mixing time. Does convexification survive once the gate is a physical controller?
+3. **Cross-substrate implementation comparison.** Return to RC versus molecular versus CMOS implementations of the same benchmark, now with the exact frontiers as reference points, including observation and source costs.
+4. **Beyond binary estimation.** Find a task family whose optimal architecture is *not* a convexification of single-mechanism designs, for example a nonlinear function of several inputs. Such a task would mark where a genuinely compositional theory is needed.
