@@ -204,3 +204,9 @@ The user asked to continue with Track II. The roles were the same as in §7: Cla
 - (a) *Extend the input class.* Use a hidden-state input with phase or periodic structure, with honest σ_input accounting, and look for a task where free-running, fuel-driven timing is necessary (Codex's candidate: phase inference between rare reset events).
 - (b) *Attempt a proof of passive sufficiency*, for example for the low-work slope κ or for retention.
 - (c) *Return to Track II*, using "event-triggered timing is paid by the input; fuel is needed only when the input cannot pay" as the working principle, and test it on counting and timing tasks.
+
+## 10. Track II formal refinement (29 November 2026)
+
+**Current direction supersedes the earlier decision prompts.** The [Track I audit](../03_Theory/Track%20I%20frontier%20audit.md) establishes coupling-dependent frontiers. The [unified formal core](../03_Theory/Unified%20computational%20theory.md) and [multi-input interaction benchmark](../03_Theory/Task%20structure%20and%20physical%20interaction.md) integrate physical task and resource specifications, correct mixture/composition and optimality overstatements, and give a rigorous new task-dependent architectural separation. 162 deterministic checks passed. New results are not independently refereed or established novel. Previous local-push limitations are historical, not current status.
+
+**Next:** (1) independent audit of U1–U4 and I1–I3, focused prior-art review; (2) simultaneous local-value and parity requirements, compare local, joint and hybrid achievable regions; (3) explicit joint-coupling/readout resource with an electrical/chemical/digital comparator and matched access; (4) investigate preparation/reuse and temporal extensions when required by the comparison. Do not assume a preferred fuel or substrate advantage. The unrestricted retention conjecture is not a blocker.

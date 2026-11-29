@@ -49,6 +49,6 @@ Continuous, spatial, adaptive, biological, chemical and quantum systems remain p
 - Distinguish established results, interpretations, conjectures and illustrative examples; verify novelty before claiming it.
 - Revise definitions and scope when literature or counterexamples require it.
 
-## Immediate next steps
+## Immediate next steps (updated 29 November 2026)
 
-Read Horsman et al. (2014) and Jaeger, Noheda and van der Wiel (2023), recording their definitions, assumptions, contributions and relevant sections. Then compare their approaches, identify open questions for this project, and revise this statement as needed. Do not assume that a question unanswered by these two papers is unanswered in the wider literature.
+The initial literature and finite stochastic investigations are complete enough to support a restricted formal core: [unified computational theory](../03_Theory/Unified%20computational%20theory.md), [Track I audit](../03_Theory/Track%20I%20frontier%20audit.md), and [task structure and physical interaction](../03_Theory/Task%20structure%20and%20physical%20interaction.md). The central research objective is unchanged. Audit the new theorems, evaluate prior art, develop multi-task resource regions and account explicitly for physical input interactions, control, readout and reuse. Use the existing exact results as benchmarks, not as claims of universal physical optimality. See the [research priorities](../05_Research_Journal/Research%20priorities.md) for current work packages.

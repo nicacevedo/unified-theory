@@ -89,6 +89,15 @@ No result is claimed as novel. Several are elementary consequences of known stoc
 
 Dechant (2022) is direct prior art for the fixed-activity device entropy term in K8. No novelty established.
 
+## Track II refinement: task–mechanism compatibility (29 November 2026)
+
+| ID | Result | Where | Status |
+| --- | --- | --- | --- |
+| U1 | Reversible strongly lumpable input: exact one-time quotient posterior work/activity frontier; driven-allowed rate-cap aggregation and lift preserve cap and device state count. | [Task structure and physical interaction](Task%20structure%20and%20physical%20interaction.md) §1 | Proved from K8 and log-sum; author checked 100 ensembles; independent referee pending |
+| U2 | Independent n-input parity: joint-coupling work-only supremum F⁻¹(w/n); local factorized supremum [F⁻¹(w/n)]ⁿ, mixtures bounded by 3w/(4n); finite passive joint witness strictly separates even all local mixtures at equal modeled work/activity. | benchmark §§2–3 | Proved; independent implementation by author (60 generators plus witness); independent referee pending; not full hardware advantage |
+| U3 | Posterior-law completeness for finite one-time decisions, unrestricted quadratic operator, symmetry restrictions and autonomous future-only decision reduction. | [Unified computational theory](Unified%20computational%20theory.md) §3 | Standard decision/projection identities and restricted corollaries; no novelty claim |
+| U4 | Labeled independent mixtures convexify expected resource/risk vectors, not physical composition; fallback mixing removes expected-budget slack with quantified loss penalty under stated assumptions. | unified theory §§4–5 | Proved; established convexity plus scoped deduction; separate referee pending |
+
 ## Rules for this register
 
 - An entry is not upgraded to "audited" by its own author.
