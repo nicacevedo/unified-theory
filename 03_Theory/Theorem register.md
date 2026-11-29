@@ -50,6 +50,14 @@ No result is claimed as novel. Several are elementary consequences of known stoc
 | R6 | Question C: passive optimality at finite coupling. | conjecture | Open; not implied by A | — |
 | R7 | m_h′(0⁺) = rm₀, hence C_h′(0⁺) = 2rC₀. | conjecture | Proved | Codex (derived), Claude (written proof, finite-difference check) |
 
+## Multi-horizon capability
+
+| ID | Result | Where | Status | Checked by |
+| --- | --- | --- | --- | --- |
+| M1 | At weak coupling, the capability operator per unit work is a convex combination of single-mode rank-one operators. Prepared mixtures and products of bits attain every combination. | [multi-horizon](Multi-horizon%20capability.md) | Leading order; elementary from R1 | Claude (author); not audited |
+| M2 | Linear multi-horizon objectives are optimized by one compromise mode. Simultaneous requirements can need up to n modes, with work savings up to ≈1.53 for horizons (0, 3/r). | multi-horizon | M1 consequence proved; ratios numerical | — |
+| M3 | Finite coupling: fast plus slow bits beat the best single direct bit by 1.5–2.3× for one requirement family. (C₀ ≥ 0.8, C₃ ≥ 0.05) is unreachable by any single bit, but two bits reach it at finite work. | multi-horizon | Separation proved; ratios numerical | — |
+
 ## Rules for this register
 
 - An entry is not upgraded to "audited" by its own author.

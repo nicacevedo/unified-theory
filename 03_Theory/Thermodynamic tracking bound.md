@@ -21,6 +21,7 @@ The later linear-response proposition has also received an independent read-only
 | [Tracking and activity frontiers](Tracking%20and%20activity%20frontiers.md) | kinetic and joint work–activity bounds, gated-memory attainment, one-time decision equivalence, finite-action convex benchmark, rate caps | derived by Codex; audit recorded in the [theorem register](Theorem%20register.md) |
 | [Weak-coupling retention](Weak-coupling%20retention.md) | past targets at weak coupling: passive proposition and driven extension | leading order; see register |
 | [Nonlinear retention conjecture](Nonlinear%20retention%20conjecture.md) | all-coupling conjectures, proved special cases, numerical evidence, failed proof routes | open |
+| [Multi-horizon capability](Multi-horizon%20capability.md) | several horizons at once: convex-hull structure at weak coupling, when combined timescales beat one | leading order plus numerical |
 | [Theorem register](Theorem%20register.md) | one line per result: statement, assumptions, status, who checked it | maintained |
 
 ## Model class
