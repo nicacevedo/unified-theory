@@ -134,7 +134,7 @@ So I(G; Z_t) ≤ (1 + rh)·b for every statistic G of the input path on the wind
 - *Driven side.* Every device with b > 0 and C > 0 has C < F⁻¹(b), by [T1](Thermodynamic%20tracking%20bound.md#theorem-current-target), part 1.
 - *Passive side.* Passive two-state memories approach F⁻¹(b) at fixed b as their rate grows (T1, part 3).
 - *Conclusion.* For every driven device there is a passive device with no more work and strictly higher tracking capacity.
-- *Caveats.* The passive device's activity is unbounded, and equality of suprema does not imply attainment. Under an activity budget the question is open: the [joint frontier](Tracking%20and%20activity%20frontiers.md) is attained by prepared gated memories, which have not been checked here for passivity.
+- *Caveats.* The passive device's activity is unbounded, and equality of suprema does not imply attainment. At finite activity the [joint frontier](Tracking%20and%20activity%20frontiers.md) is already attained by passive prepared gated memories, with irreducible approximation under the stated slack conditions. Thus passive sufficiency holds for that binary current-target region.
 
 ## 7. What is now known, and the next question
 
@@ -160,3 +160,5 @@ So I(G; Z_t) ≤ (1 + rh)·b for every statistic G of the input path on the wind
 - *Barato and Seifert (2016).* [Barato and Seifert](../01_Literature/Barato%20and%20Seifert%202016.md) find protocol-driven, detailed-balance clocks *more* precise than fuelled ones when the protocol's cost is not counted. Here the input's flips are free in exactly that sense, which is consistent with passive devices doing well.
 - *Raz, Subaşı and Jarzynski (2016).* They show that periodically driven detailed-balance systems can mimic a non-equilibrium steady state's one-time statistics. This is related in spirit to P1 and §5, but it does not preserve posteriors, state count or work.
 - *Other related work.* See the [prior-art note](../01_Literature/Passive%20versus%20driven%20prior%20art.md). No published theorem separating passive from fuelled devices at fixed state count was found; this is a limited search.
+
+**Track I audit update:** [Exact input-coupling frontier and quadratic history bound](Track%20I%20frontier%20audit.md). The forest lemma requires resolved channels (an aggregated tree can hide parallel-channel dissipation) and permitted energy reassignment. P3 is strengthened to b≤(δ/4)tanh(δ/4); the existing parity witness separates for δ≤0.009. The constrained current-target passive region is exact, and flat-energy driven realizations recover the unconstrained joint work/activity region. These refinements await a separate referee.

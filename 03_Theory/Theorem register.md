@@ -35,7 +35,7 @@ No result is claimed as novel. Several are elementary consequences of known stoc
 | K5 | The direct bit is work-optimal iff A ≥ A_crit(C) ∼ 3r/(2C). | frontiers | Proved, audited | as K2 |
 | K6 | Classification: b ≥ v[atanh v + atanh(rv/(2A))], attained by one direct bit. | frontiers | Proved, audited | as K2 |
 | K7 | One-time decision equivalence: any finite posterior law is realized by prepared passive two-state branches at no more work and the same activity. | frontiers | Proved, audited | as K2 |
-| K8 | Extensions to asymmetric and general finite Markov signals, convex finite-action benchmark, rate caps, state-count compressions, closed-form d-state frontier. | frontiers | Proved by the author; not audited | Codex (author) |
+| K8 | General finite Markov signals, asymmetric extensions, finite-action design, rate caps, state compression, multiclass frontier. | frontiers; [Track I audit](Track%20I%20frontier%20audit.md) | General posterior transport, compatibility, coarsening/compression and finite-action program independently reconstructed; rate-cap flow and symmetric reduction reviewed (activity threshold corrected). Other extensions not fully audited. | Codex (author); ChatGPT scoped reconstruction |
 | K9 | Sentinel: C = A/r (singular ideal limit); superseded as an optimum by K4. | [activity note](Activity-limited%20tracking.md) | Proved; suboptimal | — |
 
 ## Retention (past targets)
@@ -78,6 +78,25 @@ No result is claimed as novel. Several are elementary consequences of known stoc
 | P3 | Kinetic-only coupling needs fuel: passive devices with signal-energy modulation range δ = osc(g/θ) have b ≤ δ/4, so I(X_{[t−h,t]};Z_t) ≤ (1+rh)δ/4. An explicit flat-energy driven 3-state device has certified D_{1/2} = 9.0675·10⁻⁶ at b = (5/93)log 2. Separation under this added design-space constraint. δ = 0 case contained in Bo et al.'s equilibrium corollary | §4 | Proved, audited (units fix applied); witness certified | Codex (author); Claude (checked; interval certificate) |
 | P4 | Tracking: passive sufficiency at fixed work. Every driven device with b > 0 has C < F⁻¹(b) (T1), and passive two-state memories approach F⁻¹(b) at the same b; so for each driven device a passive device with no more work and higher C exists (activity unbounded). | §6 | Proved (corollary of T1) | Codex (author); Claude (checked) |
 | P5 | Numerical: with cap-free passive families, the best passive device found matches the best driven device within 1% in most cells of change detection and retention, and exceeds it in several; in particular question C's evidence disappears. Residual gaps are attributed to optimization until shown otherwise. | §5 | Numerical; key passive records certified | Claude (searches); Claude certification agent (interval certificates) |
+
+## Track I refinement (29 November 2026)
+
+| ID | Result | Where | Status |
+| --- | --- | --- | --- |
+| I1 | Finite-action optimum attained when finite for prepared class; multiclass joint rate-cap feasibility A>k(d−1)t; rate-only LP infimum unchanged by requiring passivity. | [Track I audit](Track%20I%20frontier%20audit.md) §§1–2 | Proved; regression checked; new refinements await separate referee |
+| I2 | Exact modulation-constrained passive binary current-task region: vH≤b and 4H≤δ; H=atanh(C/v)+atanh(rv/(2A)). Prepared gates attain. | audit §3 | Proved; author numerical checks; separate referee pending |
+| I3 | Passive b≤(δ/4)tanh(δ/4)≤δ²/16; quadratic history bound; existing parity witness separates for δ≤0.009. | audit §4 | Proved; inherited certified witness; separate referee pending |
+
+Dechant (2022) is direct prior art for the fixed-activity device entropy term in K8. No novelty established.
+
+## Track II refinement: task–mechanism compatibility (29 November 2026)
+
+| ID | Result | Where | Status |
+| --- | --- | --- | --- |
+| U1 | Reversible strongly lumpable input: exact one-time quotient posterior work/activity frontier; driven-allowed rate-cap aggregation and lift preserve cap and device state count. | [Task structure and physical interaction](Task%20structure%20and%20physical%20interaction.md) §1 | Proved from K8 and log-sum; author checked 100 ensembles; independent referee pending |
+| U2 | Independent n-input parity: joint-coupling work-only supremum F⁻¹(w/n); local factorized supremum [F⁻¹(w/n)]ⁿ, mixtures bounded by 3w/(4n); finite passive joint witness strictly separates even all local mixtures at equal modeled work/activity. | benchmark §§2–3 | Proved; independent implementation by author (60 generators plus witness); independent referee pending; not full hardware advantage |
+| U3 | Posterior-law completeness for finite one-time decisions, unrestricted quadratic operator, symmetry restrictions and autonomous future-only decision reduction. | [Unified computational theory](Unified%20computational%20theory.md) §3 | Standard decision/projection identities and restricted corollaries; no novelty claim |
+| U4 | Labeled independent mixtures convexify expected resource/risk vectors, not physical composition; fallback mixing removes expected-budget slack with quantified loss penalty under stated assumptions. | unified theory §§4–5 | Proved; established convexity plus scoped deduction; separate referee pending |
 
 ## Rules for this register
 
