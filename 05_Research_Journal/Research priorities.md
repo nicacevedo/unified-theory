@@ -138,3 +138,26 @@ The plan in §6 was followed. Roles were kept: Claude orchestrated, ran the clus
 1. *Question C now looks like the most promising Track I problem.* A finite-coupling passive upper bound below 0.5585 at (rh, b) = (0.5, 3) would turn the numerical driven advantage into a theorem. Reducing the driven counter to a few-parameter family is the complementary step.
 2. *The open half of the two-state case of A.* Keep it time-boxed; it is not obviously close to solution.
 3. *Track II.* If confirmed, "fuel substitutes for state count in temporal memory" is a clean instance of resource-dependent architecture, and should be connected to the [theoretical synthesis](Theoretical%20synthesis.md).
+
+## 8. Session of 29 November 2026, continued: Track II
+
+The user asked to continue with Track II. The roles were the same as in §7: Claude orchestrated, ran the cluster and checked Codex's proofs; Codex derived and audited; the literature agent owned `01_Literature/`.
+
+**Chosen question.** Synthesis question 4 asks for a task whose optimal architecture is not a convexification of single mechanisms. The multi-horizon module had already flagged that binary decisions about X_t·X_{t−h} were not covered. Temporal change detection, Y = X_tX_{t−h}, is the simplest nonlinear temporal computation, so it was the test case. Results are in the [change-detection module](../03_Theory/Temporal%20change%20detection.md) and the [experiment note](../04_Experiments/Change%20detection%20search.md); register entries are D1–D6.
+
+**Done.**
+- *Proved and audited.*
+  - The symmetric direct bit has zero change-detection capacity at every work; there is an exact two-state formula.
+  - Weak coupling gives D = O(ε⁴), so capacity per unit work vanishes in the linear-response regime.
+  - The two-bit comparator has an exact formula at all couplings.
+  - The fixed-generator sparse-excursion formula holds.
+- *Uniform arrow-of-time bound (Codex proof, checked by Claude).* I(Y; Z_t) ≤ h·σ for every finite device, so κ* = sup D/b is finite. Claude generalized it to all statistics of the flip times in the window; the Codex audit found it correct with fixes, which are applied. Targeted prior-art reading found no equivalent, including the full text of Ohga, Ito and Kolchinsky (2023).
+- *Cluster search.* 1114 configurations in phase 1; 44 records were reproduced by Codex at 40 digits.
+  - Low-work slope: about 0.127–0.128 for h ≤ 1.
+  - Strongly coupled sparse-excursion devices and persistence detectors beat weakly coupled designs about 100× at b = 0.01.
+  - Graded fast+slow comparators win at high work.
+  - Two timescales beat one graded timescale by 1.3–1.6×.
+
+**Answer to synthesis question 4 (for this task).** Convexification survives as a structural principle: the frontier near zero work is linear, through time-sharing. But its generators are strongly coupled nonlinear devices, not single relaxation modes, so the linear-response operator theory cannot produce them.
+
+**Dead end (time-boxed).** Sharpening the arrow-of-time bound. It is loose by 12–130× and grows with h, while the true capacity falls. Tightening it appears to need control of information about past values, which is the open retention problem A from Track I.

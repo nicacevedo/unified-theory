@@ -22,6 +22,7 @@ The later linear-response proposition has also received an independent read-only
 | [Weak-coupling retention](Weak-coupling%20retention.md) | past targets at weak coupling: passive proposition and driven extension | leading order; see register |
 | [Nonlinear retention conjecture](Nonlinear%20retention%20conjecture.md) | all-coupling conjectures, proved special cases, numerical evidence, failed proof routes | open |
 | [Multi-horizon capability](Multi-horizon%20capability.md) | several horizons at once: convex-hull structure at weak coupling, when combined timescales beat one | leading order plus numerical |
+| [Temporal change detection](Temporal%20change%20detection.md) | comparison target X_tX_{t−h}: blind at weak coupling, sparse-excursion and persistence designs, uniform arrow-of-time bound I ≤ hσ (added 29 November 2026) | symmetry, weak-coupling order and uniform bound proved and audited; frontier numerical |
 | [Theorem register](Theorem%20register.md) | one line per result: statement, assumptions, status, who checked it | maintained |
 
 ## Model class

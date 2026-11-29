@@ -11,7 +11,7 @@
 - *Claude.* Checked those results numerically, extended the two-bit formula to all couplings, and ran the cluster search in the [experiment note](../04_Experiments/Change%20detection%20search.md).
 - *Audit.* Codex independently audited the search (see that note) and Claude's all-coupling two-bit formula (verdict: correct).
 - *Uniform bound.* The bound of §4a was proved by Codex and checked by Claude.
-- *Novelty.* No claim is made. The weak-coupling statement is an instance of standard second-order response (compare [Basu et al. 2015](../01_Literature/Basu%20et%20al%202015.md)). A targeted literature search (about 12 searches) found no source stating the work-budget results; that is not evidence of a gap.
+- *Novelty.* No claim is made. The weak-coupling statement is an instance of standard second-order response (compare [Basu et al. 2015](../01_Literature/Basu%20et%20al%202015.md)). Targeted literature searches (about 20 searches in total) found no source stating the work-budget results or the bound of §4a; that is not evidence of a gap.
 
 ## Setting
 
@@ -98,19 +98,28 @@ With prepared mixtures (a visible branch label), both b and Var(E[Y|Z]) are bran
 where σ = r·b is the total stationary entropy production rate (natural logarithms, r = 1). In physical units the first inequality reads I(X_tX_{t−h}; Z_t) ≤ h·Ẇ_tot/(k_BT): it is independent of the signal rate. Consequently κ*(h) = sup D_h/b is finite, with κ*(h) ≤ 2h/(1−e^{−2h}). This gives 1.58, 2.31, 4.07 and 8.0 at h = 0.5, 1, 2, 4.
 
 *Proof.*
-1. **Path reversal.** Let P be the stationary law of the joint path (X_s, Z_s) on a window of length h, and let Q be the law of the time-reversed path. For a stationary jump process with reciprocal support, KL(P‖Q) = h·σ, where σ is the total (Schnakenberg) entropy production rate. This is the standard path-likelihood identity for stationary Markov jump processes. [Roldán and Parrondo (2012)](../01_Literature/Roldan%20and%20Parrondo%202010-2012.md), Eqs. 8 and 13–15, give it per step for a fully observed chain; the finite-window continuous-time form follows directly. The concept of dissipation as forward/backward relative entropy is from [Kawai, Parrondo and Van den Broeck (2007)](../01_Literature/Kawai%20et%20al%202007.md), for Hamiltonian systems. Signal edges carry no medium entropy, so σ = b.
+1. **Path reversal.** Let P be the stationary law of the joint path (X_s, Z_s) on a window of length h, and let Q be the law of the time-reversed path. For a stationary jump process with reciprocal support, KL(P‖Q) = h·σ, where σ is the total (Schnakenberg) entropy production rate. This is the standard path-likelihood identity for stationary Markov jump processes. [Roldán and Parrondo (2012)](../01_Literature/Roldan%20and%20Parrondo%202010-2012.md), Eqs. 8 and 13–15, give it per step for a fully observed chain; the finite-window continuous-time form follows directly. The concept of dissipation as forward/backward relative entropy is from [Kawai, Parrondo and Van den Broeck (2007)](../01_Literature/Kawai%20et%20al%202007.md), for Hamiltonian systems. At stationarity σ equals the medium entropy flow, to which signal flips contribute nothing (their rates are ½ both ways). So σ = b, the work rate of the frozen specification. The Codex audit checked this numerically: device edges 0.340 plus signal edges 0.373 give a joint Schnakenberg sum of 0.7125, equal to b.
 2. **Mapping.** Apply φ(path) = (X_endX_start, Z_end). Under P its law is the law of (Y, Z_t). Under Q it is the P-law of (X_{t−h}X_t, Z_{t−h}).
 3. **Decorrelation.** X is autonomous, so given (X_{t−h}, Z_{t−h}) the future telegraph increments are independent of Z_{t−h}. Hence E[X_{t−h}X_t | X_{t−h}, Z_{t−h}] = ρ, and the Q-image of φ is exactly the product P_Y ⊗ P_Z.
 4. **Data processing and Pinsker.** Data processing gives I(Y; Z_t) = KL(φ_*P ‖ φ_*Q) ≤ KL(P‖Q) = hσ. Binary Pinsker gives Var(E[Y|Z]) ≤ 2I. ∎
 
-**Interpretation.** Knowing whether the signal changed requires the device to break time-reversal symmetry over the window. Under reversal the readout moves to the start of the window, where it cannot know the comparison. The same argument fails for the linear past target X_{t−h}: its reversed image (X_t, Z_{t−h}) is not independent.
+**Interpretation.** In this stationary model, any nonzero information about whether the signal changed forces σ > 0: the joint process must break time-reversal symmetry over the window. Under reversal the readout moves to the start of the window, where it cannot know the comparison. The same argument fails for the linear past target X_{t−h}: its reversed image (X_t, Z_{t−h}) is not independent.
 
-**Immediate corollary.** The same map with φ = (X_start, Z_end) gives KL(P(X_{t−h}, Z_t) ‖ P(X_t, Z_{t−h})) ≤ hσ. Work bounds the asymmetry between retaining the past and predicting the future.
+**Generalization to all change statistics (Claude, 29 November; audited by Codex: correct with fixes, which are applied).** Let Y = F(T) be any measurable function of the point configuration T of flip times of X in the window. Examples are the flip count N (event counting, or estimating the rate), its parity (the case above), the age of the last flip (with the convention that it equals h when N = 0), or whether any flip occurred. F need not be reflection-invariant. Then
+
+    I(Y; Z_t) ≤ h·σ   for every finite device.
+
+*Proof.* Under path reversal a flip at u maps to h − u. So Y maps to F(RT), where RT is the reflected configuration. In general F(RT) ≠ F(T) pathwise; for example, the ages of the first and last flips exchange. F(RT) is a function of the input flips after t−h only. For the autonomous symmetric telegraph, the flips after t−h form a rate-½ Poisson process whatever the current value. They are therefore independent of (X_{t−h}, Z_{t−h}). This step uses the symmetry of the flip rates; for an asymmetric telegraph the flip times depend on the current value and the argument needs modification. The Q-image of (Y, Z_t) is therefore a product. Its marginals are P_Y and P_Z. The first holds because reflection preserves the Poisson law of the flip configuration, so F(RT) has the law of F(T); the second holds by stationarity. Data processing then applies exactly as before. ∎
+
+- *Variance form.* For a bounded real statistic with range of width Δ, Pinsker gives Var(E[Y|Z_t]) ≤ (Δ²/2)·hσ.
+- *What the class excludes.* The input values themselves (X_t, X_{t−h} and their linear combinations) are not functions of flip times alone. This decorrelation argument does not generally apply to them: the reversed image of X_{t−h} is X_t, which keeps e^{−h} times the correlation with Z_{t−h}. Information about *changes* in a window of length h is at most h·σ nats for every device; equivalently, it requires an entropy production rate of at least I/h. In physical units σ is the total accounted work rate over k_BT, not the cost of a complete implementation. Value targets need other arguments: the tracking theorem for the present, and the corollary below or the open problem A for the past.
+
+**Immediate corollary (audited by Codex: correct).** The same map with φ = (X_start, Z_end) gives KL(P(X_{t−h}, Z_t) ‖ P(X_t, Z_{t−h})) ≤ hσ. Work bounds the asymmetry between retaining the past and predicting the future. This is a relative entropy between two ordered joint laws, not a mutual information. It needs neither symmetric flip rates nor any independence.
 
 **Checks and tightness.**
-- *Numerical check.* The inequality holds for all 248 stored optimized devices.
-- *Tightness.* It is loose: the best I/(hσ) found is 0.12, 0.067, 0.028 and 0.008 at h = 0.5, 1, 2, 4, and the best D/b is 8% of the bound at h = 0.5 and under 1% at h = 4.
-- *The sharp constant is open.* The bound grows with h while the true κ falls. Information about X_{t−h} itself decays, and the argument does not use that.
+- *Numerical check.* The inequality holds for all 248 stored optimized devices (Claude). For the flip count, I(N∧3; Z_t) ≤ hσ held in nine exact computations on random passive and driven devices at h = 0.5, 1 and 2 (Codex).
+- *Tightness (numerical).* Against the best devices found the bound is loose. The best I/(hσ) is 0.12, 0.067, 0.028 and 0.008 at h = 0.5, 1, 2, 4. The bound on D/b exceeds the best D/b found by factors of about 12.5, 18, 39 and 127. These ratios compare with search results, so they do not prove that the bound is non-sharp over all devices.
+- *The sharp constant is open.* The bound grows with h, while the best values found fall over the h studied. As h → 0 the bound tends to 1. It is much larger than the two-state values found by numerical optimization at small h (Claude, 24 Nelder–Mead starts): 0.032 at h = 0.1 and 0.018 at h = 0.05.
 
 ## 5. Numerical frontier (cluster search; details in the [experiment note](../04_Experiments/Change%20detection%20search.md))
 
@@ -134,7 +143,7 @@ where σ = r·b is the total stationary entropy production rate (natural logarit
 
 ## 6. Open problems
 
-- **Sharp κ*(h).** Finiteness is proved (§4a), but the bound exceeds the best devices found by factors of 12 (h = 0.5) to 130 (h = 4). The numerical κ levels off at 0.127–0.128 (h ≤ 1) for 3–8 states. A bound that also captures the decay of past information is needed.
+- **Sharp κ*(h).** Finiteness is proved (§4a), but the bound exceeds the best devices found by factors of about 12.5 (h = 0.5) to 127 (h = 4). The numerical κ levels off at 0.127–0.128 (h ≤ 1) for 3–8 states. A bound that also captures the decay of past information is needed.
 - **Exact κ₂(h).** Codex's sparse formula is a rigorous lower bound. It is not proved that the sparse family is optimal among two-state devices.
 - **Growth with size at high work.** It is unknown whether the gap to the timer benchmark closes, and at what state count and work.
 - **Activity.** Rare-excursion designs have small mean activity, but they rely on very fast resets. Joint work–activity costs are not studied.
