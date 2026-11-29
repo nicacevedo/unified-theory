@@ -152,6 +152,12 @@ This is a statement about **individual devices**. It does not contradict the con
 | three-unit passive Ising cascades | 2, 4 | 0.997–0.9997 (b → 0) | — | — |
 | N-bit direct arrays, N ≤ 12 (grid, not adversarial) | 1, 3 | 0.97 | 0.89 | 0.70 |
 
+**Targeted cluster search (29 November 2026).** See the [falsification experiment](../04_Experiments/Retention%20falsification%20search.md). It covered 820 optimized configurations: passive and driven devices on complete, ring, ladder and cascade graphs with up to 12 states, at rh ≤ 4 and b ≤ 3. It was followed by equal-effort and hard-work-floor comparisons and larger rings.
+- *Question A.* No violation was found. The 40 largest ratios, all at b ≈ 0.03, recompute at 50 digits to at most 0.99686752. Away from weak coupling the ceiling falls steeply, for example to 0.26–0.68 at b ≥ 3.
+- *Question C.* Unexpectedly, at high work driven devices beat every passive device found. At (rh, b) = (0.5, 3) the values are 0.5585 against at most 0.5235; at (1, 3), 0.4455 against at most 0.413.
+- *Mechanism.* The driven winners act as input-steered counters: the two input values drive the ring in opposite directions, with cycle affinities of about 8–15.
+- *Status.* This is numerical evidence that C fails at fixed state count. It is not a separation over passive devices of unbounded size.
+
 At fixed delay the maximum decreases with b. Near-equality occurs only at weak coupling (the [weak-coupling proposition](Weak-coupling%20retention.md)) and at short delays, where the fast bit is close to the h = 0 equality. `python3 04_Experiments/retention_jeffreys_check.py` reproduces a 240-device random sample, the slope identity and the direct-bit case. These are floating-point checks of small devices, not a proof; larger devices or long delay lines may behave differently.
 
 **Why a proof is not immediate.** Three natural routes fail.

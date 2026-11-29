@@ -115,3 +115,26 @@ All work is committed. Background agents were stopped.
 1. Rerun the falsification with a reproducible script and high-precision checks of the best candidates.
 2. Time-box the unequal-rate two-state case as the next proof target.
 3. Extend the multi-horizon question to activity budgets, or return to the cross-substrate implementation comparison (Track II).
+
+## 7. Session of 29 November 2026 (resumed on the MIT Engaging cluster)
+
+The plan in §6 was followed. Roles were kept: Claude orchestrated, ran the cluster search and wrote the notes; Codex derived, audited and refereed; a separate Claude literature agent owned `01_Literature/`.
+
+**Done:**
+- *Unequal-rate two-state devices (question A), time-boxed proof target.*
+  - Codex reduced the problem to one scalar inequality, and Claude checked the reduction numerically.
+  - Claude proved the bound on the label-invariant half (p−½)(e₊−e₋) ≥ 0. Codex audited the proof and the p = ½ gap was fixed.
+  - Codex proved a further weak-coupling region, and Claude checked it.
+  - The remaining region is open. Its maximizers have strictly unequal rates, so pushing to the equal-rate boundary cannot work. See case 4″ in the [conjecture module](../03_Theory/Nonlinear%20retention%20conjecture.md).
+- *Reproducible targeted falsification* ([experiment note](../04_Experiments/Retention%20falsification%20search.md)). The cluster ran 820 configurations, then equal-effort, warm-start, large-device and hard-floor phases. No violation of A was found, and the top ratios were rechecked at 50 digits.
+- *Unexpected finding for question C.* At high work (b = 3, rh = 0.5 and 1), driven input-steered ring counters beat every passive device found by about 7–8%. Codex reproduced the driven values independently. The finding holds under an exact work floor, but it is not a proof; the passive supremum over all sizes is unknown.
+- *Prior art.* Nine literature notes were added. No published bound equivalent to A was found. The h = 0 and b = 0 cases appear in Das, Iyengar and Rao (2017).
+
+**Not done.**
+- *Push.* Commits are local. This machine has no GitHub credentials (an HTTPS remote, and the SSH key is rejected), so the user must push.
+- *Track II.* No new work this session.
+
+**Next decisions:**
+1. *Question C now looks like the most promising Track I problem.* A finite-coupling passive upper bound below 0.5585 at (rh, b) = (0.5, 3) would turn the numerical driven advantage into a theorem. Reducing the driven counter to a few-parameter family is the complementary step.
+2. *The open half of the two-state case of A.* Keep it time-boxed; it is not obviously close to solution.
+3. *Track II.* If confirmed, "fuel substitutes for state count in temporal memory" is a clean instance of resource-dependent architecture, and should be connected to the [theoretical synthesis](Theoretical%20synthesis.md).

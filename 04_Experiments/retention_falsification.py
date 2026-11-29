@@ -39,7 +39,9 @@ import numpy as np
 from scipy.linalg import expm, solve
 from scipy.optimize import minimize, minimize_scalar
 
-LOGCAP = 10.0  # |log rate| <= LOGCAP  (rate spread up to e^20)
+LOGCAP = 10.0  # each parameter |theta| <= LOGCAP. Driven: |log rate| < 10. Passive: energy
+#                differences and barriers are capped separately, so |log rate| can reach ~20
+#                (the two bounded families are not nested; see the experiment note).
 
 
 # ---------------------------------------------------------------- G(rh)
