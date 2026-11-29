@@ -160,6 +160,15 @@ The user asked to continue with Track II. The roles were the same as in §7: Cla
 
 - *Joint work–activity budgets (phase 3, 405 runs).* Low work is activity-cheap. At high work the activity budget reorders the architectures: graded arrays win without a cap, and compact 8-state graphs win under A ≤ 100, with driven ones slightly ahead.
 
+- *Larger devices (phase 2, 202 runs, audited).* κ saturates at about 0.129 (h ≤ 1) with 7–12 states. At high work a driven 12-state ladder acting as a fuelled timer beats every passive device found at h ≤ 1, including 289-state arrays that use about 700× more activity. This is the same "fuel substitutes for state count" pattern as question C, now seen in two tasks.
+
 **Answer to synthesis question 4 (for this task).** Convexification survives as a structural principle: the frontier near zero work is linear, through time-sharing. But its generators are strongly coupled nonlinear devices, not single relaxation modes, so the linear-response operator theory cannot produce them.
 
 **Dead end (time-boxed).** Sharpening the arrow-of-time bound. It is loose by 12–130× and grows with h, while the true capacity falls. Tightening it appears to need control of information about past values, which is the open retention problem A from Track I.
+
+**Not done.** The push again failed for lack of GitHub credentials, so all commits are local.
+
+**Next decisions.**
+1. *Proof target shared by Tracks I and II.* A finite-coupling passive upper bound, either for change detection at (h, b) = (0.5, 10) below 0.592, or for retention at (0.5, 3) below 0.5585. Either would turn the "fuel substitutes for state count" pattern into a theorem.
+2. *Sharpen the arrow-of-time bound.* Combine it with a bound on past information; this depends on problem A.
+3. *Next Track II tasks.* Use the flip-statistic generalization of §4a (event counting or rate estimation) to test whether the universal I ≤ hσ structure, and the fuelled-timer advantage, carry over to counting tasks.

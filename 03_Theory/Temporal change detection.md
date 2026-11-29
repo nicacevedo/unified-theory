@@ -139,13 +139,19 @@ where σ = r·b is the total stationary entropy production rate (natural logarit
    - *Other states.* Two central states have m₀ ≈ 0 and E[Y|z] = −0.07 and 0.22; two more have m₀ ≈ ±0.29 and E[Y|z] = 0.32. Commitment rebuilds through these states while the input persists.
    - *Interpretation.* The device qualitatively resembles a flip-reset timer (Codex audit). It is not a literal timer.
 3. *One graded timescale versus two.* Arrays of identical symmetric bits are the family that [approaches the RC element](Restricted%20cross-substrate%20work%20comparison.md#an-array-of-binary-memories-approaches-the-rc-observation) in the weak-per-bit limit. A 32-bit array reaches D = 0.40, 0.36, 0.23 and 0.085 at b = 10 for h = 0.5, 1, 2, 4. Two populations of 8 bits each with different rates reach 0.53, 0.47, 0.31 and 0.13. So one graded timescale loses to two by a factor of 1.3–1.6. This is the change-detection analogue of the multi-horizon finding that simultaneous demands need several timescales. *Caveat.* The optimized arrays need not lie in the weak-per-bit regime, so this is not a statement about the RC element itself.
-4. *High work.* Capacity grows with state count. Two-state devices saturate at D ≈ 0.05. At h ≥ 1 the best designs are graded fast+slow comparators, i.e. two populations of bits with different rates. At h = 0.5 an 8-state driven ring does slightly better.
+4. *High work.* Capacity grows with state count. Two-state devices saturate at D ≈ 0.05.
+   - *With up to 8 states and lumped arrays (phase 1).* Graded fast+slow comparators are best at h ≥ 1, and an 8-state driven ring at h = 0.5.
+   - *With 10–12 states (phase 2, audited).* At b ≤ 10 and h ≤ 1, a **driven 12-state ladder acting as a fuel-driven timer** is best: D = 0.592 and 0.506. It beats the best passive graph of the same size (0.453, 0.447) and the 289-state passive array (0.542, 0.484). It uses an activity of 25 and 14, against about 17 000 for the array.
+   - *Mechanism.* Two settled states predict "no change". A flip launches a directed multistep run through "recent-change" states.
+   - *Where arrays win.* At h ≥ 2, or at b = 30, the large passive arrays are best.
+   - *κ saturates.* The low-work slope reaches 0.129, 0.129, 0.105 and 0.065 with 7–12 states, against 0.127, 0.128, 0.104 and 0.063 with 8.
 
 ## 6. Open problems
 
 - **Sharp κ*(h).** Finiteness is proved (§4a), but the bound exceeds the best devices found by factors of about 12.5 (h = 0.5) to 127 (h = 4). The numerical κ levels off at 0.127–0.128 (h ≤ 1) for 3–8 states. A bound that also captures the decay of past information is needed.
 - **Exact κ₂(h).** Codex's sparse formula is a rigorous lower bound. It is not proved that the sparse family is optimal among two-state devices.
-- **Growth with size at high work.** It is unknown whether the gap to the timer benchmark closes, and at what state count and work.
+- **Growth with size at high work.** It is unknown whether the gap to the timer benchmark closes, and at what state count and work. Best values found grow from 8 to 12 states and to 289-state arrays: at h = 0.5, D is 0.545, then 0.592 at b ≤ 10, and 0.697 at b ≤ 30.
+- **Driven versus passive (as question C).** A finite-coupling passive upper bound for change detection is needed before the numerical driven advantage can be stated as a theorem.
 - **Activity (numerical, [phase 3](../04_Experiments/Change%20detection%20search.md#phase-3-joint-workactivity-budgets-405-runs)).**
   - *Low work is activity-cheap.* At b ≤ 1, capping activity at one jump per correlation time costs at most about 20%.
   - *High work is not, and the ranking changes.* The graded fast+slow arrays that win without a cap use thousands of jumps per correlation time. Under A ≤ 100, compact 8-state graphs win, and driven ones are 0.4–11% better than passive ones.
@@ -155,7 +161,7 @@ where σ = r·b is the total stationary entropy production rate (natural logarit
 
 - **Linear response is task-specific, not universal.** For linear targets the efficient mechanisms are weak and continuous; the convex hull of single relaxation modes generates the frontier. For a flip-invariant comparison target, weak coupling has zero efficiency. The extreme points of the frontier are *strongly coupled, nonlinear* devices: sparse excursions, persistence detectors and graded comparators. The frontier near zero work is still a convexification (time-sharing with idle, §4). But its generators are not single modes, so the weak-coupling operator theory of the [multi-horizon module](Multi-horizon%20capability.md) cannot produce it. This answers synthesis question 4 for this task: convexification survives, but its elementary mechanisms change with the task.
 - **Task-dependent suitability reverses.** The symmetric binary memory is optimal for tracking the present (T1) and useless for change detection (D = 0 at all work). Asymmetric or graded states are required. This is a clean instance of principle 4 in the [synthesis](../05_Research_Journal/Theoretical%20synthesis.md).
-- **Comparison needs timing.** The time since the last flip captures much of the ideal information: D_τ = 0.73 at h = 1. It is not sufficient, because earlier flips in the window also matter and the full path gives D = 1. The best moderate-work devices behave qualitatively like flip-reset timers. This connects change detection to clocks. Whether driving (a fuelled clock) helps at high work is suggested at h = 0.5 but is not established.
+- **Comparison needs timing.** The time since the last flip captures much of the ideal information: D_τ = 0.73 at h = 1. It is not sufficient, because earlier flips in the window also matter and the full path gives D = 1. The best moderate-work devices behave qualitatively like flip-reset timers. This connects change detection to clocks. At high work and fixed state count, driven devices that act as fuelled timers beat passive ones by 10–40% in the search. At h ≤ 1 they also beat 289-state passive arrays while using about 700–1200 times less activity. This is numerical evidence, not a separation: the passive supremum over all sizes is unknown.
 
 ## Relationship to prior work
 

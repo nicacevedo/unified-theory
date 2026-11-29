@@ -92,3 +92,37 @@ At B = 0.1 the best values (0.0095–0.0125) are nearly independent of A.
 - *High work is activity-hungry, and the ranking changes.* Without a cap, the best designs at h ≥ 1 are graded fast+slow arrays using thousands of jumps per correlation time. With A ≤ 100, compact 8-state graphs are best (h = 1: 0.432 against 0.412 for the 25-state array). With A = 1 the arrays fall to 0.14–0.30.
 - *Driven versus passive.* With b ≤ 1 they are equal within about 2%. At b = 10 the best driven device beats the best passive one in every cell, by 0.4–11%. The largest gap is at h = 2, A = 1 (0.234 against 0.210). This is optimization evidence at fixed state count, not a separation.
 - *Caveat.* Optimizer quality limits every entry. The larger arrays from phase 1 (8+8 bits) were not rerun under activity caps.
+
+## Phase 2: larger devices (202 runs)
+
+**Design.**
+- *Ratio goal (κ).* Complete graphs with 7–8 states and rings, ladders and cascades with 10–12 states, passive and driven.
+- *Budget goal.* B ∈ {3, 10, 30}, for rings and ladders with 10–12 states and for lumped arrays: two populations of 16 bits (289 states), three populations of 4 bits (125 states), and an asymmetric 8+8 array.
+- *Runs.* 1200 s per configuration on `mit_normal`. The six phase-1 configurations lost to preemption were rerun here.
+- *Data.* `data/change_detection/phase2_scaling.jsonl`.
+
+**κ saturates with state count.** The best D/b found is 0.1292 (h = 0.5, driven complete graph, 8 states), 0.1294 (h = 1), 0.1053 (h = 2) and 0.0652 (h = 4). These are within 0.002 of the 8-state values from phase 1, against an upper bound of 1.58–8.0 (§4a of the theory note).
+
+**High-work capacity still grows with size.** Best D found:
+
+| h | b ≤ 3 | b ≤ 10 | b ≤ 30 |
+| --- | --- | --- | --- |
+| 0.5 | 0.355 (driven ladder 10) | 0.592 (driven ladder 12, activity 25) | 0.697 (16+16 array, activity 14 000) |
+| 1 | 0.337 (driven ladder 12) | 0.506 (driven ladder 12, activity 14) | 0.586 (16+16 array) |
+| 2 | 0.239 (driven ladder 12) | 0.341 (16+16 array) | 0.386 (16+16 array) |
+| 4 | 0.119 (driven ladder 12) | 0.162 (16+16 array) | 0.172 (16+16 array) |
+
+- *Three populations do no better than two.* The 4+4+4 array equals the 8+8 array to four digits at b = 30, so a third timescale did not help in these runs.
+- *Passive graphs do not use large budgets.* Passive 10–12-state rings and ladders settle at b ≈ 5–8 even when B = 10 or 30, so extra work does not help them at that size. Driven graphs of the same size keep improving.
+- *Driven beats passive at fixed size and high work.* At b ≤ 10 the driven 12-state ladder reaches D = 0.5923 (h = 0.5) and 0.5055 (h = 1). The best passive 10–12-state rings and ladders reach 0.4528 and 0.4472. At these two points the driven ladder also beats the best passive device found of any size: the 289-state array reaches 0.5418 and 0.4839, with activity of about 17 000 against 25 and 14. At h ≥ 2 and b = 10 the 289-state array is best. These are optimization results, not a separation; the passive supremum over all sizes is unknown.
+
+**Audit of phase 2 (Codex, independent evaluator, 50 digits, 16 ring and ladder records at b ≤ 10).**
+- *Reproduction.* Maximum relative discrepancies are 3·10⁻¹⁴ for b, 1.5·10⁻¹⁰ for D and 8·10⁻¹⁴ for activity. Passive records satisfy x-wise detailed balance to 5·10⁻¹⁵.
+- *Driven ladder values.* Confirmed: D = 0.59233830 (b = 9.99999908, activity 25.3) and 0.50548046 (b = 9.99999868, activity 14.4).
+- *Correction.* One driven 12-state ring record has b = 10.00025, slightly above its budget. It does not affect the ladder results.
+- *Mechanism of the h = 0.5 driven ladder.* It acts as a fuel-driven timer.
+  - Two long-lived "settled" states hold 74.7% of the probability, with m₀ ≈ ±0.998 and E[Y|z] ≈ 0.94.
+  - After a signal flip, the stationary currents (about 0.17–0.21 on most edges) run a directed multistep path through intermediate states whose E[Y|z] is between −0.91 and 0.29 ("recent change") to the opposite settled state.
+  - Fixed-x cycle affinities reach 11.8.
+  - The audit confirms the timer interpretation qualitatively. It found that the stationary data do not establish a literal counter.
+- *Not verified by the audit.* The 289-state array value was not recomputed.
