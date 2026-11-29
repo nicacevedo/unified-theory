@@ -158,6 +158,8 @@ The user asked to continue with Track II. The roles were the same as in §7: Cla
   - Graded fast+slow comparators win at high work.
   - Two timescales beat one graded timescale by 1.3–1.6×.
 
+- *Joint work–activity budgets (phase 3, 405 runs).* Low work is activity-cheap. At high work the activity budget reorders the architectures: graded arrays win without a cap, and compact 8-state graphs win under A ≤ 100, with driven ones slightly ahead.
+
 **Answer to synthesis question 4 (for this task).** Convexification survives as a structural principle: the frontier near zero work is linear, through time-sharing. But its generators are strongly coupled nonlinear devices, not single relaxation modes, so the linear-response operator theory cannot produce them.
 
 **Dead end (time-boxed).** Sharpening the arrow-of-time bound. It is loose by 12–130× and grows with h, while the true capacity falls. Tightening it appears to need control of information about past values, which is the open retention problem A from Track I.

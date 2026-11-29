@@ -146,7 +146,10 @@ where σ = r·b is the total stationary entropy production rate (natural logarit
 - **Sharp κ*(h).** Finiteness is proved (§4a), but the bound exceeds the best devices found by factors of about 12.5 (h = 0.5) to 127 (h = 4). The numerical κ levels off at 0.127–0.128 (h ≤ 1) for 3–8 states. A bound that also captures the decay of past information is needed.
 - **Exact κ₂(h).** Codex's sparse formula is a rigorous lower bound. It is not proved that the sparse family is optimal among two-state devices.
 - **Growth with size at high work.** It is unknown whether the gap to the timer benchmark closes, and at what state count and work.
-- **Activity.** Rare-excursion designs have small mean activity, but they rely on very fast resets. Joint work–activity costs are not studied.
+- **Activity (numerical, [phase 3](../04_Experiments/Change%20detection%20search.md#phase-3-joint-workactivity-budgets-405-runs)).**
+  - *Low work is activity-cheap.* At b ≤ 1, capping activity at one jump per correlation time costs at most about 20%.
+  - *High work is not, and the ranking changes.* The graded fast+slow arrays that win without a cap use thousands of jumps per correlation time. Under A ≤ 100, compact 8-state graphs win, and driven ones are 0.4–11% better than passive ones.
+  - *Open.* A joint work–activity theory, such as an activity analogue of §4a, is open.
 
 ## What this adds to the unified theory
 

@@ -18,7 +18,8 @@ Modes
   run   CFGFILE TASK NTASKS OUT   one config per task (round robin), JSON lines out
   cfgs  OUT                       write the default config list
   check                           self-tests (symmetry, lumping, brute force joint law)
-Optimization: maximize D subject to b <= B (soft log penalty, then SLSQP hard polish),
+Optimization: maximize D subject to b <= B and optionally activity <= A (mean total
+device jump rate; soft log penalties, then SLSQP hard polish),
 or maximize D/b with no budget (mode "ratio"). Floating point evidence, not proof.
 """
 import itertools
@@ -133,7 +134,7 @@ def family(cfg):
 
 
 # ---------------------------------------------------------------- optimization
-def make_obj(fam, h, B, goal):
+def make_obj(fam, h, B, goal, A=None):
     def obj(th):
         try:
             s = stats(fam.rates(th), h)
@@ -142,14 +143,15 @@ def make_obj(fam, h, B, goal):
         b = s["b"]
         if not (np.isfinite(b) and np.isfinite(s["D"])) or b <= 1e-14:
             return 10.0
+        pen = 1000.0 * max(0.0, math.log(s["act"] / A)) ** 2 if A else 0.0
         if goal == "ratio":
-            return -s["D"] / b
-        return -s["D"] + 1000.0 * max(0.0, math.log(b / B)) ** 2
+            return -s["D"] / b + pen
+        return -s["D"] + 1000.0 * max(0.0, math.log(b / B)) ** 2 + pen
     return obj
 
 
-def polish(fam, th, h, B):
-    """SLSQP with the hard constraint b <= B."""
+def polish(fam, th, h, B, A=None):
+    """SLSQP with the hard constraints b <= B (and activity <= A if given)."""
     def f(t):
         try:
             return -stats(fam.rates(t), h)["D"]
@@ -161,9 +163,14 @@ def polish(fam, th, h, B):
             return math.log(B) - math.log(max(stats(fam.rates(t), h)["b"], 1e-300))
         except Exception:
             return -10.0
-    r = minimize(f, th, method="SLSQP", constraints=[{"type": "ineq", "fun": c}],
-                 options={"maxiter": 300, "ftol": 1e-12})
-    if c(r.x) >= -1e-9 and f(r.x) <= f(th):
+    def ca(t):
+        try:
+            return math.log(A) - math.log(max(stats(fam.rates(t), h)["act"], 1e-300))
+        except Exception:
+            return -10.0
+    cons = [{"type": "ineq", "fun": c}] + ([{"type": "ineq", "fun": ca}] if A else [])
+    r = minimize(f, th, method="SLSQP", constraints=cons, options={"maxiter": 300, "ftol": 1e-12})
+    if c(r.x) >= -1e-9 and (not A or ca(r.x) >= -1e-9) and f(r.x) <= f(th):
         return r.x
     return th
 
@@ -171,7 +178,8 @@ def polish(fam, th, h, B):
 def run_config(cfg, seed, restarts=6, budget_s=600.0):
     fam = family(cfg)
     h, B, goal = cfg["h"], cfg.get("B", 1.0), cfg.get("goal", "budget")
-    obj = make_obj(fam, h, B, goal)
+    A = cfg.get("A")
+    obj = make_obj(fam, h, B, goal, A)
     rng = np.random.default_rng(seed)
     t0, best, bestv = time.time(), None, np.inf
     for k in range(restarts):
@@ -188,7 +196,7 @@ def run_config(cfg, seed, restarts=6, budget_s=600.0):
         if v < bestv:
             best, bestv = th, v
     if goal == "budget":
-        best = polish(fam, best, h, B)
+        best = polish(fam, best, h, B, A)
     s = stats(fam.rates(best), h)
     return dict(cfg, **s, ratio=s["D"] / s["b"], theta=[float(t) for t in best],
                 K=fam.rates(best).tolist(), seconds=time.time() - t0)

@@ -64,3 +64,31 @@ The 44 top records (all general graphs with ≤ 12 states) were recomputed from 
   - One b = 10 record has b = 10.00023, slightly above its budget.
   - The audit sample contained no array records, so the weak-coupling comparison rests on the phase-1 data and the proposition, not on the audit.
 - *Accounting.* The joint Schnakenberg sum splits into device edges plus signal edges (for example 0.340 + 0.373 at h = 1). At stationarity it equals the device medium entropy flow, 0.7125, which is the b used here.
+
+## Phase 3: joint work–activity budgets (405 runs)
+
+**Design.** D was maximized subject to b ≤ B and activity ≤ A, both enforced as hard constraints after the soft search.
+- *Activity.* The mean total device jump rate, per correlation time.
+- *Families.* Rings (4, 6, 8 states), an 8-state ladder, a 6-state cascade and a 5-state complete graph, each passive and driven; two-state devices; the two-bit comparator; and a 4+4 fast+slow array (25 lumped states).
+- *Grid.* h ∈ {0.5, 1, 2}, B ∈ {0.1, 1, 10}, A ∈ {1, 10, 100}.
+- *Optimizer.* 300 s per configuration on `mit_preemptable`.
+- *Coverage and data.* All 405 configurations finished, and no record violates either budget by more than 1%. Data: `data/change_detection/phase3_activity.jsonl`, with device matrices kept for the best record in each cell.
+
+Best D found:
+
+| h | B | A = 1 | A = 10 | A = 100 | no activity cap (phase 1) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0.5 | 1 | 0.106 (driven ring 8) | 0.125 | 0.126 | 0.127 |
+| 0.5 | 10 | 0.363 (driven complete 5) | 0.535 (driven ladder 8) | 0.542 (driven ladder 8) | 0.545 (driven ring 8, activity 19) |
+| 1 | 1 | 0.103 | 0.125 | 0.126 | 0.129 |
+| 1 | 10 | 0.330 (driven ring 6) | 0.424 (driven ladder 8) | 0.432 (driven ladder 8) | 0.466 (8+8 array, activity 7000) |
+| 2 | 1 | 0.083 | 0.092 | 0.092 | 0.092 |
+| 2 | 10 | 0.234 (driven ring 8) | 0.255 (driven ring 8) | 0.255 (driven ladder 8) | 0.312 (8+8 array, activity 6200) |
+
+At B = 0.1 the best values (0.0095–0.0125) are nearly independent of A.
+
+**Observations.**
+- *Low and moderate work are activity-cheap.* At b ≤ 1, general devices with 5–8 states lose at most about 20% when the activity is capped at A = 1, and almost nothing at A = 10. Arrays depend heavily on activity: at B = 1, A = 1 they reach only 0.02–0.03.
+- *High work is activity-hungry, and the ranking changes.* Without a cap, the best designs at h ≥ 1 are graded fast+slow arrays using thousands of jumps per correlation time. With A ≤ 100, compact 8-state graphs are best (h = 1: 0.432 against 0.412 for the 25-state array). With A = 1 the arrays fall to 0.14–0.30.
+- *Driven versus passive.* With b ≤ 1 they are equal within about 2%. At b = 10 the best driven device beats the best passive one in every cell, by 0.4–11%. The largest gap is at h = 2, A = 1 (0.234 against 0.210). This is optimization evidence at fixed state count, not a separation.
+- *Caveat.* Optimizer quality limits every entry. The larger arrays from phase 1 (8+8 bits) were not rerun under activity caps.

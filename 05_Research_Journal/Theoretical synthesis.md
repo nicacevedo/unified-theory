@@ -38,7 +38,8 @@ where L_τ is the task loss, W the modeled work, A the activity and R any furthe
 3. **Resource-dependent architecture.**
    - *Instance.* The work-optimal current-target device switches from a direct bit to a gated memory below an explicit activity threshold A_crit(C) ∼ 3r/(2C).
    - *Limit.* Activity counts jumps, not switching energy, time or hardware.
-   - *Possible second instance (numerical, 29 Nov).* For past-value retention at high work, driven input-steered counters with 10–12 states beat every passive device found, including 65-state arrays; see question C in the [falsification search](../04_Experiments/Retention%20falsification%20search.md). If confirmed, fuel substitutes for state count. A passive upper bound is needed before this becomes a principle.
+   - *Second instance (numerical, 29 Nov), change detection.* At high work without an activity cap, graded fast+slow arrays are best, using thousands of jumps per correlation time. Under an activity cap of 100 or less, compact 8-state graphs are best, and driven ones edge out passive ones ([phase 3](../04_Experiments/Change%20detection%20search.md#phase-3-joint-workactivity-budgets-405-runs)).
+   - *Possible further instance (numerical, 29 Nov).* For past-value retention at high work, driven input-steered counters with 10–12 states beat every passive device found, including 65-state arrays; see question C in the [falsification search](../04_Experiments/Retention%20falsification%20search.md). If confirmed, fuel substitutes for state count. A passive upper bound is needed before this becomes a principle.
 
 4. **Task-dependent physical suitability.**
    - *Instance.* Saturating binary states are best for present tracking, because they have no Jensen loss. A graded RC observation beats every single direct bit for long-horizon retention at high work. Simultaneous present-and-past requirements are met by fast-plus-slow combinations that no single direct bit can match at any work.
