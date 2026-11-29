@@ -108,7 +108,7 @@ where the inequality is the posterior Jensen step used throughout. At h = 0, J�
 
 **Proved cases.**
 1. *h = 0.* This is the subsystem second law, with G(0) = 1.
-2. *b = 0.* Zero total entropy production makes the stationary joint chain reversible. The signal is then independent of Z_t at every time, so J_h = 0 (observation by the read-only Codex consultation of 28 November).
+2. *b = 0.* Zero total entropy production makes the stationary joint chain reversible. The signal is then independent of Z_t at every time, so J_h = 0 (observation by the read-only Codex consultation of 28 November). This case is contained in the equilibrium bipartite corollary of [Bo, Del Giudice and Celani (2015)](../01_Literature/Bo%20et%20al%202015.md), p. 6.
 3. *Weak coupling.* The [linear-response proposition](Weak-coupling%20retention.md) gives the passive case; its [driven-device extension](Weak-coupling%20retention.md#driven-devices-at-weak-coupling-around-equilibrium-derived-by-claude-28-november-evening-proof-corrected-after-a-codex-audit-28-november-late) gives the case with an equilibrium base. In both, J_h/4 = C_h + O(m⁴).
 4. *Direct single bit, every coupling and every h.* Its posterior magnitude is constant, so J_h/4 = F(η²f_h²). Because F(v)/v is increasing, F(η²f_h²) ≤ f_h²F(η²) = (f_h²/q)·qη atanh η ≤ G(rh)·b.
 5. *RC element.* Only the weaker J_h/4 ≤ s·E[L²] ≤ sq = b is known. The coupling argument above loses the factor G, because E[L²] ≥ f_h².
@@ -139,7 +139,7 @@ This is a statement about **individual devices**. It does not contradict the con
 At fixed delay the maximum decreases with b. Near-equality occurs only at weak coupling (the [weak-coupling proposition](Weak-coupling%20retention.md)) and at short delays, where the fast bit is close to the h = 0 equality. `python3 04_Experiments/retention_jeffreys_check.py` reproduces a 240-device random sample, the slope identity and the direct-bit case. These are floating-point checks of small devices, not a proof; larger devices or long delay lines may behave differently.
 
 **Why a proof is not immediate.** Three natural routes fail.
-- *Path reversal.* r·b equals the relative-entropy rate between the stationary joint path law and its time reversal. Data processing then gives only I(X_{t−h}; Z_t | X_t) ≤ rh·b, and E KL(m_h ‖ e^{−rh}m₀) ≤ rh·b. These grow with h.
+- *Path reversal.* r·b equals the relative-entropy rate between the stationary joint path law and its time reversal. Data processing then gives only I(X_{t−h}; Z_t | X_t) ≤ rh·b, and E KL(m_h ‖ e^{−rh}m₀) ≤ rh·b. These grow with h. The first inequality is of the type in Bo, Del Giudice and Celani (2015), Eq. 6.
 - *Endpoint information is insufficient.* An endpoint law with m_h = ±(1−ε) and m₀ = e^{−rh}m_h keeps both the path-reversal quantity and the current-target learning rate finite while J_h diverges. This is not itself a device counterexample (Codex).
 - *History coupling.* Joint convexity under history coupling replaces f_h² by E[L²] ≥ f_h², which loses G even in linear response.
 
@@ -152,7 +152,7 @@ Checked 28 November evening; partial reading.
   - [Bo, Del Giudice and Celani, arXiv:1408.5128](https://arxiv.org/abs/1408.5128) treat a sensor–memory pair as a Markov chain. They prove an integral fluctuation theorem whose steady-state consequence is σ ≥ ⟨ℐ_1⟩ (their Eqs. 5–8). Here ℐ is the memory's information about the sensor's *past history beyond its current state*. They also show that an equilibrium device holds no more information than its sensory part.
     - *How it relates.* This is close prior art for the qualitative statement that past information beyond the present requires dissipation, and for the b = 0 case of the Jeffreys conjecture. The path-reversal inequality I(X_{t−h}; Z_t | X_t) ≤ rh·b recorded above is of the same type.
     - *What they do not do.* They give no delayed-target MSE, no retention factor G and no bound on unconditional delayed information.
-    - *Reading depth.* An HTML rendering was read through roughly 60% of its length; the journal reference was not confirmed.
+    - *Reading depth.* An HTML rendering was read through roughly 60% of its length. The journal reference, J. Stat. Mech. (2015) P01014, was confirmed later, and PDF pp. 1–7 were read; see the [literature note](../01_Literature/Bo%20et%20al%202015.md).
   - [Lahiri and Ganguli, NeurIPS 2013, "A memory frontier for complex synapses"](https://proceedings.nips.cc/paper_files/paper/2013/file/7f24d240521d99071c93af3917215ef7-Paper.pdf) bound the memory curve of any Markov-chain synapse model by an envelope over memory age. Different models approach different points of that envelope.
     - *How it relates.* This is structurally analogous to G(rh) being reached by a single mode tuned to each horizon.
     - *Differences.* Their resource is the number of states and synapses under ongoing plasticity events, not thermodynamic work.

@@ -21,7 +21,7 @@ No result is claimed as novel. Several are elementary consequences of known stoc
 | --- | --- | --- | --- | --- |
 | T1 | W_tot/θ = Q̇/θ ≥ l_Z = rE[m atanh m] ≥ rF(C), so C ≤ F⁻¹(b). Equality only at b = C = 0. The bound is a supremum, approached as γ → ∞ by a direct bit. | [hub](Thermodynamic%20tracking%20bound.md#theorem-current-target) | First step established (Horowitz–Esposito 2014; Barato–Hartich–Seifert 2014); rest proved, audited | Codex referee pass |
 | T2 | Exact decomposition b = F(C) + Jensen gap + σ_Z/r. | hub | Proved (identity) | — |
-| T3 | Future targets: C_future(u) = e^{−2ru}C, device by device, so the frontier is e^{−2ru}F⁻¹(b). | hub, corollaries | Proved | Codex referee pass |
+| T3 | Future targets: C_future(u) = e^{−2ru}C, device by device, so the frontier is e^{−2ru}F⁻¹(b). | hub, corollaries | Proved; structure prior art (Becker, Mugler, ten Wolde 2015, SI S1–S2) | Codex referee pass |
 | T4 | RC element: E[m atanh m] ≤ 2bq/(1+q) < b. | [restricted comparison](Restricted%20cross-substrate%20work%20comparison.md) | Proved | Codex (author); not separately audited |
 
 ## Activity and joint work–activity frontiers
@@ -42,7 +42,7 @@ No result is claimed as novel. Several are elementary consequences of known stoc
 
 | ID | Result | Where | Status | Checked by |
 | --- | --- | --- | --- | --- |
-| R1 | Passive devices, weak coupling: lim C_h/b ≤ G(rh), attained by a single mode at γ*(h). | [weak coupling](Weak-coupling%20retention.md) | Leading order, audited | Codex (leading coefficients) |
+| R1 | Passive devices, weak coupling: lim C_h/b ≤ G(rh), attained by a single mode at γ*(h). | [weak coupling](Weak-coupling%20retention.md) | Leading order, audited. **Single-bit case is prior art** (Mancini, Marsili, Walczak 2015, γ ≥ r branch) | Codex (leading coefficients) |
 | R2 | Driven devices with an equilibrium base, weak coupling: same bound for total work. Driven cost = passive cost + cycle cost + baseline cost. | weak coupling | Leading order, audited after correction; pointwise, uniformity open | Claude (author); Codex audit found and fixed an error in the dissipation step |
 | R3 | Strong conjecture C_h ≤ G(rh)F⁻¹(b). | [conjecture](Nonlinear%20retention%20conjecture.md) | Refuted (analytic clipping argument) | Codex and Claude |
 | R4 | Question B: C_h ≤ F⁻¹(b). | conjecture | Conjecture; proved for the single bit and the RC element | — |
