@@ -1,5 +1,5 @@
 """Exact proof checks for the three-character hybrid and refresh-register notes.
-Requires Python 3.10+, SymPy, NumPy (integer-object arrays only).
+Requires Python 3.9+, SymPy, NumPy (integer-object arrays only).
 No floating-point arithmetic enters any assertion. Decimal summaries are illustrative.
 """
 from fractions import Fraction as F
@@ -112,7 +112,7 @@ def source_and_refresh():
     assert Jfuel==heat_coeff==F(1,2) and activity==20
     eta=[F(3,5),F(4,5)]; l=F(7,2)
     q=[F(1),eta[0]*l/(l+1),eta[1]*l/(l+1),eta[0]*eta[1]*l/(l+2)]
-    chi=lambda x,t: (-1)**((x&t).bit_count())
+    chi=lambda x,t: (-1)**bin(x&t).count('1')
     p=[sum(q[t]*chi(x^z,t) for t in range(4))/16 for x,z in states]
     G=[[F(0) for _ in states] for _ in states]
     for i,(x,z) in enumerate(states):

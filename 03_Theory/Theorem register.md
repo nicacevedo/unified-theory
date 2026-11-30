@@ -129,3 +129,5 @@ The local review at 71b2261 supports S3 analytically and reproduces the earlier 
 - An entry is not upgraded to "audited" by its own author.
 - If an assumption changes in a module, every entry that depends on it is downgraded until rechecked.
 - Numerical results are labelled *Numerical* and never count as proofs.
+
+**Review revision (29 November 2026, [review of 5e3e44e](../05_Research_Journal/Review%20of%20hybrid%20certificate%20and%20physical%20models%202026-11-29.md)):** S6–S10 checked and correct as stated. S7 sharpened to **S7′**: every H/P mixture needs w>=350507/400000=0.8762675 at d=(1/4,1/4,1/4), unlimited activity (exact Bernstein certificate, [review_hybrid_tight.py](../04_Experiments/review_hybrid_tight.py)); a static P witness gives work-only value <0.8764, so inf w_H = inf w_P to within 1.1e-4 (numerically equal). A rational P mixture of direct bits gives w<0.907 at alpha<=20, so 0.8762675<=inf w_H(alpha<=20)<0.907. Certified J margin over H/P/refresh: 0.0465433. Concurrency gives no work-only benefit at this symmetric benchmark; status: proved (S7′), conjecture that optimal static H atoms use at most two channels (numerical only).
