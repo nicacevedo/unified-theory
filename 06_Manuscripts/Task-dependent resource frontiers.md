@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Which physical interactions are needed to realize a computational task at a specified resource budget? We study stationary finite-state devices driven by autonomous Markov inputs, with local detailed balance and one-time decision losses. The posterior ensemble provides a sufficient representation of these decisions. We characterize the minimum modeled work at a mean transition-activity budget by signal-induced information loss and minimum current transport, with constructive passive attainment and finite posterior-support bounds. Two independent binary signals give exact variational comparisons among local, specialist and integrated devices for simultaneous value and parity estimation. A finite integrated memory separates from all specified local/parity direct-bit hybrids and their prepared mixtures. The separation survives positive leakage and additive stable-state energies, showing that kinetic interaction constraints, rather than a necessary higher-order energy term, can account for it. A common finite-rate physical readout yields a certified opposite comparison between a particular symmetric integrated family and a specialist portfolio, exposing the importance of temporal behavior and observation costs. These are restricted model results, not a general physical substrate ranking. The transport bound and underlying decision theory have substantial antecedents; the candidate contribution is their stationary task-dependent constructive use and the exact comparative examples.
+Which physical interactions are needed to realize a computational task at a specified resource budget? We study stationary finite-state devices driven by autonomous Markov inputs, with local detailed balance and one-time decision losses. The posterior ensemble provides a sufficient representation of these decisions. We characterize the minimum modeled work at a mean transition-activity budget by signal-induced information loss and minimum current transport, with constructive passive attainment and finite posterior-support bounds. Two independent binary signals give exact variational comparisons among local, specialist and integrated devices for simultaneous value and parity estimation. A finite integrated memory separates from all specified local/parity direct-bit hybrids and their prepared mixtures. The separation survives positive leakage and additive stable-state energies, showing that kinetic interaction constraints, rather than a necessary higher-order energy term, can account for it. A common finite-rate physical readout yields a certified opposite comparison between a particular symmetric integrated family and a specialist portfolio, exposing the importance of temporal behavior and observation costs. These are restricted model results, not a general physical substrate ranking. We further give an exact compositional descriptor for a class of serial thermal readout interfaces: the labeled one-time law and oriented two-time resolvent, together with mean resources, determine the final task risks and additional work/activity, with explicit identification and approximation guarantees. Reciprocal finite-state counterexamples delimit its scope. The transport bound, decision theory and resolvent methods have substantial antecedents; the candidate contribution is their stationary task-dependent constructive use, exact comparative examples and physical-interface composition rule.
 
 ## Introduction and scope
 
@@ -103,13 +103,45 @@ Fix M=4, beta=19/20, lambda/r=20 for every branch, final decoder sees R and an i
 
 This does **not** establish P superiority over unrestricted J, which contains P as a special case, or over all kinetically gated devices. The final interface and dynamical cost are part of the optimization, not an additive afterthought. The direct-state separation remains correct. The reversal is informative precisely because it does not favor a predetermined mechanism.
 
-## 8. Discussion and limitations
+## 8. Dynamical interfaces and compositional equivalence
+
+The common-readout comparison demonstrates that U alone is no longer sufficient. Consider a general positive row-stochastic thermal refresh kernel K at rate lambda, with energy E_R(i,v)=-theta log K[i,v] and compensating upstream work preserving its dynamics. Define B_Z(t)[i,j]=Pr(Z_0=i,Z_t=j), and its normalized Laplace transform T_Z(a)=integral a exp(-a t) B_Z(t) dt. For a finite hidden generator Q with stationary mass p and symbol-indicator C, T_Z(a)=C^T diag(p) a(aI-Q)^(-1)C. The labeled joint mass U, input generator Q_X and upstream mean work/activity are also retained. By autonomy of the input and exponential age of the last refresh,
+
+    U_R=lambda(lambda I-Q_X^T)^(-1) U K,
+    p_R=K^T p_Z,
+    W_R/theta=lambda sum_ij T_Z(lambda)[i,j] KL(K_i||K_j),
+    A_R=lambda [1-sum_ij T_Z(lambda)[i,j] <K_i,K_j>].
+
+The work identity comes from stationarity and the equality of the two margins of T: the average heat released in a refresh is the relative entropy between the old and current conditional equilibrium rows, times theta. Compensated back-action supplies this heat. It generalizes the symmetric-copy return probability in §7.
+
+The pair law is closed under the interface:
+
+    B_R(t)=exp(-lambda t) diag(p_R)
+       +integral_0^t lambda exp(-lambda s) integral_0^infinity lambda exp(-lambda u)
+          K^T B_Z(t-s+u)K du ds.
+
+The first term is no refresh between observations; the second uses independent Poisson ages and independent refresh draws. In transform form,
+
+    T_R(mu)=mu/(mu+lambda) diag(p_R)
+       +lambda/(mu+lambda) K^T D_(mu,lambda)(T_Z) K,
+
+where D=(lambda T_Z(mu)-mu T_Z(lambda))/(lambda-mu) at distinct rates and D=T_Z(lambda)-lambda T_Z'(lambda) at coincidence. This follows by convolution of two exponential densities. Thus (U,T,W,A) is closed under any finite serial cascade of these compensated readouts, with no need to recover the upstream hidden generator. It preserves all final labeled one-time decisions and modeled mean resources under the declared common interface. It is not a claim about feedback or joint branch observations.
+
+The [dynamical interface supplement](../03_Theory/Dynamical%20interfaces%20for%20physical%20composition.md) proves the converse for a specified test family: with common margins and Q_X, added work for positive binary kernels identifies every entry of T at each rate. With binary probabilities equal to 1/2 except one or two coordinates (3/4 and 7/8), the difference of two T matrices with zero margins gives a linear system whose determinant is nonzero (49 != 27). A labeled joint-law probe with invertible K recovers U. This is an exact operational equivalence for these tests, not minimum-dimensional physical realization. At fixed symmetric K, a smaller return-probability statistic suffices for that single-stage cost.
+
+The supplement also proves exact rational-transform identification with bounded hidden order, and an approximate substitution result: with joint-law TV error delta and uniform two-time-law TV error epsilon, serial cascades do not amplify either error. The accumulated added mean work discrepancy is bounded by theta*epsilon*sum_j lambda_j log(1/kappa_j), and activity discrepancy by epsilon*sum_j lambda_j, where kappa_j is the minimum positive probability in K_j. Include base discrepancies; final bounded one-time decision loss differs by at most delta. These are expected-resource guarantees only, not hard budgets or arbitrary adaptive protocol coverage.
+
+The scope is sharp in several senses. Two flat-energy three-state devices (complete graph rates 1 and path rates 3/2) have the same one-time law, zero work and activity 2, but different symmetric-readout return integrals at lambda=1 (1/2 vs 29/55). Permuting labels of the path preserves the entire return trace yet changes the cost statistic for an asymmetric K. Finally, two reciprocal 12- and 24-state hidden phase processes can have the same full two-time output law, work and activity, but different three-time product: assign a triple of signs (a,b,ab) or three independent signs, and redraw at both directions of the phase 2↔0 edge of a three-phase ring. All pair laws agree by pair independence; the three-time expectation in the former has leading coefficient t²/6, versus zero in the latter. Thus even this descriptor cannot be extrapolated to arbitrary temporal tasks or contexts.
+
+These results (S16–S19) connect one-time task sufficiency to physical composition. The next realization problem is the achievable *joint* set of (U,T,W,A) over physical upstream generators; the current posterior transport theorem does not optimize arbitrary temporal transforms. No freely assignable T or universal realization claim follows. Standard resolvent/random sampling, rational realization, predictive-state and copying theory are direct methodological antecedents. The particular resource-aware closure and test characterization remain candidates for novelty assessment.
+
+## 9. Discussion and limitations
 
 The stationary posterior-resource theorem is an exact example of separating the information required by a task from the physical dynamics that can realize it. Its realizability assumptions are substantive: unrestricted energies/rates, resolved channels and prepared stationarity. Physical constraints (allowed graph, energies, kinetic selectivity, input access, source recovery, observation and communication) can destroy equivalences or create strict separations. The examples above establish local sufficiency in one resource regime, integration advantages in another, and an observation-induced ordering change for restricted architecture families. They do not establish a universal advantage of analog, digital, biological, centralized, distributed or fuel-driven computation.
 
 The explicit chemical source constructions balance back-action in ideal chemostatted configurations. They do not supply actual component rate constants, fabrication energy, barrier implementation cost or a comparable external signal generation/readout system. The sampled digital comparator is an ideal conditional benchmark, not a physical winner. Prepared labels and frozen states are declared ideal resources, not demonstrated free control or repeated duty cycling. We deliberately retain these limits. The next general mathematical problem is a sufficient dynamical abstraction for a specified physical observation/communication interface, and the next physical problem is a technology-grounded admissible interaction/cost model. Unrestricted history-task passive optimality and broad substrate equivalence remain open, not prerequisites to this restricted manuscript.
 
-## 9. Reproducibility, references and referee status
+## 10. Reproducibility, references and referee status
 
 Exact certificates and generator checks:
 - node 04_Experiments/track_i_frontier_audit.js
@@ -118,8 +150,9 @@ Exact certificates and generator checks:
 - python 04_Experiments/certify_hybrid.py
 - python 04_Experiments/review_hybrid_tight.py
 - python 04_Experiments/certify_interfaces.py
+- python 04_Experiments/check_dynamical_interface.py
 
-Python certificate dependencies: Python 3.9+, NumPy, SymPy. Exact arithmetic assertions are distinguished from floating-point checks and exploratory optimizations. See the [theorem register](../03_Theory/Theorem%20register.md) for the evidence status of each result. The local review of 5e3e44e verifies S6–S10 and sharpens S7; this manuscript's S11–S15 are new author results and need a separate mathematical referee. Previous outstanding S1/S2/U1 details should also be independently checked. This is an integrated pre-submission manuscript draft, not a completed peer-reviewed paper. A separate human or agent review and full-text novelty search are required before claiming originality or submission.
+Python certificate dependencies: Python 3.9+, NumPy, SymPy. Exact arithmetic assertions are distinguished from floating-point checks and exploratory optimizations. See the [theorem register](../03_Theory/Theorem%20register.md) for the evidence status of each result. The local review of 5e3e44e verifies S6–S10 and sharpens S7; this manuscript's S11–S15 are new author results and need a separate mathematical referee. Previous outstanding S1/S2/U1 details should also be independently checked. The [revision audit](../05_Research_Journal/Revision%20audit%20and%20manuscript%20readiness%202026-11-30.md) records author-side reconstruction of S11–S15, including the exact 691-box certificate, and S16–S19 rational checks. Lean/Mathlib was unavailable; no machine-checked general proof is claimed. S16–S19 require a separate referee as well. This is an integrated pre-submission manuscript draft, not a completed peer-reviewed paper. A separate human or agent review and full-text novelty search are required before claiming originality or submission.
 
 Selected primary references and relevant prior art:
 - Blackwell, D. (1953). Equivalent comparisons of experiments. [DOI](https://doi.org/10.1214/aoms/1177729032).
@@ -134,3 +167,5 @@ Selected primary references and relevant prior art:
 - Rao, R., Esposito, M. (2016). Nonequilibrium thermodynamics of chemical reaction networks. [DOI](https://doi.org/10.1103/PhysRevX.6.041064).
 
 These references establish substantial prior art for the ingredients; the specific restricted theorem chain and exact certificates are the candidate research contribution. The new literature search was targeted, not a systematic or exhaustive novelty determination.
+
+Additional references for §8: Meyn and Tweedie, [Generalized Resolvents and Harris Recurrence](https://meyn.ece.ufl.edu/wp-content/uploads/sites/77/archive/spm_files/Papers_pdf/resolvents.pdf); De Schutter, [Minimal state-space realization in linear system theory: an overview](https://doi.org/10.1016/S0377-0427(00)00341-1); Littman, Sutton and Singh, [Predictive representations of state (2001)](https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html). These establish the substantial prior art for dynamical descriptors; this manuscript's interface-specific physical resource characterization is the candidate to investigate. No exhaustive novelty determination.
