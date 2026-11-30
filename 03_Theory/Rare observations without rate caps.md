@@ -107,3 +107,7 @@ while memory-only readout of the same device has C_M = O(x²), as Result I requi
 ## 6. Exact lag asymptotic (continuation)
 
 [Quantitative interface continuation](Quantitative%20interface%20continuation.md) §1 closes the earlier RO4 lower-bound proof gap with an exact eight-state stationary moment solution. The joint-readout Θ(P/ln) lower order is now analytical, including the explicit family coefficient; the 32 exact generator comparisons and three symbolic limits are corroboration. This supersedes the earlier numerical-only qualification for the lag construction, not the qualification for the independent S9 coefficient reproduction. External review remains pending.
+
+## 7. Pulse-access follow-up
+
+[Autonomous refresh and pulse access](Autonomous%20refresh%20and%20pulse%20access.md) §3 gives a new, separately resolved reciprocal pulse-channel model: Y-independent background memory dynamics plus input-conditioned pulse kernel at Poisson rate f. A cap-free logarithmic upper bound and exact two-state attaining family establish that the log survives this accounting convention, but the memory-state threshold falls from three to two. Ideal freely supplied age information gives linear acquisition-power scaling. Neither result settles arbitrary physical clocks or external protocols; see explicit accounting and limitations.

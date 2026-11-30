@@ -277,3 +277,7 @@ Two independent agent referees found no error in the cap-free answers to both S1
 ## Quantitative continuation and exact RO4 closure (30 November 2026)
 
 [Quantitative interface continuation](../03_Theory/Quantitative%20interface%20continuation.md) directly addresses T1–T3, and supplies the exact RO4 lower-bound proof. The T2 constant-gap family relies on scheduled observations and growing driven phase precision, coupling and correlation time; it does not solve the resource-matched exponential-refresh lower bound. Prioritize that gap and T4 physical coupling/access accounting next, alongside T5 primary-source novelty review. Do not infer a universal work bound from coupling alone. No external refereeing or publication steps taken.
+
+## Autonomous access continuation (30 November 2026)
+
+[Autonomous refresh and pulse access](../03_Theory/Autonomous%20refresh%20and%20pulse%20access.md) advances T2 with an actual autonomous-refresh constant-gap family and T4 with a conditional work-price inequality. The rare-pulse logarithmic converse follows from pulse-flow KL contraction and the background resolvent; exact two-state attainment changes the held-sensor memory threshold. The ideal timestamp benchmark has a different, unpriced timing boundary. Next mathematical gate is matching coupling order, weaker work-price assumptions, alternative event-channel accounting and external review; do not add disconnected special cases. Author verification only.
