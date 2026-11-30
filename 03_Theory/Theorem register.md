@@ -184,3 +184,12 @@ The last two committed scripts at e33a827 were reconstructed byte-for-byte (Git 
 | S26 | Short integral proof of S22′; complete variable-rate optimum for fixed-posterior binary class with a common readout and activity caps. | Author proof; symbolic identity check; [joint design](Joint%20posterior-dynamical%20design.md) §4 |
 
 The fdcc216 second-agent review verified S11–S22 as scoped, not external peer review. The hidden-state K8 projection and repeated-rate derivative arguments are supplied in the parallel note. New S23–S26 require independent review. [Literature-led map](../05_Research_Journal/Literature-led%20research%20map.md) distinguishes published open directions from proposed precise problems. No novelty claim.
+
+## Review revision (30 November 2026, second agent)
+
+| ID | Statement | Location | Status |
+| --- | --- | --- | --- |
+| S23–S25 | Parallel bank, order bound, parity hierarchy, feedforward networks | [Parallel physical interfaces](Parallel%20physical%20interfaces.md) | Independently refereed (subagent), including full-chain n=3 reproduction; correct with convention fixes. Order hierarchy known in automata/HMM theory. |
+| S26 | Variable-G binary optimum | [Joint design](Joint%20posterior-dynamical%20design.md) §4 | Reproduced at 30 digits and by grid search; proof checked. |
+| S27/S27b | Order-k agreement ⇒ TV ≤ sqrt(e_{>k}(a)) ≤ sqrt(Σ_{m>k}B^m/m!) for any bank of independent noisy readers and for fan-out trees; tight at n=k+1 | [Noise-limited abstraction order](Noise-limited%20abstraction%20order.md) | Reviewer-proved; random/exact checks; mechanism folklore (piling-up lemma, bounded independence + noise, noisy-leakage masking); external referee pending |
+| S27c | Risk difference ≤ min(coupling, ½sqrt(N)Λ/(Λ+g)); product bound for the X-dependent part | same | Reviewer-proved; checked on S24 chains; product bound for the risk open |

@@ -68,3 +68,13 @@ If two roots' mixed laws through the required order differ by TV at most epsilon
 ## Prior art and scope
 
 The statistical ingredients are established: [Predictive Representations of State](https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html), [Tzeng probabilistic automata equivalence](https://doi.org/10.1137/0221017), and elementary k-wise independence. [Censi co-design](https://arxiv.org/abs/1512.08055) already formalizes serial, parallel and feedback feasibility composition. The specific physical resource tests and reciprocal one-time-task counterexample are candidate contributions; they do not replace existing general theories. See the [literature-led research map](../05_Research_Journal/Literature-led%20research%20map.md) for closest physical antecedents and evidence limits. No claim of originality until full comparison and independent review.
+
+## Review revision (30 November 2026, second agent; text above preserved)
+
+An independent referee pass rebuilt the explicit 384- and 768-state chains (upstream plus three readers) in floating point. It reproduced c, τ, P and the capacity 2.151025e-8, and checked symbolically the S18 repeated-rate rule for three coincident stages. Every S23–S25 claim and the hidden-state K8 projection are **correct**. Required convention fixes:
+1. **S25:** TV means half-L1; with L1 every constant doubles. The decision bound needs a loss with values in [0,1]; otherwise multiply by the loss range. The ε hypothesis must cover the root order needed by each parent-tuple *pair* law (up to twice the path count), not only the queried laws. The work constant log(1/κ) is right and can be tightened to log(1/κ) − H(K_i).
+2. **Hidden-state K8:** state explicitly that input jumps leave the hidden coordinate h unchanged (autonomous X, no simultaneous moves) and that A counts every device jump, including hidden ones.
+3. **S24 script:** it checks moments and capacity, not the stated upstream and reader work and activity values. The referee checked those by hand (log 3/6 and 11/6; log 3·(1−P)/4 and (1−P/4)/2).
+4. **Novelty:** the order hierarchy and the N₁+N₂−1 bound are known automata/HMM facts (Tzeng 1992; Ito–Amari–Kobayashi 1992; continuous-time aggregated chains: Fredkin–Rice 1986, Rydén 1996). Verify Tzeng §3 for the exact N₁+N₂−1 wording before citing it. No stochastic-thermodynamics use of the parity construction was found in a targeted search.
+
+**Fixed-tolerance follow-up:** [Noise-limited abstraction order](Noise-limited%20abstraction%20order.md) (S27) bounds the S24 effect. At bounded total reader coupling, order-k agreement is ε-sufficient with k independent of the number of readers.

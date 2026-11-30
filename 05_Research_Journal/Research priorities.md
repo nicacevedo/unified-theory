@@ -254,3 +254,12 @@ S21–S22 establish a dynamical flow constraint with exact fully observed realiz
 ## Literature-led continuation
 
 [Research map](Literature-led%20research%20map.md) identifies explicitly published open directions and already established antecedents. S23–S26 provide a parallel/finite-DAG interface theorem, exact hierarchy and full variable-rate binary solution; close hidden-state K8 and repeated-rate gaps. The highest-value remaining mathematics is quantitative approximate interface complexity at fixed tolerance, hidden size/rates and physical costs; exact hierarchy alone does not imply practical advantage. Referee and novelty review proceed in parallel; do not force a J-vs-P/H winner.
+
+## Goal setting and S27 (30 November 2026, second agent)
+
+[Project goal and targets](../00_Research_Vision/Project%20goal%20and%20targets.md) proposes:
+- one goal: ε-sufficient abstraction versus the resources needed to exploit what it discards;
+- two papers;
+- targets T1–T5.
+
+S27 answers the fixed-tolerance question for noisy reader banks: the abstraction order needed depends on coupling and ε, not on the number of readers. See the [review](Review%20of%20S23-S26%20and%20goal%20setting%202026-11-30.md).
