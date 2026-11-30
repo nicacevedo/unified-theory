@@ -54,3 +54,7 @@ This is the research statement's "candidate initial question" (when can one comp
 - One theorem, one completion test, one review per target. No new S-number without a stated place in the table above.
 - Report the size of an effect next to every exact separation.
 - Prefer a result whose converse is in resource units over one that is only a counterexample.
+
+## Target progress (30 November 2026, continuation)
+
+[Quantitative interface continuation](../03_Theory/Quantitative%20interface%20continuation.md): T1 scoped completion for real fair-binary classification with autonomous telegraph X; arbitrary losses remain open. T2 partial completion: finite reciprocal driven phase process realizes an order-n moment discrepancy ≥3/8 and odd-n scheduled-sample classification gap ≥585/4096, with explicit growing physical resources. A matched exponential-refresh lower bound remains open. T3 scoped completion for finite merging DAGs with every root access through independent noisy first-layer events; the relevant budget counts those events, not queried nodes. Exact lag-memory RO4 lower proof also completed. T4 and T5 remain gates. No external peer review or originality claim.

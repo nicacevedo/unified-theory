@@ -103,3 +103,7 @@ while memory-only readout of the same device has C_M = O(x²), as Result I requi
 - The preprint itself records the joint-readout logarithmic bound with a cap (S7.2). Result II removes the cap.
 
 **Remaining limits.** The hierarchy is for this sample-and-hold, binary-telegraph, autonomous finite-Markov model, with fixed E_s>0, η>0 and τ. It does not cover feedback, timestamped or pulsed sampling, continuous or quantum memories, or explosive (non-finite) generators. Whether pulse access (observation events visible to the memory) removes the logarithm is open. A heuristic suggests it does not when entering a rare record state is paid thermodynamically: holding a state at occupancy O(f) requires an energy or affinity gap of order ln(1/f) per entry. This is a conjecture, not checked here.
+
+## 6. Exact lag asymptotic (continuation)
+
+[Quantitative interface continuation](Quantitative%20interface%20continuation.md) §1 closes the earlier RO4 lower-bound proof gap with an exact eight-state stationary moment solution. The joint-readout Θ(P/ln) lower order is now analytical, including the explicit family coefficient; the 32 exact generator comparisons and three symbolic limits are corroboration. This supersedes the earlier numerical-only qualification for the lag construction, not the qualification for the independent S9 coefficient reproduction. External review remains pending.
