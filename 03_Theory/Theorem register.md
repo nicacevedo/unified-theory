@@ -165,3 +165,11 @@ S11–S12 supersede the review's energetic necessity interpretation: kinetic dep
 | S22 | Exact binary co-design at fixed symmetric posterior and fixed mean upstream activity: downstream readout can favor asymmetric relaxation, unique optimal squared asymmetry given by monotone derivative-ratio test/quadratic root; strict rationally certified witness. | joint design §2 | Proved; 60 exact rational generator cases, derivative identity and log bounds verified; separate referee pending |
 
 The last two committed scripts at e33a827 were reconstructed byte-for-byte (Git blob hashes c9f7302d01479e05faea125b7d24106722707685 and 659b7c0f22ca825b1ebc808574ac416402d5314e) and rerun successfully. New [check_joint_design.py](../04_Experiments/check_joint_design.py) passed exact checks. See [referee handoff](../06_Manuscripts/Referee%20handoff.md) for scope and evidence. No independent audit status upgrade.
+
+**Review revision (30 November 2026, [review of S11–S22](../05_Research_Journal/Review%20of%20S11-S22%202026-11-30.md)):**
+- S11–S22 are mathematically correct as scoped.
+- **S22′** (exact certificate, [check_codesign_dominance.py](../04_Experiments/check_codesign_dominance.py)): every asymmetric S22 design (G,d≠0) is strictly dominated by the symmetric design G′=G−d²/(G+λ+r). It has the same P, capacity and readout costs, and strictly lower upstream work and activity. S22's asymmetric optimum is therefore valid only at pinned upstream activity.
+- S15 reverses only the symmetric hard-gated J0 subfamily (J0 infimum ≈3.5999 numerically).
+- S21's fully observed formulation is a reparametrization; its rate-cap bound is the new content.
+- Dynamical interfaces line 101: replace "trace factors of T multiply" by "trace factors of B(t) multiply".
+- The b5ba058 review's R3 "four-body term required" is retracted (S11), and its H=P statement is a 1.05e-4 bracket.

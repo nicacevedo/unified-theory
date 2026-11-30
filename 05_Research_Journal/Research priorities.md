@@ -245,3 +245,8 @@ Author revision of 0c82052: reconstructed the S11–S15 proofs/checks including 
 ## 15. Final author-side review freeze (30 November 2026 UTC)
 
 S21–S22 establish a dynamical flow constraint with exact fully observed realization and a minimal exact co-design optimum. [Joint design](../03_Theory/Joint%20posterior-dynamical%20design.md); [referee handoff](../06_Manuscripts/Referee%20handoff.md). Reconstructed S16–S20 scripts match their Git blob hashes and pass; 60 exact new rational examples and tagged-flow/derivative/log assertions pass. The manuscript now has the complete restricted theory chain from posterior realization through physical interface composition and joint optimization. Independent review and full primary-literature novelty comparison are the immediate gate. The next mathematical challenge is the joint hidden-state realizability class with explicit constraints; the next physical challenge is matched technology-grounded source/interaction/measurement models. Do not add additional narrow comparisons before independent review unless needed to repair a specific defect.
+
+
+## Review of S11–S22 (30 November 2026)
+
+[Review](Review%20of%20S11-S22%202026-11-30.md): the mathematics is correct; three interpretive corrections (S22′ dominance, S15 scope, S21 novelty); one retraction in the earlier review (R3). Highest-value open comparison: does any unrestricted J design (soft-gate, asymmetric, mixed) beat all P/H under the common S15 readout?
