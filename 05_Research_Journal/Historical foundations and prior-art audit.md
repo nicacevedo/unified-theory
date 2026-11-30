@@ -69,7 +69,7 @@ Ashby and Conant already connect regulation, necessary variety and simple intern
 | Buchholz (1994), Exact and ordinary lumpability in finite Markov chains, J Appl Probab 31, 59–75, [DOI](https://doi.org/10.2307/3215235) | R | Stationary and transient aggregation. |
 | Deng, Mehta and Meyn (2011), Optimal Kullback–Leibler aggregation via spectral theory of Markov chains, IEEE TAC | R | KL aggregation. |
 | Katsoulakis and Plecháč (2013), Information-theoretic tools for parametrized coarse-graining, [preprint](https://arxiv.org/abs/1304.7700) | R | Path-space model approximation. |
-| Geiger, Petrov, Kubin and Koeppl (2015), Optimal Kullback–Leibler aggregation of Markov chains via information bottleneck, IEEE TAC | R | Task/information compression via aggregation. |
+| Geiger, Petrov, Kubin and Koeppl (2015), Optimal Kullback–Leibler aggregation via information bottleneck (title corrected 30 Nov 2026; doi:10.1109/TAC.2014.2364971), IEEE TAC | R | Task/information compression via aggregation. |
 | Larsen and Skou (1991), Bisimulation through probabilistic testing, Information and Computation 94, 1–28 | R | Operational equivalence. |
 | Ferns, Panangaden and Precup (2004), Metrics for finite Markov decision processes, UAI | R | Quantitative behavioral similarity. |
 | Girard and Pappas (2007), Approximation metrics for discrete and continuous systems, IEEE TAC 52, 782–798 | R | Approximate simulation and bisimulation. |

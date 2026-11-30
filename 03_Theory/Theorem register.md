@@ -205,3 +205,16 @@ The fdcc216 second-agent review verified S11–S22 as scoped, not external peer 
 [Historical foundations and prior-art audit](../05_Research_Journal/Historical%20foundations%20and%20prior-art%20audit.md) attributes historical components and identifies unresolved novelty checks. All new general proofs await independent review.
 
 **Fixed-bandwidth state complexity:** [Classical realization and physical loading](Classical%20realization%20and%20physical%20loading.md) C: Theta(log(1/epsilon)) states at fixed root exit cap and probe band [3,6], including absolute incremental work-rate tolerance. Prepared upper class, irreducible reversible lower targets, arbitrary finite stationary Markov competitors. Author proof; exact finite checks; independent review pending.
+
+## Rare-observation prediction (Dobrynin–Stroujkova model)
+
+Model, the 1/2/≥3 hierarchy under a cap, and the S8/S9 constructions are prior art: [Dobrynin and Stroujkova 2026](../01_Literature/Dobrynin%20and%20Stroujkova%202026.md), arXiv:2611.20248v1. The entries below are extensions; see [Rare observations without rate caps](Rare%20observations%20without%20rate%20caps.md).
+
+| ID | Result | Where | Status | Checked by |
+| --- | --- | --- | --- | --- |
+| RO1 | Cap-free two-state posterior bound \|E[Y\|M=i]\| ≤ ηx(1+x), so C_M ≤ η²x²(1+x)²; with S8, memory-only two-state G = Θ(P²) without exit cap, any η. Answers the preprint's S11 second question. | §2 | Proved, audited | Claude referee (hand); Codex referee; 200+48 exact random models |
+| RO1s | Leading constant sharp: fast copy memories give C_M → η²x²/(1+x)². | §5 | Proved (elementary) | exact check |
+| RO2 | Clipped-entropy bound C_M ≤ C_(Z,M) ≤ η(7f+4P_m/θ)/(r ln(r/f)) for ln(r/f) ≥ 10, uniform in states, graph and finite rates, including η=1; G_τ ≤ (Φ(q)η/r)max(7/E_s,4/θ)P/ln(rE_s/P). Answers the S11 first question. | §3 | Proved, audited | Claude referee; Codex referee |
+| RO3 | Cap-free work converse P_m/θ ≥ (rLC/η − 7f)/4 (cap-free counterpart of preprint S7.15). | §3 | Proved, audited (corollary of RO2) | as RO2 |
+| RO4 | Readout-interface hierarchy: joint (Z,M) readout gives n=1: Θ(P²) exactly; n=2: Θ(P/ln) via a two-state lag memory (leading-order formula, exact checks to f=10⁻⁹) + RO2. The "third state" threshold holds only for memory-only readout. | §5 | Leading order + exact checks; upper half proved | `check_rare_observation_interfaces.py` |
+| RO5 | Independent exact reproduction of preprint S9 coefficients (K₃ = 4.095×10⁻⁴, P_m coefficient 3/4). | §5 | Numerical (exact stationary) | same script |
