@@ -98,7 +98,7 @@ Take an upstream three-state device independent of any common autonomous signal,
     (1+2/4)/3 = 1/2,
     (1+1/(1+3/2)+1/(1+9/2))/3 = 29/55.
 
-Any symmetric noisy-copy readout with beta>0 has different added work and activity in the two cases. The pair-law requirement is therefore material even when current representation and both original resources are identical. The example can be combined independently with any common informative upstream device if a nontrivial task posterior is desired; at a product symbol the two trace factors multiply, preserving the discrepancy. No assumption of noise-free measurement is used.
+Any symmetric noisy-copy readout with beta>0 has different added work and activity in the two cases. The pair-law requirement is therefore material even when current representation and both original resources are identical. The example can be combined independently with any common informative upstream device if a nontrivial task posterior is desired; the pointwise traces of B(t) multiply, not their Laplace transforms. For this complete/path comparison the path trace is strictly larger at t>0 by convexity of exp(-t x) at eigenvalues 3/2 and 9/2 versus 3 and 3; multiplying by the common independent positive return probability preserves the integrated discrepancy. No assumption of noise-free measurement is used.
 
 ### Even the scalar return transform is insufficient for arbitrary kernels
 
@@ -127,3 +127,5 @@ Meyn and Tweedie's [generalized resolvents](https://meyn.ece.ufl.edu/wp-content/
 Run python 04_Experiments/check_dynamical_interface.py (Python 3.9+, SymPy). Eight rational directed upstream generators with a nontrivial symbol projection, two finite readout layers and 24 exact resolvent comparisons (including repeated rates), explicit stationary mass, work-log coefficients and jump activity checks; exact counterexamples. The script runs no floating-point assertions. This is author verification of finite examples/identities and exact rational certificates, not a machine-checked proof of the general theorems. Lean/Mathlib and Z3 were not available in the execution environment; no Lean proof is claimed. Independent referee review is required before submission.
 
 **Further consequence:** [S20 conditional temporal transport](Posterior-constrained%20temporal%20transport%20bounds.md) constrains T(lambda) by U via a finite conditional transport relaxation, supplying posterior-only lower bounds on added work/activity and a combined K8 outer bound. It does not assert sufficiency or simultaneous realization across rates.
+
+[Parallel interfaces](Parallel%20physical%20interfaces.md) provides S23–S25 and explicit proofs of the two S18/S20 review gaps. Serial equivalence need not preserve joint one-time tasks after fan-out.

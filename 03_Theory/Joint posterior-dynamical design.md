@@ -134,7 +134,7 @@ and the asymmetric device has strictly lower total activity. The approximate dec
 
 ### Scientific interpretation
 
-Symmetry of a task and its optimal one-time posterior does not imply symmetry of the optimal physical dynamics after composition. The readout charges changes to the observed symbol, and unequal state-conditioned rates can increase temporal persistence without changing the current representation or mean upstream activity. In this declared model the separate upstream optimization can therefore be strictly suboptimal. The mathematical mechanism is the dependence of the downstream resource objective on the resolvent. No claim of symmetry breaking for all physical measurement mechanisms or a universal optimal temporal code follows. This is a positive result about **joint** physical co-design, not merely another numerical architecture ranking.
+At fixed upstream activity, symmetry of a task and posterior need not imply symmetry of the optimal dynamics. Under an ordinary upper budget, S22′ instead proves symmetric dominance in this family; see §4. The readout charges changes to the observed symbol, and unequal state-conditioned rates can increase temporal persistence without changing the current representation or mean upstream activity. In this declared model the separate upstream optimization can therefore be strictly suboptimal. The mathematical mechanism is the dependence of the downstream resource objective on the resolvent. No claim of symmetry breaking for all physical measurement mechanisms or a universal optimal temporal code follows. This is a positive result about **joint** physical co-design, not merely another numerical architecture ranking.
 
 ## 3. Prior art and scope
 
@@ -146,3 +146,24 @@ Related literature substantially predates the ingredients: [Dechant 2022](https:
 
 
 **Review revision (30 November 2026).** S22 is correct at fixed mean relaxation rate G. If upstream activity is a budget rather than an equality, the asymmetry is never optimal. For any (G,d≠0), the device with G′=G−d²/(G+λ+r) and d=0 has identical P and readout costs, and strictly lower upstream work and activity (exact polynomial certificate, [check_codesign_dominance.py](../04_Experiments/check_codesign_dominance.py)). In the example, G′=17/6 gives total work ≈1.991463, below both 2.006705 (d=1) and the fixed-G optimum 1.997223. The co-design lesson is that downstream observation prices upstream activity, so the jointly optimal memory is slower; asymmetry is a second-best substitute. See [review](../05_Research_Journal/Review%20of%20S11-S22%202026-11-30.md).
+
+## 4. Budget-optimal operating speed (S22′ simplified; S26)
+
+The fdcc216 review correctly eliminates asymmetric dynamics under an upper activity budget. Let m=ar/(1-a), l=ar/(1+a), y=d²>0, H0=G+lambda+r. Set G'=G-y/H0. Since y<(G-m)^2 and H0>G-m, G'>m. P=b+N/(lambda+G-y/H0) is identical for G',d=0 (at this particular lambda, not for every lag). The capacity and readout costs agree and upstream activity decreases.
+
+Let f(g)=log[(g+l)/(g-m)]=integral_(-m)^l dt/(g+t). At every t in this interval G+t>|d| and G+t<H0 because l<r. Therefore
+
+    [1/(G+t+d)+1/(G+t-d)]/2
+       =1/(G+t-y/(G+t)) > 1/(G+t-y/H0)=1/(G'+t).
+
+Integration proves [f(G+d)+f(G-d)]/2>f(G'), hence strict work dominance without a polynomial certificate. Fixed-G S22 remains correct when equality is a real physical restriction.
+
+For symmetric dynamics define D=(ra/2)(m+l), K=lambda beta log[(1+beta)/(1-beta)]/2 and b,N as in §2. Total work/theta is
+
+    w(G)=(ra/2) log[(1+a)(G+l)/((1-a)(G-m))]
+         +K(1-b-N/(G+lambda)), G>m,
+    w'(G)=-D/[(G+l)(G-m)]+KN/(G+lambda)^2.
+
+For beta>0 the positive-to-negative derivative ratio R(G)=(KN/D)(G+l)(G-m)/(G+lambda)^2 increases strictly from 0 to KN/D. Its log derivative is 1/(G+l)+1/(G-m)-2/(G+lambda)>0 by convexity of reciprocal and l<m. If KN<=D (including beta=0), w decreases strictly and the unrestricted infimum is the infinite-rate limit. If KN>D, a unique finite minimum is the root above m of KN(G+l)(G-m)=D(G+lambda)^2. A_Z strictly increases and A_R=lambda[1-beta²(b+N/(G+lambda))]/2 is nondecreasing. An upper base or total activity cap imposes an upper rate; clip the optimum to that endpoint, if feasible. Caps at or below the limiting activity at m admit no finite-work design. This is the complete variable-G solution in the fixed-posterior single-bit class, not a general symmetry theorem.
+
+For r=1,a=1/2,lambda=2,beta=19/20, numerical evaluation of the analytic root gives G≈1.3482792463, w≈1.66293229849, total activity≈0.73602874, versus original symmetric G=3, w≈2.02653847456, activity≈1.51866666667. Final capacity 361/3600 is unchanged. The d=1 witness costs 2.006705 and fixed-G optimum 1.997223. The operating-speed criterion, not an intrinsic symmetry-breaking phenomenon, is the co-design result. Decimals are not interval enclosures. The integral identity was checked symbolically; general proof awaits separate review.

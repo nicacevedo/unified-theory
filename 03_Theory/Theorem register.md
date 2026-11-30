@@ -173,3 +173,14 @@ The last two committed scripts at e33a827 were reconstructed byte-for-byte (Git 
 - S21's fully observed formulation is a reparametrization; its rate-cap bound is the new content.
 - Dynamical interfaces line 101: replace "trace factors of T multiply" by "trace factors of B(t) multiply".
 - The b5ba058 review's R3 "four-body term required" is retracted (S11), and its H=P statement is a 1.05e-4 bracket.
+
+## Literature-led extension (30 November 2026)
+
+| ID | Result | Status |
+| --- | --- | --- |
+| S23 | Exact parallel mixed-law transform and operational converse; known-hidden-order finite word bound (standard automata argument). | Author proof; [parallel note](Parallel%20physical%20interfaces.md) §1 |
+| S24 | Arbitrary odd-order reciprocal hidden-process hierarchy, identical lower mixed laws and mean work/activity but different current-input capacity after parallel physical readouts. Exact n=3 witness. | Author proof; exact rational checks; no fixed-tolerance lower bound |
+| S25 | Finite feedforward refresh DAG evaluation by backward query expansion; explicit TV resource bounds. | Author proof; restricted feedforward interface |
+| S26 | Short integral proof of S22′; complete variable-rate optimum for fixed-posterior binary class with a common readout and activity caps. | Author proof; symbolic identity check; [joint design](Joint%20posterior-dynamical%20design.md) §4 |
+
+The fdcc216 second-agent review verified S11–S22 as scoped, not external peer review. The hidden-state K8 projection and repeated-rate derivative arguments are supplied in the parallel note. New S23–S26 require independent review. [Literature-led map](../05_Research_Journal/Literature-led%20research%20map.md) distinguishes published open directions from proposed precise problems. No novelty claim.

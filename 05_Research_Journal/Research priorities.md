@@ -250,3 +250,7 @@ S21–S22 establish a dynamical flow constraint with exact fully observed realiz
 ## Review of S11–S22 (30 November 2026)
 
 [Review](Review%20of%20S11-S22%202026-11-30.md): the mathematics is correct; three interpretive corrections (S22′ dominance, S15 scope, S21 novelty); one retraction in the earlier review (R3). Highest-value open comparison: does any unrestricted J design (soft-gate, asymmetric, mixed) beat all P/H under the common S15 readout?
+
+## Literature-led continuation
+
+[Research map](Literature-led%20research%20map.md) identifies explicitly published open directions and already established antecedents. S23–S26 provide a parallel/finite-DAG interface theorem, exact hierarchy and full variable-rate binary solution; close hidden-state K8 and repeated-rate gaps. The highest-value remaining mathematics is quantitative approximate interface complexity at fixed tolerance, hidden size/rates and physical costs; exact hierarchy alone does not imply practical advantage. Referee and novelty review proceed in parallel; do not force a J-vs-P/H winner.
