@@ -2,7 +2,7 @@
 
 **30 November 2026 UTC; baseline 713f071. Reviewer contribution (second agent), not author-reviewed or externally refereed.** This note answers, in a restricted but exact form, the fixed-tolerance question left open by S24 ([Parallel physical interfaces](Parallel%20physical%20interfaces.md), Priority 2 in [Research priorities](../05_Research_Journal/Research%20priorities.md)): how much temporal statistics must an abstraction of an upstream mechanism keep so that every downstream bank of noisy physical readers performs within ε?
 
-**Answer (S27).** When the readers' total coupling B is bounded, an abstraction that keeps the joint statistics of the input and at most k samples is ε-sufficient for every bank of such readers. The required order k depends only on B and ε, not on how many readers there are, their rates or their sampling times. The bound is exactly tight in the binary case. Read as a converse: exploiting (k+1)-th-order temporal structure at accuracy ε costs total squared coupling of roughly (k+1)ε^{2/(k+1)}/e.
+**Answer (S27).** When the readers' total coupling B is bounded, an abstraction that keeps the joint statistics of the input and at most k samples is ε-sufficient for every bank of such readers. The required order k depends only on B and ε, not on how many readers there are, their rates or their sampling times. The bound is exactly tight in the binary case. Read as a converse: separating two order-k-matched mechanisms by ε requires B^{k+1}e^B/(k+1)! ≥ ε². Hence B ≥ min{1, ((k+1)! ε²/e)^{1/(k+1)}}, which is about (k+1)ε^{2/(k+1)}/e² for large k.
 
 The proof is a standard noise-damping (low-degree Fourier / chi-square) argument. The mathematical ingredients are known (O'Donnell, *Analysis of Boolean Functions*, ch. 2–4; contraction coefficients). The candidate contribution is the formulation: physical abstraction order controlled by the readers' interaction strength. A novelty check is pending.
 
@@ -26,7 +26,7 @@ where I_{χ²}=Σσ² is the chi-square mutual information of reader j at its sa
 
 ## Theorem S27
 
-If A and B agree to order k, then for every bank as above
+If A and B agree to order k ≥ 1, then for every bank as above. (For k=0 assume, in addition, common sampled marginals π_j. Omit outputs with q_j(v)=0.)
 
     TV(U_A, U_B) ≤ sqrt( e_{>k}(a_1,…,a_n) ) ≤ sqrt( Σ_{m>k} B^m/m! ) ≤ sqrt( e^B B^{k+1}/(k+1)! ),   B = Σ_j a_j,
 
@@ -50,7 +50,7 @@ Both expectations in Δ concern an integrand bounded by 1{X_0=x} Π‖φ‖_∞,
 Maclaurin's bound e_m(a) ≤ (Σa)^m/m! gives the B form. The tail bound uses Σ_{m>k} B^m/m! ≤ B^{k+1}e^B/(k+1)!. For any loss with values in [0,1] and any decoder, |E_A − E_B| ≤ TV, so the infima differ by at most TV. Squared loss with actions in [−1,1] lies in [0,4]. ∎
 
 **Tightness.**
-1. *Exponent and constant:* take n=k+1 binary symmetric readers with common β. Let A have X_0·Π_j Z_j=+1 and B have it equal to −1, with all proper sub-tuples uniform; both agree to order k. Then TV = β^{k+1}, which equals the bound. This is checked exactly in the script.
+1. *Exponent and constant (static tuples):* take n=k+1 binary symmetric readers with common β. Let A have X_0·Π_j Z_j=+1 and B have it equal to −1, with all proper sub-tuples uniform; both agree to order k. Then TV = β^{k+1}, which equals the bound. This is checked exactly in the script. It shows sharpness over matched tuples. It does **not** show sharpness within stationary processes matched at all ages (target T2).
 2. *Temporal realizations are far from extremal.* In the S24 n=3 witness (β=1/2), A and B agree to order 2. Their bank TV is exactly |τ|/2 = 40031/549580896 ≈ 7.28e-5, against the bound β³=1/8. Since Δ is linear in the mixed-moment difference, the realized gap is controlled by the temporal parity moment E_ages[X_0 Π Z] ≈ 1.17e-3, not by β alone.
 
 **Corollary S27b (fan-out refresh trees).** Take an S25 network in which every non-root node has exactly one parent (a tree hanging from root Z, with no merging), and any finite set of queried nodes. Conditional on all clock histories, each queried node traces back to a unique first-level refresh event, which reads Z at one time. Draws at distinct events are independent. So the queried tuple is a product, over the distinct first-level events e, of channels C_e from one root sample to the outputs of the subtree under e.
@@ -68,7 +68,7 @@ Split U(x,v) = π_x U_V(v) + D(x,v), where D is the X-dependent part.
 - (iii) For a loss in [0,1], the value of information G = R_0 − R lies in [0, ½Σ|D|], where R_0 is the prior risk. Hence
   |R_A − R_B| ≤ min{ TV bound of S27, ½ max(E m_A, E m_B) }.
 
-For a reversible chain with spectral gap g, Σ_x|ε_x(h,s)| ≤ sqrt((1−π_h)/π_h) e^{−gs}, so m(s) ≤ sqrt(N) e^{−gs}, with N the number of full states. For independent Exp(λ_j) refresh ages, E e^{−g s_min} = Λ/(Λ+g), with Λ = Σλ_j. Therefore
+For a reversible chain with spectral gap g, Σ_x|ε_x(h,s)| ≤ sqrt((1−π_h)/π_h) e^{−gs}, so m(s) ≤ sqrt(N) e^{−gs}, with N the number of full states. When A and B differ, use g = min(g_A, g_B). For independent Exp(λ_j) refresh ages, E e^{−g s_min} = Λ/(Λ+g), with Λ = Σλ_j. Therefore
 
     |R_A − R_B| ≤ min{ sqrt(e_{>k}(a)),  ½ sqrt(max(N_A,N_B)) Λ/(Λ+g) }.
 
@@ -84,14 +84,14 @@ For a thermal binary reader with interaction energy −J_j z v and Boltzmann ref
 
 The binary symmetric channel capacity is C_j = Σ_{m≥1} β_j^{2m}/(2m(2m−1)) ≥ β_j²/2 nats, so also B ≤ 2Σ_j C_j. Consequences in the declared model:
 
-- **ε-sufficient abstraction order.** k(ε,B) = min{k: Σ_{m>k} B^m/m! ≤ ε²}. For B≤1 this is O(log(1/ε)/log log(1/ε)); for large B, k ≈ eB + O(log 1/ε). It does not depend on the number of readers, on their refresh rates or on the upstream state count.
-- **Cost of exploiting high-order temporal structure.** A bank that separates two order-k-matched mechanisms by TV ≥ ε needs B^{k+1}e^B/(k+1)! ≥ ε². Strong coupling is therefore needed for high-order structure. The resource is interaction strength or channel capacity, not dissipated work: S24 shows that work and activity rates can stay bounded when rates λ_j are small.
+- **ε-sufficient abstraction order.** k(ε,B) = min{k: Σ_{m>k} B^m/m! ≤ ε²}. For B≤1 this is O(log(1/ε)/log log(1/ε)). In general k+1 ≥ max{e²B, 2log(1/ε)/(1−e^{−2})} suffices, since then (eB/(k+1))^{k+1}e^B ≤ e^{−(k+1)(1−e^{−2})} ≤ ε²; so k = O(B + log(1/ε)). It does not depend on the number of readers, on their refresh rates or on the upstream state count.
+- **Cost of exploiting high-order temporal structure.** A bank that separates two order-k-matched mechanisms by TV ≥ ε needs B^{k+1}e^B/(k+1)! ≥ ε², so B ≥ min{1, ((k+1)!ε²/e)^{1/(k+1)}}. Strong coupling is therefore needed for high-order structure. The resource is interaction strength or channel capacity, not dissipated work: S24 shows that work and activity rates can stay bounded when rates λ_j are small.
 - **What S24 means.** Its exact arbitrary-order obstruction survives only because B grows with n (n readers at fixed β). At fixed total coupling, high-order discrepancies are damped super-exponentially in the order.
 
 ## Scope and limits
 
 - The bound holds for any upstream (hidden or not, Markov or not) and any sampling-time law that is independent of the upstream and common to A and B. It does not cover adaptive, feedback or upstream-triggered sampling.
-- It does not cover readers that share a refresh draw, or S25 networks whose queries reuse an intermediate node's draw. There the bank is no longer a product of independent channels; extending to DAGs is open.
+- Within a fan-out tree, queries that reuse an intermediate node's draw are absorbed into the channel C_e (S27b). Not covered: merging (multi-parent) nodes and readers whose draws are shared across different root samples. Extending to general DAGs is open.
 - The B-form is not claimed tight for large n. Only the n=k+1 binary case is shown sharp.
 - a_j depends on the sampled marginal. For general alphabets a_j ≤ (|Z|−1)ρ_j²/min π_j, with ρ_j the maximal correlation. This can be loose.
 - Coupling energy is a design parameter, not a dissipated resource. Converting B into a work or free-energy cost of preparing the readers is not done here.
@@ -108,3 +108,10 @@ The binary symmetric channel capacity is C_j = Σ_{m≥1} β_j^{2m}/(2m(2m−1))
 S27 should therefore be cited as "an elementary Fourier/L² lemma in the spirit of bounded independence plus noise and noisy-leakage masking." The project's claim is limited to the physical interpretation: the abstraction order is controlled by the interaction strength of downstream readers, and the S24 obstruction is damped as a result. The structural analogy is that a mechanism matched to order k is "k-probing secure" against its readers.
 
 Verification: [check_noise_abstraction.py](../04_Experiments/check_noise_abstraction.py) (random general-kernel cases, exact binary tightness, and the S24 exact gap).
+
+**Review revision (Codex adversarial check, 30 November 2026).** S27, S27b and S27c were confirmed. Corrections applied above:
+- k≥1, or common sampled marginals;
+- tightness shown only for static tuples;
+- the large-B order bound and the converse wording;
+- tree draw reuse;
+- g=min(g_A,g_B).

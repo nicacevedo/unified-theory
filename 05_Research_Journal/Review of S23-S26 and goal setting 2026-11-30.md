@@ -28,7 +28,7 @@
 - S27c adds staleness: the risk difference is ≤ min(coupling bound, ½·sqrt(N)·Λ/(Λ+g)), with an exact product bound for the X-dependent part. Whether the risk itself obeys a product bound is open.
 - The converse prices high-order temporal exploitation in coupling: B^{k+1}e^B/(k+1)! ≥ ε².
 - Prior art: the mechanism is folklore (piling-up lemma; bounded independence plus noise; noisy-leakage masking). The project claims only the physical-abstraction interpretation.
-- Codex consult: see the addendum below.
+- Codex adversarial check: S27/S27b/S27c confirmed; five corrections applied, recorded in the note.
 
 ## Literature audit (subagent, targeted; abstracts plus selected texts)
 - **Q1 (order hierarchy):** known in automata/HMM theory; no physics "serial vs parallel" statement found.
