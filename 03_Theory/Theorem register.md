@@ -110,6 +110,20 @@ Dechant (2022) is direct prior art for the fixed-activity device entropy term in
 
 Proof closure §§1–4 supplies K8/I1 compatibility, compression, finite-action and rate-cap details, I2 threshold boundary proof, independent exact-rational I3 witness enclosure, and U1 extension to simultaneous forward/reverse lumpability. The contributor authored the earlier refinements; this does not upgrade them to independently audited. The [independent local review](../05_Research_Journal/Independent%20review%20of%20Track%20I%20and%20II%202026-11-29.md) remains the separate reviewer record. S3 applies only to specialist portfolios, not arbitrary concurrent hybrids or communicating devices.
 
+## Concurrent-hybrid closure and physical interactions (29 November 2026)
+
+| ID | Result | Where | Status |
+| --- | --- | --- | --- |
+| S6 | Three-direct-bit H capacities componentwise bounded by static noisy-character channel u_i=eta_i q_i, work >= sum k_i F(u_i); exact work-only variational infimum including mixtures. | [Certified concurrent hybrid separation](Certified%20concurrent%20hybrid%20separation.md) §1 | Proved by finite exact polynomial certificate, author verification; separate referee pending |
+| S7 | Every H mixture (also P and mixtures of both) needs w>=0.86 at three quarter-capacity demands even with unlimited activity; finite mixture w<0.922, alpha<20, demands with slack. S3 joint witness w≈0.829724 strictly separates. | hybrid note §2 | Exact integer Bernstein lower certificate and rational feasible witness checks; separate referee pending |
+| S8a | General continuous posterior-score minimum with finite-value attainment, <=d_input+K+1 atoms; transitive symmetry <=K+2 orbit types; self-contained S1/S2 proofs. | [Manuscript proof core](../06_Manuscripts/Task-dependent%20resource%20frontiers.md) §§1–3 | Proved from K8; author consolidation, separate referee pending |
+| S8b | Fixed product posterior complete-vs-single-coordinate graph cost gap; at d1,d2>0 and d12<=d1*d2, J strictly beats L for sufficiently large finite activity despite equal work-only infima. | manuscript §4 | Proved; no explicit finite threshold or hardware advantage; separate referee pending |
+| S9a | Chemostatted single-complex source/device network realizes S3 with explicit compensated input flips and net fuel flux r/2; instantaneous mismatch-flag exchange reproduces its generator. | [Explicit interaction and source accounting](Explicit%20interaction%20and%20source%20accounting.md) §1 | Local-detailed-balance construction, exact rational flux check; ideal reservoirs, no hardware claim |
+| S9b | Common Poisson thermal refresh register with exact capacity/work/activity; work-only dominated by static local atoms, so S7 lower bound applies including prepared mixtures. | source note §2 | Proved; exact generator check; not all digital protocols |
+| S10 | Explicit continuous readout register with compensated back-action, exact capacity and resource formulas, stationary reuse; finite readout example loses ideal cost margin. | source note §3 | Proved formulas and exact rational resolvent checked; no universal readout lower bound or matched full-cost ranking |
+
+The local review at 71b2261 supports S3 analytically and reproduces the earlier checks, but does not independently referee S1/S2 boundary/attainment or all of S5/U1. The new manuscript makes those claims self-contained for a separate referee; no audit status is upgraded by the author. S7 resolves the declared H family, **not arbitrary concurrent specialists or communicating architectures**. The source construction assumes abstract chemical configurations and ideal chemostats. No novelty or hardware ranking is established.
+
 ## Rules for this register
 
 - An entry is not upgraded to "audited" by its own author.
