@@ -203,3 +203,5 @@ The fdcc216 second-agent review verified S11–S22 as scoped, not external peer 
 | Scalar readout resource state complexity (a1016b1) | Same B: worst-case Theta(1/epsilon) states for normalized symmetric thermal probe work over all rates, reversible fair-bit targets, prepared upper class, general stationary Markov lower competitors; not fixed bandwidth or task-accuracy necessity |
 
 [Historical foundations and prior-art audit](../05_Research_Journal/Historical%20foundations%20and%20prior-art%20audit.md) attributes historical components and identifies unresolved novelty checks. All new general proofs await independent review.
+
+**Fixed-bandwidth state complexity:** [Classical realization and physical loading](Classical%20realization%20and%20physical%20loading.md) C: Theta(log(1/epsilon)) states at fixed root exit cap and probe band [3,6], including absolute incremental work-rate tolerance. Prepared upper class, irreducible reversible lower targets, arbitrary finite stationary Markov competitors. Author proof; exact finite checks; independent review pending.

@@ -82,3 +82,25 @@ For each small positive epsilon choose n=floor(1/(96 epsilon))>=1. The explicit 
 ## Verification and priority
 
 Run node 04_Experiments/check_historical_bridges.js. Exact rational stationary balances, activities and compensation balance for both loaded/insulated witnesses, rational 40-term atanh enclosures of the work ordering, 204 exact unscaled Loewner identities and geometric norm inequalities, 100 randomized spectral quantile checks (16,000 floating-point comparisons). The proofs establish the general results; the tests do not substitute for independent review. These results do not need a universal new terminology. They address the original simplicity/necessity/physical mechanism question in declared, reproducible settings. The next steps are independent review, comparison with closest pre-2019 and recent literature, and physically justified rate/energy/port constraints rather than arbitrary benchmark overheads.
+
+## C. Fixed bandwidth: logarithmic worst-case state complexity
+
+### C1. Positive moment matching upper bound
+
+For the reversible fair binary root of B, suppose the microscopic exit cap is K>0, so its spectral probability distribution mu has support in (0,2K]. Fix lambda_min>0. Match moments of degrees 0,...,d, d>=1, by a positive measure on at most d+1 original spectral nodes using Carathéodory in R^d. Equivalently, eliminate linear dependences among the moment vectors (1,alpha,...,alpha^d) until at most d+1 nonzero weights remain, always preserving nonnegative weights. In particular the mean relaxation rate is unchanged.
+
+For f_lambda(alpha)=lambda/(lambda+alpha), expand about alpha=K. The degree-d geometric polynomial has uniform remainder <=q^(d+1), q=K/(lambda_min+K)<1, since the expansion ratio is -(alpha-K)/(lambda+K) and the prefactor lambda/(lambda+K) cancels the geometric tail denominator. Moment matching therefore gives sup_(lambda>=lambda_min)|P_hat-P|<=2q^(d+1). Realize the measure by the prepared mixture of at most d+1 thermal bits in B2, with no greater root mean work/activity or exit cap. Thus O(log(1/epsilon)) physical states suffice. On any fixed finite probe interval, normalized error and absolute incremental work-rate/theta error at fixed beta in (0,1) are equivalent up to constant factors. The activity-rate error is bounded by lambda_max beta^2 epsilon/2. This is not a uniform-in-time full pair-law guarantee. Classical positive cubature and Gaussian quadrature are the established mathematical antecedents.
+
+### C2. Matching lower order on fixed interval [3,6]
+
+For n>=2 choose alpha_j=1+j/(n-1), mu_i=3+i/(n-1), nu_i=5+i/(n-1), i,j=0,...,n-1. Equal mode weights. Construct the target as in B4 with full-state uniform resampling rho=1/2 and within-mode sign flip (alpha_j-rho)/2. This gives an irreducible reversible 2n-state root with exit cap and mean activity <=5/4, zero modeled work, and exact spectral law.
+
+Again L=(1/n)AB^T, A_ij=sqrt(mu_i alpha_j)/(mu_i+alpha_j), B analogous with nu. For C_ij=1/(x_i+alpha_j), the absolute Cauchy inverse formula is
+|(C^-1)_ji|=prod_k(x_i+alpha_k)prod_k(x_k+alpha_j)/[(x_i+alpha_j)prod_(k!=i)|x_i-x_k|prod_(k!=j)|alpha_j-alpha_k|].
+Numerator factors <=8. For either equispaced unit grid with m=n-1, each difference product is i!(m-i)!/m^m >= m!/(2^m m^m) >= (1/(2e))^m >6^(-m), from the binomial bound and the integral bound on log(m!). Hence absolute inverse entries <=48^(2n). The diagonal scaling factors sqrt(x_i),sqrt(alpha_j) are >=1, so ||A^-1||_2,||B^-1||_2<=n48^(2n), giving sigma_min(L)>=1/[n^3 48^(4n)].
+
+For any stationary Markov replacement with N<=n, rank L_hat<=n-1 by B3, even if nonreversible. Therefore ||L_hat-L||_2>=sigma_min(L). Uniform error epsilon at the 2n probe points gives each divided-difference entry error <=2epsilon sqrt(4*6)/1<10epsilon, and operator norm <=10n epsilon. Necessarily epsilon>=1/[10n^4 48^(4n)]>=c^(-n), c=160*48^4 (use n<=2^n). For sufficiently small epsilon choose n=floor(log(1/epsilon)/(2 log c))>=2; then no N<=n competitor can attain epsilon.
+
+Combined with C1, this proves Theta(log(1/epsilon)) worst-case physical state complexity at fixed root exit cap 5/4 and fixed reader band [3,6], for normalized or absolute incremental work-rate error and for preserving both work and activity. Upper class permits prepared mixtures; lower targets are irreducible and competitors arbitrary stationary finite Markov roots. Constants deliberately coarse, not practical numerical state predictions. The earlier Theta(1/epsilon) bound over all normalized reader rates relies on probing increasingly slow modes. No claim of general nonreversible-target, informative-task, hardware-size or fixed-deadline complexity follows. All results await independent review and a close novelty comparison with classical Stieltjes/rational approximation and passive network synthesis.
+
+Verification: node 04_Experiments/check_fixed_bandwidth.js passed 568 exact rational Cauchy inverse entry checks and inverse bounds, plus 60 exact positive moment/response checks. General proof is analytical; these tests do not prove the asymptotic quantifiers.
