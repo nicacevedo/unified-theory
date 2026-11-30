@@ -156,3 +156,12 @@ S11–S12 supersede the review's energetic necessity interpretation: kinetic dep
 [Revision audit](../05_Research_Journal/Revision%20audit%20and%20manuscript%20readiness%202026-11-30.md) records the scoped author reconstruction of S11–S15 including the 691-box certificate, exact witness checks and verification limits. It does not upgrade independent-review status. S16–S19 are restricted to their stated contexts; full joint (U,T,W,A) physical realization/optimization is open. Lean/Mathlib unavailable; no formal Lean verification claim.
 
 | S20 | Conditional temporal coupling constraint given U and autonomous input, finite transport outer relaxation for readout work/activity, posterior-only TV/KL lower bounds. | [Posterior-constrained temporal transport](Posterior-constrained%20temporal%20transport%20bounds.md) | Proved by marginalization, coupling and log-sum; exact rational example; separate referee pending; not sufficient physical realizability |
+
+## Final author-side co-design extension (30 November 2026 UTC)
+
+| ID | Result | Where | Status |
+| --- | --- | --- | --- |
+| S21 | Tag-resolved stationary flows strengthen S20 with graph, activity and exit-cap constraints; shared-rate factorization gives exact single/multi-rate realization for fully observed fixed finite device with admissible ratios; finite-cap attainment for fixed positive U in driven-allowed class. Strict binary rate-cap lower example. | [Joint posterior–dynamical design](Joint%20posterior-dynamical%20design.md) §1 | Proved; exact stationary flow and rational inequalities checked; separate referee pending; not exact hidden-state realization |
+| S22 | Exact binary co-design at fixed symmetric posterior and fixed mean upstream activity: downstream readout can favor asymmetric relaxation, unique optimal squared asymmetry given by monotone derivative-ratio test/quadratic root; strict rationally certified witness. | joint design §2 | Proved; 60 exact rational generator cases, derivative identity and log bounds verified; separate referee pending |
+
+The last two committed scripts at e33a827 were reconstructed byte-for-byte (Git blob hashes c9f7302d01479e05faea125b7d24106722707685 and 659b7c0f22ca825b1ebc808574ac416402d5314e) and rerun successfully. New [check_joint_design.py](../04_Experiments/check_joint_design.py) passed exact checks. See [referee handoff](../06_Manuscripts/Referee%20handoff.md) for scope and evidence. No independent audit status upgrade.
