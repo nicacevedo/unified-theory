@@ -118,3 +118,7 @@ Dobrynin and Stroujkova, arXiv:2611.20248v1 (15 November 2026), already distingu
 Run python 04_Experiments/check_autonomous_access.py (SymPy). Passed 32 exact two-state pulse cases, 40 exact random finite-state pulse/resolvent checks (logs floating point), exact uniform-phase pair resolvents and proper parity moments for n=3,4,5, and exact probability-bound arithmetic. The large bank guarantee is analytical, not a simulation of its exponentially large full generator. No independent review or formal verification yet.
 
 Next: narrow the coupling gap for autonomous banks, test whether weaker rate conditions yield work-priced abstraction, audit the pulse theorem against alternate event-channel thermodynamics, then consolidate Paper II around operational sufficiency with resource converses. Do not infer universal physical state complexity or contact authors without user approval.
+
+## 5. Sharp follow-up
+
+[Sharp pulse asymptotics](Sharp%20pulse%20asymptotics.md) strengthens the reciprocal pulse Θ law to a matching asymptotic coefficient over finite memories, via exact last-event age mixtures and reciprocal age stages. It also proves the quadratic coupling cost is necessary for the anonymous iid parity-tuple subclass at fixed alignment cap. Neither result supplies the general autonomous linear-coupling lower bound.
