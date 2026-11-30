@@ -263,3 +263,7 @@ S21–S22 establish a dynamical flow constraint with exact fully observed realiz
 - targets T1–T5.
 
 S27 answers the fixed-tolerance question for noisy reader banks: the abstraction order needed depends on coupling and ε, not on the number of readers. See the [review](Review%20of%20S23-S26%20and%20goal%20setting%202026-11-30.md).
+
+## Historical review and state-complexity gate
+
+[Historical foundations and prior-art audit](../05_Research_Journal/Historical%20foundations%20and%20prior-art%20audit.md) maps pre-2020 literature and corrects priority: use existing decision theory, positive realization, lumpability, dissipative interconnection, retroactivity and noise stability. The constructive reduction and two classical bridges give scoped progress on physical sufficiency, necessary state complexity, and loading. Highest-value next step is quantitative state complexity at fixed bandwidth/latency and informative task accuracy, followed by admissible loaded-interface design and explicit physical technologies. Do not claim novelty for Loewner rank, stationary aggregation or insulation. Keep the two manuscripts focused; independently check the new proofs first.

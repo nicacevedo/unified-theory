@@ -193,3 +193,13 @@ The fdcc216 second-agent review verified S11–S22 as scoped, not external peer 
 | S26 | Variable-G binary optimum | [Joint design](Joint%20posterior-dynamical%20design.md) §4 | Reproduced at 30 digits and by grid search; proof checked. |
 | S27/S27b | Order-k agreement ⇒ TV ≤ sqrt(e_{>k}(a)) ≤ sqrt(Σ_{m>k}B^m/m!) for any bank of independent noisy readers and for fan-out trees; tight at n=k+1 | [Noise-limited abstraction order](Noise-limited%20abstraction%20order.md) | Reviewer-proved; random/exact checks; mechanism folklore (piling-up lemma, bounded independence + noise, noisy-leakage masking); external referee pending |
 | S27c | Risk difference ≤ min(coupling, ½sqrt(N)Λ/(Λ+g)); product bound for the X-dependent part | same | Reviewer-proved; checked on S24 chains; product bound for the risk open |
+
+## Historical bridges and reduction (30 November 2026)
+
+| Result | Evidence and scope |
+| --- | --- |
+| Constructive stationary flux reduction (0237898) | [Reduction note](Constructive%20resource-preserving%20reduction.md): no greater ideal upstream mean work/activity and projected path/context error bound; standard aggregation/KL ingredients, author proof and finite checks |
+| Loaded vs insulated thermal readers (a1016b1) | [Classical realization and physical loading](Classical%20realization%20and%20physical%20loading.md) A: matched posterior and fixed attempt rates, loaded activity strictly smaller, opposite work rankings certified; not unrestricted optima |
+| Scalar readout resource state complexity (a1016b1) | Same B: worst-case Theta(1/epsilon) states for normalized symmetric thermal probe work over all rates, reversible fair-bit targets, prepared upper class, general stationary Markov lower competitors; not fixed bandwidth or task-accuracy necessity |
+
+[Historical foundations and prior-art audit](../05_Research_Journal/Historical%20foundations%20and%20prior-art%20audit.md) attributes historical components and identifies unresolved novelty checks. All new general proofs await independent review.

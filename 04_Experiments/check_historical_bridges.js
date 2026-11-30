@@ -3,7 +3,7 @@ function verify(){
  const gcd=(a,b)=>b===0n?(a<0n?-a:a):gcd(b,a%b);
  const Q=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(b<0n){a=-a;b=-b}let g=gcd(a,b);return [a/g,b/g]};
  const add=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]), neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]);
- const gt=(a,b)=>a[0]*b[1]>b[0]*a[1],eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],val=a=>Number(a[0])/Number(a[1]),sum=xs=>xs.reduce(add,Q(0)),sq=a=>mul(a,a), one=Q(1),zero=Q(0);
+ const gt=(a,b)=>a[0]*b[1]>b[0]*a[1],eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],val=a=>Number(a[0]*1000000000000000n/a[1])/1e15,sum=xs=>xs.reduce(add,Q(0)),sq=a=>mul(a,a), one=Q(1),zero=Q(0);
  const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
  const atanh=x=>{let p=x,lo=zero;for(let j=0;j<40;j++){lo=add(lo,div(p,Q(2*j+1)));p=mul(p,sq(x))}return [lo,add(lo,div(p,mul(Q(81),sub(one,sq(x)))))]};
  const out=[];
