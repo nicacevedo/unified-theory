@@ -295,3 +295,7 @@ The user agreed to prioritize substantive integration and novelty. [Access-const
 ## Finite-memory frontier review (2 December 2026)
 
 [Review](Review%20of%20finite-memory%20and%20kinetic%20frontiers%202026-12-02.md): FM1(i) and the kinetic frontier verified (no errors; one acquisition-cost condition added). They are leading-coefficient laws only; at realistic budgets the author's own examples rank K=8 below K=2,4. Priority 1 is now FM1(ii), the finite-power size/rate/affinity frontier; then vector modes, T5 novelty (Hellman–Cover, deficiency, AoI) and a Paper III draft.
+
+## Joint finite-resource cycle (2 December 2026)
+
+[Bounded-bias joint frontier](../03_Theory/Bounded%20transition%20bias%20and%20joint%20resource%20frontier.md) gives matching small-power order laws uniform in K, with fixed positive A and Γ, using a refined stationary mass cut and bounded-bias ladder. Separate free prepared modes change a log factor. The reviewer's earlier unoptimized equal-f examples do not establish an optimized ranking reversal (classes |M|≤K are nested, and total power differed). New finite-budget examples include acquisition and fit a common budget, but are not optimized. Priority: independent proof challenge of the uniform-in-K/log factors and component accounting, primary-source novelty comparison (Maes–Netočný, Liang et al., Hellman–Cover and subsequent switching automata), then focused manuscript/finite-budget certification. Do not claim that this closes unrestricted-affinity FM1(ii) or a global cycle-affinity constraint. Main remains untouched.

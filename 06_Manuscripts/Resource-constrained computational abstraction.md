@@ -23,4 +23,8 @@ Principal proof: [Access-constrained computational equivalence](../03_Theory/Acc
 
 ## Publication gates
 
-Compare theorem statements, not just keywords, against Blackwell/Le Cam, Censi, stochastic realization and lumpability, thermodynamic coarse-graining and information flow, noise/masking, and age-of-information remote inference. Determine which new mathematical claims survive and which are applications. Independent external review, coherent accounting boundaries, and a matched resource-complexity result beyond the present restricted classes remain important. No universal cross-substrate dominance claim. 
+Compare theorem statements, not just keywords, against Blackwell/Le Cam, Censi, stochastic realization and lumpability, thermodynamic coarse-graining and information flow, noise/masking, and age-of-information remote inference. Determine which new mathematical claims survive and which are applications. Independent external review, coherent accounting boundaries, and a matched resource-complexity result beyond the present restricted classes remain important. No universal cross-substrate dominance claim.
+
+## New resource-realization milestone (2 December 2026)
+
+[Bounded transition bias and joint resource frontier](../03_Theory/Bounded%20transition%20bias%20and%20joint%20resource%20frontier.md) supplies matching order bounds connecting physical state count, local entropy increment cap, positive fixed exit ceiling and mean power, uniformly in growing state count. Prepared ensembles and irreducible memories have different feasible scaling. This should be a focused worked theorem or separate pulse manuscript, not a claim that arbitrary physical co-design is solved. Independent audit and novelty review required.
