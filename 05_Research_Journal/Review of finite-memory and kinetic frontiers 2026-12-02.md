@@ -25,14 +25,14 @@ The mathematics is correct as stated. This is a real advance: it proves the fini
 ## 2. Corrections to the cycle summary
 
 1. **Asymptotic only.** All statements, including "K = Θ(1/ε), Γ/r = Θ(1/ε)", concern the coefficient of P/ln(P_ref/P) as P→0. They say nothing about any fixed budget, and the attaining designs use exit affinities of about ln(1/f).
-2. **At realistic power the ranking reverses.** The commit's own examples (E_s = 20θ, not optimized) give the following square-benefit values:
+2. **At realistic power these particular designs rank in reverse order.** *(Revised 2 December 2026, see the bounded-bias review: the optimal score is nondecreasing in K because the classes |M|≤K are nested, and these examples share f, not total power. The table shows only that these unoptimized designs do not improve with K; it does not show that optimal designs get worse.)* The commit's own examples (E_s = 20θ, not optimized) give the following square-benefit values:
 
    | f | K = 2 | K = 4 | K = 8 |
    | --- | --- | --- | --- |
    | 1e-8 | 0.045 | 0.051 | 0.040 |
    | 1e-60 | 0.165 (66% of its limit) | 0.222 (59%) | 0.214 (49%) |
 
-   At f = 1e-8, the 8-state memory is the worst of the three. The 1 December review found that the best finite-power design has only about 3 stages at f/r ~ 1e-6, with the optimal stage count growing roughly like √ln(1/P). "Necessary and sufficient state count 100 for 99%" therefore does not predict hardware choices at any physically plausible budget. FM1(ii), the finite-power frontier, is the decision-relevant open problem.
+   At f = 1e-8, the 8-state design is the worst of the three. The 1 December review found that the best finite-power design has only about 3 stages at f/r ~ 1e-6, with the optimal stage count growing roughly like √ln(1/P). "Necessary and sufficient state count 100 for 99%" therefore does not predict hardware choices at any physically plausible budget. FM1(ii), the finite-power frontier, is the decision-relevant open problem.
 3. **"Extends beyond binary sources"** applies only to tasks that depend on a single real eigen-observable E[h(X)|M]. Mutual information about a source with three or more states, or vector tasks, are not covered; the author note says so.
 4. **Novelty of the ingredients.** The cut/flow argument resembles likelihood-ratio ordering in Hellman–Cover finite-memory hypothesis testing (1970, cited). Once the cut inequality holds, the 1/K law is a lower-Riemann-sum (quantization) fact. The candidate contribution is the thermodynamic cut inequality and its matching attainment. A full-text comparison with Hellman–Cover and the finite-memory estimation literature is required before claiming it.
 5. **§6 is a faithful but light result.** The necessity witness follows because the generator rates are linear in O. The note itself calls this "operational realization of classical deficiency"; the summary's "connects four previously separate concepts" overstates it.

@@ -124,3 +124,21 @@ The previous research cycle reported targeted source inspection, not exhaustive 
 Run python 04_Experiments/check_bounded_bias_frontier.py. Rerun successfully during integration retry: 32 exact rational reciprocal stationary models, sorted cut/mass and weighted resolvent assertions plus floating entropy checks; 24 exact ladder generators with perfect/noisy observations and current/heat identities; matched-budget ladder illustrations at b=10^-4,10^-8,10^-16,10^-32 with acquisition included, conservative power allocation and no optimization. All assertions passed. The numerical illustrations are not evidence of practical optimality. The uniform theorem is analytical, not a fit.
 
 Independent referee gate: check uniformity in K in the refined mass cut, normalized prepared components, exact ladder current and monotone coupling, and both log factors. Complete theorem-level novelty comparison and consolidate the pulse manuscript. Next meaningful extensions: price preparation/switching or bound global affinity/energy span; derive certified finite-power frontiers. No merge, publication or author contact.
+
+## 9. Review additions (2 December 2026, labelled; proofs unchanged)
+
+From the [independent review](../05_Research_Journal/Review%20of%20bounded-bias%20joint%20frontier%202026-12-02.md). No errors were found; these are clarifications.
+
+- **Cut lemma, k=1.** There is no proper cut; (1) holds trivially since p_1=1.
+- **Kinetic certificate of §6.** Uniformize W at the background ceiling γ and apply Jensen to the count mixture. Conditional on n background events since the last pulse, the squared source factor is ((γ+x)/(γ+x+1))^(2(n+1)), so
+      C ≤ Σ_(n≥0) [x/(γ+x)] [γ/(γ+x)]^n [(γ+x)/(γ+x+1)]^(2(n+1)) = x(γ+x)/[(γ+x)(x+2)+1].
+  A total exit ceiling implies the background ceiling.
+- **Citation correction.** Maes–Netočný Prop. III.1 is the blowtorch indeterminacy statement (kinetics can reverse the occupation order of states that are not heat-ordered), not an occupation bound. Their Cor. II.2, path-heat bounds on ρ(x)/ρ(y), already implies the e=0 mass bound up to the joint-state doubling.
+- **Additional antecedents.**
+  - Owen–Horowitz, Size limits the sensitivity of kinetic schemes, Nat. Commun. 14, 1280 (2023), arXiv:2112.07777.
+  - Leighton–Rivest, Estimating a probability using finite memory (O(1/n) law).
+  - Berg–Ordentlich–Shayevitz, arXiv:2312.15225 (limited-memory inference survey).
+  - Hellman–Cover, Comments on automata in random media, Probl. Peredachi Inf. 6(2) (1970). It leaves Markov switching hypotheses open.
+  - arXiv:2407.11498 is now Phys. Rev. X 16, 041026 (2026).
+  - Dobrynin–Stroujkova's abstract states that at bounded rates two states give P² and three suffice for log order; compare that rate constraint explicitly with the per-edge bias constraint here.
+- **Finite budget.** The §6 outer certificate and an optimized ladder sandwich the irreducible optimum within a factor of 4–41 for b from 1e-4 to 1e-12, s∈{1,20}, A∈{1,3} (`04_Experiments/bounded_bias_finite_gap.py`). No prepared-mode advantage appears at those budgets for the tested constructions. The hidden constants scale roughly like 1/(s+D)² in s; a uniform-in-s statement is open.
