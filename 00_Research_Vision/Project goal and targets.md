@@ -54,3 +54,15 @@ This is the research statement's "candidate initial question" (when can one comp
 - One theorem, one completion test, one review per target. No new S-number without a stated place in the table above.
 - Report the size of an effect next to every exact separation.
 - Prefer a result whose converse is in resource units over one that is only a counterexample.
+
+## Target progress (30 November 2026, continuation)
+
+[Quantitative interface continuation](../03_Theory/Quantitative%20interface%20continuation.md): T1 scoped completion for real fair-binary classification with autonomous telegraph X; arbitrary losses remain open. T2 partial completion: finite reciprocal driven phase process realizes an order-n moment discrepancy ≥3/8 and odd-n scheduled-sample classification gap ≥585/4096, with explicit growing physical resources. A matched exponential-refresh lower bound remains open. T3 scoped completion for finite merging DAGs with every root access through independent noisy first-layer events; the relevant budget counts those events, not queried nodes. Exact lag-memory RO4 lower proof also completed. T4 and T5 remain gates. No external peer review or originality claim.
+
+## Autonomous lower family and work-price gate (30 November 2026)
+
+[Continuation](../03_Theory/Autonomous%20refresh%20and%20pulse%20access.md) provides T2 autonomous binary-reader lower family with constant risk gap, but quadratic rather than matching linear coupling order. T4 scoped work conversion under known mixing and minimum rate, with counterexample to universal conversion. Reciprocal event-channel prediction has logarithmic cost even without a background rate cap; two memory states suffice, whereas a freely supplied timestamp gives linear information in acquisition power. The accounting conventions are separate, not equivalent physical implementations. T5 remains a gate; closest entropy-balance ingredients attributed.
+
+## Agreed direction and integration milestone (1 December 2026)
+
+The user endorsed prioritizing formal integration, novelty and substantive resource converses over further isolated examples. Keep the broad research statement unchanged. Use Goal-T1…Goal-T5 for project targets to distinguish the old tracking theorem IDs. The main deliverable is [Paper II working outline](../06_Manuscripts/Resource-constrained%20computational%20abstraction.md), grounded in [access-constrained computational equivalence](../03_Theory/Access-constrained%20computational%20equivalence.md): exact path/work substitution and an exact sharp multi-task asymptotic frontier supply the requested theorem-level bridge. This is a restricted milestone, not a universal theory. Next gate: adversarial proof review and theorem-level prior-art comparison before further extensions. Retain Paper I as a restricted posterior-frontier manuscript; reserve a focused rare-observation manuscript for a later decision. Goal-T2 matching autonomous complexity, Goal-T4 without minimum rate, and Goal-T5 remain open; FM1 is proved only for directed chains.
