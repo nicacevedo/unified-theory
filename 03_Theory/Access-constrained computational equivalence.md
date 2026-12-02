@@ -209,6 +209,8 @@ This is a decisive qualification to claims about a 'necessary third memory state
 
 ## 7. Finite-memory correction: directed stage optimum has a proved 1/K deficit
 
+**Superseded in part (review note, 2 Dec 2026):** [Exact memory order and kinetic frontiers](Exact%20memory%20order%20and%20kinetic%20frontiers.md) §§2–3 proves the general K-state converse (cyclic/branching memories included) for scalar-mode scores; the 46.525% two-state value below is therefore the global two-state optimum in this model. Statements below that call the general converse open are retained as history.
+
 This closes only the directed-chain part of the previous reviewer conjecture (rename it FM1 to avoid passive-forest P1). In the binary telegraph model with q=exp(−rτ)>0, put I=∫Φ(q exp(−rt))dt. A one-sided chain with m=K−1 rare stages at arbitrary rates d_j has limiting coefficient before division by θ
 
     c_m=Σ_j Φ(q p_j)/d_j,
