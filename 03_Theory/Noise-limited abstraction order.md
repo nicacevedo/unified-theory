@@ -115,3 +115,7 @@ Verification: [check_noise_abstraction.py](../04_Experiments/check_noise_abstrac
 - the large-B order bound and the converse wording;
 - tree draw reuse;
 - g=min(g_A,g_B).
+
+## Status clarification (1 December 2026)
+
+The earlier open questions are partially resolved in [Quantitative interface continuation](Quantitative%20interface%20continuation.md): the product risk bound holds for fair binary classification with autonomous telegraph input, and merging DAGs are covered behind an independent noisy-access boundary when budgeting distinct root refresh events rather than final outputs. Arbitrary losses, direct root access, correlated draws and feedback remain outside those extensions. [Autonomous refresh and pulse access](Autonomous%20refresh%20and%20pulse%20access.md) prices coupling in work units under an autocorrelation envelope and positive minimum reader rate; the unrestricted case is open. [Access-constrained equivalence](Access-constrained%20computational%20equivalence.md) places the reader model in a shared physical realization framework.
