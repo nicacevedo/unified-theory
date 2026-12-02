@@ -74,3 +74,7 @@ Each cell is the optimized ladder score C (inner bound). The last column gives t
   2. Tightening the factor 4–41 finite-budget sandwich into a certified finite-power frontier (FM1(ii) analogue). §2 shows this is within reach.
   3. A global-affinity or energy-span constraint, which would directly test whether the ladder's growing cycle affinity is essential.
   4. A theorem-level comparison against Owen–Horowitz, Maes–Netočný, Dobrynin–Stroujkova and the finite-memory estimation literature.
+
+## Certification clarification (2 December 2026)
+
+Accepted review, with one methodological correction from the subsequent assessment: the analytical pointwise certificates in §6 are valid, but `outer_cert` samples only 400 values of x in [10^-6 b/s,b/s]. The maximum on this grid is not an upper bound on the continuous-domain supremum. Thus the reported factor 4–41 gap and separation ratios based on that sampled maximum are numerical estimates, not certified global bounds. The inner scores are candidate feasible ladder values from a restricted rate grid and numerical budget solve, not global ladder optima or interval-certified values. Rigorous numerical certification requires a continuous-domain enclosure (including the omitted interval near zero) and verified arithmetic. This does not change the analytical bounded-bias theorem or the independent adversarial tests. The review's physical and prior-art qualifications remain accepted.

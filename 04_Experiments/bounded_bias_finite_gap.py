@@ -1,5 +1,8 @@
 """Finite-budget gap: optimized bounded-bias ladder (feasible lower bound, irreducible) versus the note's
 all-f outer certificate (§6), and the prepared-mode ladder. Perfect observation, fair telegraph, r=theta=1.
+CAUTION: outer_cert samples x on a finite grid; its return value is a numerical estimate,
+not a certified upper bound over the continuous admissible interval. Rate search and
+floating-point budget solves also do not certify a global ladder optimum.
 """
 import numpy as np, math
 from scipy.optimize import brentq
@@ -45,7 +48,7 @@ def best_ladder(b, K, A, s, gam, prepared=False):
     return best
 
 def outer_cert(b, K, A, s, gam, perfect=True):
-    """sup over x of the minimum of the note's all-f upper certificates (irreducible class)."""
+    """Sampled estimate of the supremum; NOT a certified continuous-domain upper bound."""
     eA = math.exp(A); best = 0.0
     for x in np.geomspace(b / s * 1e-6, b / s, 400):
         H = (b - s * x) / x
@@ -76,7 +79,7 @@ if __name__ == '__main__':
     gam = 1.0
     for s, A in ((1.0, 1.0), (20.0, 1.0), (1.0, 3.0)):
         print(f'\n=== s=E_s/theta={s}, A={A}, total exit ceiling gamma={gam} ===')
-        print(f'{"b":>7} {"K":>4} {"ladder C":>11} {"m*":>4} {"prep C":>11} {"outer cert":>11} {"cert/ladder":>11}  {"b/L":>9}')
+        print(f'{"b":>7} {"K":>4} {"ladder C":>11} {"m*":>4} {"prep C":>11} {"grid upper":>11} {"est. ratio":>11}  {"b/L":>9}')
         for b in (1e-4, 1e-8, 1e-12):
             L = math.log(1 / b)
             for K in (2, 3, 5, 9, 17, 33):
