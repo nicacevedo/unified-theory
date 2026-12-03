@@ -1,0 +1,5 @@
+Tight H/P certificate: w_H >= 350507/400000 = 0.8762675 ; leaves 36 max depth 19
+Negative control: bound 0.8766275 refuted at box 11000011000011
+Static P witness: C1=C2=0.2500008 C12=0.2500374, work-only w < 0.8764 (value 0.8763727)
+Finite P witness: C1=C2=0.250133 C12=0.250485 alpha=19.998140 w<0.907 (value 0.906520); rates g=96.039, 31.587
+$PY -I 04_Experiments/review_hybrid_tight.py  0.33s user 0.03s system 98% cpu 0.367 total

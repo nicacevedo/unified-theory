@@ -1,0 +1,5 @@
+Kinetic witness: C1=C2, C12, activity, work upper: 0.26508634922878416 0.25052188544161863 18.48320337546145 0.8636822178166158
+Common readout P: C1=C2, C12, work upper, total activity: 0.2500094721596715 0.2500281599380236 3.5857068079906464 19.30636876369428
+Common readout J-orbit bound: 691 exact Bernstein boxes, depth 19 ; mixture lower 3.5897783933518004
+Explicit flags: C1=C2,C12, memory activity, flag activity, flag work lower: 0.26500650049604785 0.25055023384520597 18.48222914345181 4015.4034942202693 134.28374391615642
+$PY -I 04_Experiments/certify_interfaces.py  0.62s user 0.03s system 99% cpu 0.655 total

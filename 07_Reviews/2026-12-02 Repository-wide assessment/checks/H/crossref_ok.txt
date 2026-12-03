@@ -1,0 +1,75 @@
+10.1002/sapm1941201337 | 1941 | Mathematical Theory of the Differential Analyzer | Claude E. Shannon | Journal of Mathematics and Physics 20(1-4) 337-354
+10.1007/BF00276493 | 1972 | Dissipative dynamical systems part I: General theory | Jan C. Willems | Archive for Rational Mechanics and Analysis 45(5) 321-351
+10.1007/s00199-013-0771-1 | 2013 | The value of (bounded) memory in a changing world | Daniel Monte; Maher Said | Economic Theory 56(1) 59-82
+10.1016/j.laa.2007.03.008 | 2007 | A framework for the solution of the generalized realization problem | A.J. Mayo; A.C. Antoulas | Linear Algebra and its Applications 425(2-3) 634-662
+10.1038/nphys2276 | 2012 | The energy–speed–accuracy trade-off in sensory adaptation | Ganhui Lan; Pablo Sartori; Silke Neumann; Victor Sourjik; Yuhai Tu | Nature Physics 8(5) 422-428
+10.1038/s41467-020-14806-y | 2020 | Energy consumption and cooperation for optimal sensing | Vudtiwat Ngampruetikorn; David J. Schwab; Greg J. Stephens | Nature Communications 11(1) 975
+10.1038/s41467-023-36705-8 | 2023 | Size limits the sensitivity of kinetic schemes | Jeremy A. Owen; Jordan M. Horowitz | Nature Communications 14(1) 1280
+10.1038/s41467-023-40533-1 | 2023 | Toward a formal theory for computing machines made out of whatever physics offers | Herbert Jaeger; Beatriz Noheda; Wilfred G. van der Wiel | Nature Communications 14(1) 4911
+10.1038/s41598-017-10257-6 | 2017 | Reservoir Computing Beyond Memory-Nonlinearity Trade-off | Masanobu Inubushi; Kazuyuki Yoshimura | Scientific Reports 7(1) 10199
+10.1038/s42005-025-01982-w | 2025 | Dynamical activity universally bounds precision of response in Markovian nonequilibrium systems | Kangqiao Liu; Jie Gu | Communications Physics 8(1) 62
+10.1038/srep00514 | 2012 | Information Processing Capacity of Dynamical Systems | Joni Dambre; David Verstraeten; Benjamin Schrauwen; Serge Massar | Scientific Reports 2(1) 514
+10.1049/iet-cds.2013.0272 | 2014 | Methodology for designing and verifying switched‐capacitor sample and hold circuits used in data converters | Mahmood Mohammed; Sanad Kawar; Khaldoon Abugharbieh | IET Circuits, Devices &amp; Systems 8(4) 252-262
+10.1007/s10955-015-1332-8 | 2015 | Trade-Offs in Delayed Information Transmission in Biochemical Networks | F. Mancini; M. Marsili; A. M. Walczak | Journal of Statistical Physics 162(5) 1088-1129
+10.1016/j.ic.2013.10.001 | 2013 | Compositional probabilistic verification through multi-objective model checking | Marta Kwiatkowska; Gethin Norman; David Parker; Hongyang Qu | Information and Computation 232() 38-65
+10.1016/j.jet.2022.105556 | 2022 | Bounded memory in a changing world: Biases in behaviour and belief | Kalyan Chatterjee; Konstantin Guryev; Tai-Wei Hu | Journal of Economic Theory 206() 105556
+10.1063/5.0044741 | 2021 | The fundamental thermodynamic bounds on finite models | Andrew J. P. Garner | Chaos: An Interdisciplinary Journal of Nonlinear Science 31(6) 063131
+10.1070/RM1963v018n04ABEH001139 | 1963 | FINITE AUTOMATA AND MODELS OF SIMPLE FORMS OF BEHAVIOUR | M L Tsetlin | Russian Mathematical Surveys 18(4) 1-27
+10.1073/pnas.0804451105 | 2008 | Memory traces in dynamical systems | Surya Ganguli; Dongsung Huh; Haim Sompolinsky | Proceedings of the National Academy of Sciences 105(48) 18970-18975
+10.1073/pnas.1119911109 | 2012 | Speed, dissipation, and error in kinetic proofreading | Arvind Murugan; David A. Huse; Stanislas Leibler | Proceedings of the National Academy of Sciences 109(30) 12034-12039
+10.1073/pnas.1411524111 | 2014 | Optimal resource allocation in cellular sensing systems | Christopher C. Govern; Pieter Rein ten Wolde | Proceedings of the National Academy of Sciences 111(49) 17486-17491
+10.1073/pnas.2303078120 | 2023 | Trade-offs between cost and information in cellular prediction | Age J. Tjalma; Vahe Galstyan; Jeroen Goedhart; Lotte Slim; Nils B. Becker; Pieter Rein ten Wolde | Proceedings of the National Academy of Sciences 120(41) e2303078120
+10.1073/pnas.2321112121 | 2024 | Is stochastic thermodynamics the key to understanding the energy costs of computation? | David H. Wolpert; Jan Korbel; Christopher W. Lynn; Farita Tasnim; Joshua A. Grochow; Gülce Kardeş | Proceedings of the National Academy of Sciences 121(45) e2321112121
+10.1073/pnas.71.10.4135 | 1974 | Kinetic Proofreading: A New Mechanism for Reducing Errors in Biosynthetic Processes Requiring High Specificity | J. J. Hopfield | Proceedings of the National Academy of Sciences 71(10) 4135-4139
+10.1080/0001873031000093582 | 2003 | Glassy dynamics of kinetically constrained models | F. Ritort; P. Sollich | Advances in Physics 52(4) 219-342
+10.1080/00207727008920220 | 1970 | Every good regulator of a system must be a model of that system † | ROGER C. CONANT; W. ROSS ASHBY | International Journal of Systems Science 1(2) 89-97
+10.1088/1367-2630/ab82b8 | 2020 | Thermodynamics of computing with circuits | David H Wolpert; Artemy Kolchinsky | New Journal of Physics 22(6) 063047
+10.1088/1367-2630/abcc1e | 2020 | Irreversibility, heat and information flows induced by non-reciprocal interactions | Sarah A M Loos; Sabine H L Klapp | New Journal of Physics 22(12) 123051
+10.1088/1742-5468/2015/01/P01014 | 2015 | Thermodynamic limits to information harvesting by sensory systems | Stefano Bo; Marco Del Giudice; Antonio Celani | Journal of Statistical Mechanics: Theory and Experiment 2015(1) P01014
+10.1088/1751-8121/ac4ac0 | 2022 | Minimum entropy production, detailed balance and Wasserstein distance for continuous-time Markov processes | Andreas Dechant | Journal of Physics A: Mathematical and Theoretical 55(9) 094001
+10.1088/2632-072X/ad6051 | 2024 | Physical computing: a category theoretic perspective on physical computation and system compositionality | Nima Dehghani; Gianluca Caterina | Journal of Physics: Complexity 5(3) 035005
+10.1098/rspa.2014.0182 | 2014 | When does a physical system compute? | Dominic Horsman; Susan Stepney; Rob C. Wagner; Viv Kendon | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences 470(2169) 20140182
+10.1103/7nds-tjr8 | 2026 | Information Thermodynamics of Agents: The Work Capacity of Channels with Memory | Lukas J. Fiderer; Paul C. Barth; Isaac D. Smith; Hans J. Briegel | Physical Review X 16(4) 041004
+10.1103/PhysRevE.109.064128 | 2024 | Thermodynamic cost for precision of general counting observables | Patrick Pietzonka; Francesco Coghi | Physical Review E 109(6) 064128
+10.1103/PhysRevE.110.034101 | 2024 | Entropy production in communication channels | Farita Tasnim; Nahuel Freitas; David H. Wolpert | Physical Review E 110(3) 034101
+10.1103/PhysRevE.93.022116 | 2016 | Sensory capacity: An information theoretical measure of the performance of a sensor | David Hartich; Andre C. Barato; Udo Seifert | Physical Review E 93(2) 022116
+10.1103/PhysRevE.95.062409 | 2017 | Coherence of biochemical oscillations is bounded by driving force and network topology | Andre C. Barato; Udo Seifert | Physical Review E 95(6) 062409
+10.1103/PhysRevE.95.062410 | 2017 | Universal lower bound on the free-energy cost of molecular measurements | Suman G. Das; Madan Rao; Garud Iyengar | Physical Review E 95(6) 062410
+10.1103/PhysRevE.97.042103 | 2018 | Role of sufficient statistics in stochastic thermodynamics and its implication to sensory adaptation | Takumi Matsumoto; Takahiro Sagawa | Physical Review E 97(4) 042103
+10.1103/PhysRevLett.102.250602 | 2009 | Minimal Energy Cost for Thermodynamic Information Processing: Measurement and Information Erasure | Takahiro Sagawa; Masahito Ueda | Physical Review Letters 102(25) 250602
+10.1103/PhysRevLett.104.198903 | 2010 | Comment on “Minimal Energy Cost for Thermodynamic Information Processing: Measurement and Information Erasure” | Raoul Dillenschneider; Eric Lutz | Physical Review Letters 104(19) 198903
+10.1103/PhysRevLett.104.198904 | 2010 | Sagawa and Ueda Reply: | Takahiro Sagawa; Masahito Ueda | Physical Review Letters 104(19) 198904
+10.1103/PhysRevLett.106.189901 | 2011 | Erratum: Minimal Energy Cost for Thermodynamic Information Processing: Measurement and Information Erasure [Ph | Takahiro Sagawa; Masahito Ueda | Physical Review Letters 106(18) 189901
+10.1103/PhysRevLett.109.120604 | 2012 | Thermodynamics of Prediction | Susanne Still; David A. Sivak; Anthony J. Bell; Gavin E. Crooks | Physical Review Letters 109(12) 120604
+10.1103/PhysRevLett.113.148103 | 2014 | Thermodynamics of Statistical Inference by Cells | Alex H. Lang; Charles K. Fisher; Thierry Mora; Pankaj Mehta | Physical Review Letters 113(14) 148103
+10.1103/PhysRevLett.115.258103 | 2015 | Optimal Prediction by Cellular Signaling Networks | Nils B. Becker; Andrew Mugler; Pieter Rein ten Wolde | Physical Review Letters 115(25) 258103
+10.1103/PhysRevLett.131.077101 | 2023 | Thermodynamic Bound on the Asymmetry of Cross-Correlations | Naruo Ohga; Sosuke Ito; Artemy Kolchinsky | Physical Review Letters 131(7) 077101
+10.1103/PhysRevLett.98.080602 | 2007 | Dissipation: The Phase-Space Perspective | R. Kawai; J. M. R. Parrondo; C. Van den Broeck | Physical Review Letters 98(8) 080602
+10.1103/PhysRevResearch.6.013273 | 2024 | Dissipation, quantum coherence, and asymmetry of finite-time cross-correlations | Tan Van Vu; Van Tuan Vo; Keiji Saito | Physical Review Research 6(1) 013273
+10.1103/PhysRevX.10.011066 | 2020 | Universal Thermodynamic Bounds on Nonequilibrium Response with Biochemical Applications | Jeremy A. Owen; Todd R. Gingrich; Jordan M. Horowitz | Physical Review X 10(1) 011066
+10.1103/PhysRevX.10.031005 | 2020 | Stochastic and Quantum Thermodynamics of Driven RLC Networks | Nahuel Freitas; Jean-Charles Delvenne; Massimiliano Esposito | Physical Review X 10(3) 031005
+10.1103/PhysRevX.4.031015 | 2014 | Thermodynamics with Continuous Information Flow | Jordan M. Horowitz; Massimiliano Esposito | Physical Review X 4(3) 031015
+10.1103/PhysRevX.6.021022 | 2016 | Mimicking Nonequilibrium Steady States with Time-Periodic Driving | O. Raz; Y. Subaşı; C. Jarzynski | Physical Review X 6(2) 021022
+10.1103/PhysRevX.6.041053 | 2016 | Cost and Precision of Brownian Clocks | Andre C. Barato; Udo Seifert | Physical Review X 6(4) 041053
+10.1103/PhysRevX.6.041064 | 2016 | Nonequilibrium Thermodynamics of Chemical Reaction Networks: Wisdom from Stochastic Thermodynamics | Riccardo Rao; Massimiliano Esposito | Physical Review X 6(4) 041064
+10.1103/PhysRevX.7.021003 | 2017 | Quantum and Information Thermodynamics: A Unifying Framework Based on Repeated Interactions | Philipp Strasberg; Gernot Schaller; Tobias Brandes; Massimiliano Esposito | Physical Review X 7(2) 021003
+10.1103/PhysRevX.7.021004 | 2017 | Thermodynamics of Computational Copying in Biochemical Systems | Thomas E. Ouldridge; Christopher C. Govern; Pieter Rein ten Wolde | Physical Review X 7(2) 021004
+10.1103/PhysRevX.8.031036 | 2018 | Thermodynamics of Modularity: Structural Costs Beyond the Landauer Bound | Alexander B. Boyd; Dibyendu Mandal; James P. Crutchfield | Physical Review X 8(3) 031036
+10.1103/qvc2-32xr | 2025 | Minimal thermodynamic cost of communication | Abhishek Yadav; David Wolpert | Physical Review Research 7(4) 043324
+10.1103/RevModPhys.48.571 | 1976 | Network theory of microscopic and macroscopic behavior of master equation systems | J. Schnakenberg | Reviews of Modern Physics 48(4) 571-585
+10.1109/TAC.2004.827753 | ERROR HTTP Error 404: Not Found
+10.1109/TAC.2014.2364971 | 2015 | Optimal Kullback–Leibler Aggregation via Information Bottleneck | Bernhard C. Geiger; Tatjana Petrov; Gernot Kubin; Heinz Koeppl | IEEE Transactions on Automatic Control 60(4) 1010-1022
+10.1109/TIT.1986.1057250 | 1986 | Estimating a probability using finite memory | F. Leighton; R. Rivest | IEEE Transactions on Information Theory 32(6) 733-742
+10.1214/aoms/1177696958 | 1970 | Learning with Finite Memory | Martin E. Hellman; Thomas M. Cover | The Annals of Mathematical Statistics 41(3) 765-782
+10.1214/aoms/1177729032 | 1953 | Equivalent Comparisons of Experiments | David Blackwell | The Annals of Mathematical Statistics 24(2) 265-272
+10.1371/journal.pcbi.1003974 | 2014 | Thermodynamic Costs of Information Processing in Sensory Adaptation | Pablo Sartori; Léo Granger; Chiu Fan Lee; Jordan M. Horowitz | PLoS Computational Biology 10(12) e1003974
+10.1515/nanoph-2022-0415 | 2022 | Deriving task specific performance from the information processing capacity of a reservoir computer | Tobias Hülser; Felix Köster; Kathy Lüdge; Lina Jaurigue | Nanophotonics 12(5) 937-947
+10.2307/3215235 | 1994 | Exact and ordinary lumpability in finite Markov chains | Peter Buchholz | Journal of Applied Probability 31(1) 59-75
+10.3390/e21121212 | 2019 | Dissipation in Non-Steady State Regulatory Circuits | Paulina Szymańska-Rożek; Dario Villamaina; Jacek Miȩkisz; Aleksandra M. Walczak | Entropy 21(12) 1212
+10.3982/ECTA12188 | 2014 | Bounded Memory and Biases in Information Processing | Andrea Wilson | Econometrica 82(6) 2257-2294
+10.4230/LIPIcs.CCC.2017.14 | ERROR HTTP Error 404: Not Found
+10.7554/eLife.62574 | 2021 | Theory for the optimal detection of time-varying signals in cellular sensing systems | Giulia Malaguti; Pieter Rein ten Wolde | eLife 10() e62574
+10.1016/0020-0255(73)90030-3 | 1973 | An automaton in the nonstationary random environment | H Tsuji | Information Sciences 6() 123-142
+10.1016/S0006-3495(77)85544-6 | 1977 | Physics of chemoreception | H.C. Berg; E.M. Purcell | Biophysical Journal 20(2) 193-219
+10.1016/S0377-0427(00)00341-1 | 2000 | Minimal state-space realization in linear system theory: an overview | B.De Schutter | Journal of Computational and Applied Mathematics 121(1-2) 331-354
+10.2168/LMCS-10(4:11)2014 | 2014 | Cost Preserving Bisimulations for Probabilistic Automata | Andrea Turrini; Holger Hermanns | Logical Methods in Computer Science Volume 10, Issue 4() 1050

@@ -196,4 +196,4 @@ The repository also has methodological strengths: exact rational, Bernstein and 
    - Decide on draft PR #1 (research branch) and on conversation-a. Main has not received results since 30 November.
    - Conversation-a needs the §4 items 1–2 fixes, links into the register, citations, and removal of the "Conversation A" framing before merging.
 
-Reviewer reports and check scripts were written to the session scratchpad and are not part of the repository. This note records their conclusions.
+The nine reviewer reports, the reviewers' check scripts, the chat summary and per-branch action lists are in [`07_Reviews/2026-12-02 Repository-wide assessment/`](../07_Reviews/2026-12-02%20Repository-wide%20assessment/README.md) (added 3 December 2026). Correction to the branch attribution in §2: RO1/RO2 are on main (commit 1b404cc); the sharp-pulse, FM1, bounded-bias and global-cycle results are on the research branch only.

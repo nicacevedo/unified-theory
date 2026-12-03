@@ -1,0 +1,6 @@
+Static domination: 18 Bernstein coefficient polynomials, 48000 nonzero monomials, all nonnegative.
+Static support: all 8 dyadic boxes certified, max depth 5; ['000', '001', '01', '10', '11000', '11001', '1101', '111']
+Hybrid mixture: C1=C2= 0.25218507859476563 C12= 0.2525411414354326 alpha= 18.658856858672937 w<0.922 (exact).
+Chemical source: exact flux r/2, activity 20r. Shared refresh: exact stationarity and activity verified.
+Readout resolvent: exact match probability integral 135640625649/183944333276
+$PY -I 04_Experiments/certify_hybrid.py  0.46s user 0.03s system 99% cpu 0.492 total
