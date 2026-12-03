@@ -9,6 +9,7 @@ A theory-first research project. The current aim and scope are in [the research 
 - `04_Experiments/`: small reproducible computational checks of the models.
 - `05_Research_Journal/`: syntheses, decisions and next steps.
 - `06_Manuscripts/`: future manuscripts.
+- `07_Reviews/`: external review reports, their check scripts and per-branch actions.
 
 The project remains theory-led. Computational checks test consequences of stated models; they do not validate physical implementations. Reference management software is optional. Sources and specific sections are recorded in the notes.
 
@@ -33,3 +34,5 @@ The [Track I frontier audit](03_Theory/Track%20I%20frontier%20audit.md) reconstr
 **Literature-led continuation:** [Parallel physical interfaces](03_Theory/Parallel%20physical%20interfaces.md) S23–S25 gives exact physical fan-out/DAG evaluation and limits of finite-order equivalence; [joint design](03_Theory/Joint%20posterior-dynamical%20design.md) §4 gives S22′ simplified and S26 budget-optimal rate. Run `python 04_Experiments/check_parallel_interfaces.py`. [Research map](05_Research_Journal/Literature-led%20research%20map.md) records prior art, scope and next directions. New results await independent review.
 
 **Historical foundations:** [Historical prior-art audit](05_Research_Journal/Historical%20foundations%20and%20prior-art%20audit.md), [constructive resource-preserving reduction](03_Theory/Constructive%20resource-preserving%20reduction.md), and [classical realization and physical loading](03_Theory/Classical%20realization%20and%20physical%20loading.md). The latter connects retroactivity to matched thermal reader costs and classical Loewner realization to normalized physical probe state complexity. Run node 04_Experiments/check_historical_bridges.js. These scoped author results are not independently refereed or novelty-cleared.
+
+**External review (2 Dec 2026):** [Repository-wide assessment](07_Reviews/2026-12-02%20Repository-wide%20assessment/README.md) of main and both open branches by AI reviewers (not a human referee): verdicts, defects with file and line references and per-branch actions. Summary in the [research journal](05_Research_Journal/Repository-wide%20critical%20assessment%202026-12-02.md).
