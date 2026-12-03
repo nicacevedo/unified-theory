@@ -1,0 +1,75 @@
+10.1002/sapm1941201337 | 1941 | Mathematical Theory of the Differential Analyzer | Claude E. Shannon | Journal of Mathematics and Physics 20(1-4) 337-354
+10.1007/BF00276493 | 1972 | Dissipative dynamical systems part I: General theory | Jan C. Willems | Archive for Rational Mechanics and Analysis 45(5) 321-351
+10.1007/s00199-013-0771-1 | 2013 | The value of (bounded) memory in a changing world | Daniel Monte; Maher Said | Economic Theory 56(1) 59-82
+10.1007/s10955-015-1332-8 | ERROR HTTP Error 429: Too Many Requests
+10.1016/j.ic.2013.10.001 | ERROR HTTP Error 429: Too Many Requests
+10.1016/j.jet.2022.105556 | ERROR HTTP Error 429: Too Many Requests
+10.1016/j.laa.2007.03.008 | 2007 | A framework for the solution of the generalized realization problem | A.J. Mayo; A.C. Antoulas | Linear Algebra and its Applications 425(2-3) 634-662
+10.1038/nphys2276 | 2012 | The energy–speed–accuracy trade-off in sensory adaptation | Ganhui Lan; Pablo Sartori; Silke Neumann; Victor Sourjik; Yuhai Tu | Nature Physics 8(5) 422-428
+10.1038/s41467-020-14806-y | 2020 | Energy consumption and cooperation for optimal sensing | Vudtiwat Ngampruetikorn; David J. Schwab; Greg J. Stephens | Nature Communications 11(1) 975
+10.1038/s41467-023-36705-8 | 2023 | Size limits the sensitivity of kinetic schemes | Jeremy A. Owen; Jordan M. Horowitz | Nature Communications 14(1) 1280
+10.1038/s41467-023-40533-1 | 2023 | Toward a formal theory for computing machines made out of whatever physics offers | Herbert Jaeger; Beatriz Noheda; Wilfred G. van der Wiel | Nature Communications 14(1) 4911
+10.1038/s41598-017-10257-6 | 2017 | Reservoir Computing Beyond Memory-Nonlinearity Trade-off | Masanobu Inubushi; Kazuyuki Yoshimura | Scientific Reports 7(1) 10199
+10.1038/s42005-025-01982-w | 2025 | Dynamical activity universally bounds precision of response in Markovian nonequilibrium systems | Kangqiao Liu; Jie Gu | Communications Physics 8(1) 62
+10.1038/srep00514 | 2012 | Information Processing Capacity of Dynamical Systems | Joni Dambre; David Verstraeten; Benjamin Schrauwen; Serge Massar | Scientific Reports 2(1) 514
+10.1049/iet-cds.2013.0272 | 2014 | Methodology for designing and verifying switched‐capacitor sample and hold circuits used in data converters | Mahmood Mohammed; Sanad Kawar; Khaldoon Abugharbieh | IET Circuits, Devices &amp; Systems 8(4) 252-262
+10.1063/5.0044741 | ERROR HTTP Error 429: Too Many Requests
+10.1070/RM1963v018n04ABEH001139 | ERROR HTTP Error 429: Too Many Requests
+10.1073/pnas.0804451105 | ERROR HTTP Error 429: Too Many Requests
+10.1073/pnas.1119911109 | ERROR HTTP Error 429: Too Many Requests
+10.1073/pnas.1411524111 | ERROR HTTP Error 429: Too Many Requests
+10.1073/pnas.2303078120 | ERROR HTTP Error 429: Too Many Requests
+10.1073/pnas.2321112121 | ERROR HTTP Error 429: Too Many Requests
+10.1073/pnas.71.10.4135 | ERROR HTTP Error 429: Too Many Requests
+10.1080/0001873031000093582 | ERROR HTTP Error 429: Too Many Requests
+10.1080/00207727008920220 | ERROR HTTP Error 429: Too Many Requests
+10.1088/1367-2630/ab82b8 | ERROR HTTP Error 429: Too Many Requests
+10.1088/1367-2630/abcc1e | ERROR HTTP Error 429: Too Many Requests
+10.1088/1742-5468/2015/01/P01014 | ERROR HTTP Error 429: Too Many Requests
+10.1088/1751-8121/ac4ac0 | ERROR HTTP Error 429: Too Many Requests
+10.1088/2632-072X/ad6051 | ERROR HTTP Error 429: Too Many Requests
+10.1098/rspa.2014.0182 | ERROR HTTP Error 429: Too Many Requests
+10.1103/7nds-tjr8 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevE.109.064128 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevE.110.034101 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevE.93.022116 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevE.95.062409 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevE.95.062410 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevE.97.042103 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevLett.102.250602 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevLett.104.198903 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevLett.104.198904 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevLett.106.189901 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevLett.109.120604 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevLett.113.148103 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevLett.115.258103 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevLett.131.077101 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevLett.98.080602 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevResearch.6.013273 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevX.10.011066 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevX.10.031005 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevX.4.031015 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevX.6.021022 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevX.6.041053 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevX.6.041064 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevX.7.021003 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevX.7.021004 | ERROR HTTP Error 429: Too Many Requests
+10.1103/PhysRevX.8.031036 | ERROR HTTP Error 429: Too Many Requests
+10.1103/qvc2-32xr | ERROR HTTP Error 429: Too Many Requests
+10.1103/RevModPhys.48.571 | ERROR HTTP Error 429: Too Many Requests
+10.1109/TAC.2004.827753 | ERROR HTTP Error 429: Too Many Requests
+10.1109/TAC.2014.2364971 | ERROR HTTP Error 429: Too Many Requests
+10.1109/TIT.1986.1057250 | ERROR HTTP Error 429: Too Many Requests
+10.1214/aoms/1177696958 | ERROR HTTP Error 429: Too Many Requests
+10.1214/aoms/1177729032 | ERROR HTTP Error 429: Too Many Requests
+10.1371/journal.pcbi.1003974 | ERROR HTTP Error 429: Too Many Requests
+10.1515/nanoph-2022-0415 | ERROR HTTP Error 429: Too Many Requests
+10.2307/3215235 | ERROR HTTP Error 429: Too Many Requests
+10.3390/e21121212 | ERROR HTTP Error 429: Too Many Requests
+10.3982/ECTA12188 | ERROR HTTP Error 429: Too Many Requests
+10.4230/LIPIcs.CCC.2017.14 | ERROR HTTP Error 429: Too Many Requests
+10.7554/eLife.62574 | ERROR HTTP Error 429: Too Many Requests
+10.1016/0020-0255(73)90030-3 | ERROR HTTP Error 429: Too Many Requests
+10.1016/S0006-3495(77)85544-6 | ERROR HTTP Error 429: Too Many Requests
+10.1016/S0377-0427(00)00341-1 | ERROR HTTP Error 429: Too Many Requests
+10.2168/LMCS-10(4:11)2014 | ERROR HTTP Error 429: Too Many Requests

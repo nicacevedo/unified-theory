@@ -1,0 +1,7 @@
+Initial-state result agrees with independent h=0 quadrature within 5e-5.
+h=1, gamma=r=1; midpoint-voltage quadrature, upwind approximation
+cells=100: eta=0.50: RC Bayes≈0.073678951, sign≈0.049708672; eta=0.95: RC Bayes≈0.294341572, sign≈0.228730827; 
+cells=200: eta=0.50: RC Bayes≈0.073813228, sign≈0.049792239; eta=0.95: RC Bayes≈0.295056239, sign≈0.229202954; 
+cells=400: eta=0.50: RC Bayes≈0.073857024, sign≈0.049817686; eta=0.95: RC Bayes≈0.295354687, sign≈0.229389753; 
+cells=800: eta=0.50: RC Bayes≈0.073870648, sign≈0.049824620; eta=0.95: RC Bayes≈0.295483067, sign≈0.229465740; 
+Refinement is a diagnostic, not a certified numerical error bound.
