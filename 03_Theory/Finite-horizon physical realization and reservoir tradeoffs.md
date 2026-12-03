@@ -1,6 +1,8 @@
 # Finite-horizon physical realization: free energy, driving and state complexity
 
-Conversation A, baseline 685f768. Author derivations and deterministic numerical checks; neither independent referee nor novelty clearance. Time measured in a fixed reference unit; theta=k_B T. This note extends the previous exact stationary realizability result to prepared, finite-duration operation. It does NOT establish approximate stationary passive realizability with continually switching input.
+Baseline 685f768. Author derivations and deterministic numerical checks; neither independent referee nor novelty clearance. Time measured in a fixed reference unit; theta=k_B T. This note extends the previous exact stationary realizability result to prepared, finite-duration operation. It does NOT establish approximate stationary passive realizability with continually switching input.
+
+**Review status (3 December 2026):** see [Report G](../07_Reviews/2026-12-02%20Repository-wide%20assessment/reports/G%20-%20Branch%20conversation-a.md), a read-only second-session AI review of the prior snapshot, not human peer review. Scientific originality is unconfirmed. B2 was re-derived; B4 martingale constants were not audited. The review identifies Esposito–Van den Broeck 2011, Kawai–Parrondo–Van den Broeck 2007, Roldán–Parrondo 2010 and information-reservoir literature as closer antecedents (full theorem comparison pending).
 
 ## B1. Exact question and sharp leading-order total resource cost
 

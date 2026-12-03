@@ -1,9 +1,10 @@
-# Conversation A — Foundations: exact stationary reduction and contextual substitution
+# Exact stationary reduction and contextual substitution
 
-2 December 2026. Baseline main: 6c4780dc476808483fae6284a7a16b1e62832378. Author derivations; no independent referee or novelty clearance. This note is on a separate Conversation A branch to avoid interfering with manuscript work.
+2 December 2026. Baseline main: 6c4780dc476808483fae6284a7a16b1e62832378. Author derivations; no human referee or novelty clearance.
 
-## Role and shared question
-Conversation A investigates the general principles of physical computational suitability: representation, realization, equivalence, composition, resource constraints, task-dependent architecture and substrate independence. Conversation B develops, verifies and communicates concrete contributions. Both use the same evidence record. The immediate question is when a physical mechanism can be replaced by a simpler one while preserving task behavior and resource guarantees in a declared class of contexts. A universal theory is a hypothesis, not an established outcome.
+The problem is when a physical mechanism can be replaced by a simpler one while preserving task behavior and resource guarantees in a declared class of contexts. A unified theory remains a long-term research goal.
+
+**Review status (3 December 2026):** see [Report G](../07_Reviews/2026-12-02%20Repository-wide%20assessment/reports/G%20-%20Branch%20conversation-a.md), a read-only second-session AI review of the prior snapshot, not human peer review. Scientific originality is unconfirmed. The exact KL identity, filtering identity and weak-lumpability witness were re-derived by the reviewer.
 
 ## 1. Correction to Constructive resource-preserving reduction, section 3
 

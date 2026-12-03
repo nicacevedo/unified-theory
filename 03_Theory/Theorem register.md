@@ -198,7 +198,7 @@ The fdcc216 second-agent review verified S11–S22 as scoped, not external peer 
 
 | Result | Evidence and scope |
 | --- | --- |
-| Constructive stationary flux reduction (0237898) | [Reduction note](Constructive%20resource-preserving%20reduction.md): no greater ideal upstream mean work/activity and projected path/context error bound; standard aggregation/KL ingredients, author proof and finite checks |
+| Constructive stationary flux reduction (0237898) | [Reduction note](Constructive%20resource-preserving%20reduction.md): no greater ideal upstream mean work/activity and projected path/context error bound; standard aggregation/KL ingredients, author proof and finite checks; corrected 3 Dec 2026: exact forward path-KL minimizer, [proof](Stationary%20contextual%20substitution.md) §1; second-session AI hand check |
 | Loaded vs insulated thermal readers (a1016b1) | [Classical realization and physical loading](Classical%20realization%20and%20physical%20loading.md) A: matched posterior and fixed attempt rates, loaded activity strictly smaller, opposite work rankings certified; not unrestricted optima |
 | Scalar readout resource state complexity (a1016b1) | Same B: worst-case Theta(1/epsilon) states for normalized symmetric thermal probe work over all rates, reversible fair-bit targets, prepared upper class, general stationary Markov lower competitors; not fixed bandwidth or task-accuracy necessity |
 
@@ -218,3 +218,17 @@ Model, the 1/2/≥3 hierarchy under a cap, and the S8/S9 constructions are prior
 | RO3 | Cap-free work converse P_m/θ ≥ (rLC/η − 7f)/4 (cap-free counterpart of preprint S7.15). | §3 | Proved, audited (corollary of RO2) | as RO2 |
 | RO4 | Readout-interface hierarchy: joint (Z,M) readout gives n=1: Θ(P²) exactly; n=2: Θ(P/ln) via a two-state lag memory (leading-order formula, exact checks to f=10⁻⁹) + RO2. The "third state" threshold holds only for memory-only readout. | §5 | Leading order + exact checks; upper half proved | `check_rare_observation_interfaces.py` |
 | RO5 | Independent exact reproduction of preprint S9 coefficients (K₃ = 4.095×10⁻⁴, P_m coefficient 3/4). | §5 | Numerical (exact stationary) | same script |
+
+## Physical realization and substitution drafts (review status, 3 December 2026)
+
+These are existing results, not new numbered claims. Read [Report G](../07_Reviews/2026-12-02%20Repository-wide%20assessment/reports/G%20-%20Branch%20conversation-a.md) and the [review response](../05_Research_Journal/Foundations%20review%20response%202026-12-03.md). The reports are AI reviews, not independent human refereeing.
+
+| Existing note | Scope and evidence |
+| --- | --- |
+| [Stationary contextual substitution](Stationary%20contextual%20substitution.md) | Exact forward path-KL projection, filtering identity, weak-lumpability witness; reviewer re-derived. |
+| [Minimum resources for exact informative Markov interfaces](Minimum%20resources%20for%20exact%20informative%20Markov%20interfaces.md) | A1–A3 and A6: hand checks or proof outline; A4 and other unchecked sections remain author drafts. |
+| [Finite-horizon physical realization](Finite-horizon%20physical%20realization%20and%20reservoir%20tradeoffs.md) | B1–B2 balance re-derived; B4 concentration constants not independently checked; B5 construction plausible, not human-refereed. |
+| [Stationary rechargeable reservoirs](Stationary%20passive%20approximation%20and%20rechargeable%20reservoirs.md) | C1–C4 numerical checks passed; C3 constants not separately audited. C5 converse and C7 inequality checked; C5 compactness proof pending audit. |
+| [Stationary power–coupling frontier](Stationary%20power%20coupling%20frontier%20and%20finite%20speed%20price.md) | D2–D3 random checks and scalar optimization reproduced; D3–D5 relaxed values reproduced to 40 digits. D4 boundary proof not audited in detail; original D8 schedule outside proof regime, corrected experiments in review response. D6 outline re-derived, bound weak; D7 not fully checked. Fixed-K optimum and feasibility threshold open. |
+
+All resource claims are within the explicitly idealized model, with unpriced kinetic gating, input maintenance, preparation/fabrication and graph degree. No universal theory or established novelty.

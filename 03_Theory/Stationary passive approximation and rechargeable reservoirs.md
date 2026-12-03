@@ -1,6 +1,8 @@
 # Stationary passive approximation with a rechargeable reservoir
 
-Conversation A, baseline 4d9bf7d. Author proof, not independently refereed or novelty-cleared. Extends the preceding finite-horizon reservoir and exact Markov-interface notes. Time expressed in a fixed reference unit, theta=k_B T. Companion check_stationary_recharge.py was executed locally (NumPy/SciPy); numerical results are not interval certificates.
+Baseline 4d9bf7d. Author proof, not independently refereed or novelty-cleared. Extends the preceding finite-horizon reservoir and exact Markov-interface notes. Time expressed in a fixed reference unit, theta=k_B T. Companion check_stationary_recharge.py was executed locally (NumPy/SciPy); numerical results are not interval certificates.
+
+**Review status (3 December 2026):** see [Report G](../07_Reviews/2026-12-02%20Repository-wide%20assessment/reports/G%20-%20Branch%20conversation-a.md), a read-only second-session AI review of the prior snapshot, not human peer review. Scientific originality is unconfirmed. The reviewer did not separately check C3 constants or the C5 compactness proof. Post-cutoff citation leads require direct source verification; do not rely on the Hexagon index as primary literature.
 
 ## C1. The stationary density theorem (main result)
 

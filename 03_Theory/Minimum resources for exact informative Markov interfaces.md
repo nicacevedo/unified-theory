@@ -1,6 +1,8 @@
 # Minimum resources for exact informative Markov interfaces
 
-2 December 2026. Conversation A, baseline 84712082cbf639ca157bad5b362d4c28fed46bf8. Author derivations, not independently refereed or novelty-cleared. Companion check_contextual_realization.py (Python 3, NumPy, SciPy). This extends Constructive resource-preserving reduction and Stationary contextual substitution; it is not a general substrate-ranking theorem.
+2 December 2026. Baseline 84712082cbf639ca157bad5b362d4c28fed46bf8. Author derivations, not independently refereed or novelty-cleared. Companion check_contextual_realization.py (Python 3, NumPy, SciPy). This extends Constructive resource-preserving reduction and Stationary contextual substitution; it is not a general substrate-ranking theorem.
+
+**Review status (3 December 2026):** see [Report G](../07_Reviews/2026-12-02%20Repository-wide%20assessment/reports/G%20-%20Branch%20conversation-a.md), a read-only second-session AI review of the prior snapshot, not human peer review. Scientific originality is unconfirmed. A2 overlaps the [forest lemma (P1)](Passive%20versus%20driven%20separation.md) §2; A4 was not separately checked. A6 was re-derived.
 
 ## A1. Exact resource minimum for a specified Markov interface
 
