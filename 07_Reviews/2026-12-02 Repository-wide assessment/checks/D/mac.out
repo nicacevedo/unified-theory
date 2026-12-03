@@ -1,0 +1,39 @@
+{
+  "rational_history_witness": {
+    "proven_decimal_interval": [
+      "0.0000090675238118855",
+      "0.0000090675238118857"
+    ],
+    "activity": "66/31",
+    "work": "(5/93) ln 2"
+  },
+  "integrated": {
+    "capacities": [
+      0.25,
+      0.25,
+      0.25
+    ],
+    "work": 0.8297241665043807,
+    "activity": 20,
+    "portfolio_lower": 0.85,
+    "work_upper_rational": 0.8375156347717323,
+    "gap": 0.020275833495619233
+  },
+  "orbitChecks": 200,
+  "maxScaledResidual": 9.125786373122901e-16,
+  "rationalChecks": "passed"
+}
+{
+  "cases": 41,
+  "maxResidual": 8.87326128995958e-16,
+  "candidate": {
+    "C": [
+      0.2546078215382895,
+      0.2546078215382895,
+      0.2526705902518709
+    ],
+    "w": 1.0767001118987687,
+    "A": 18.598975696594426
+  }
+}
+node 04_Experiments/multitask_architecture_check.js  0.10s user 0.03s system 83% cpu 0.161 total
