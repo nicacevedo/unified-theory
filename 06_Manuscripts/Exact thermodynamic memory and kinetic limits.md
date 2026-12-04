@@ -1,0 +1,105 @@
+# Exact thermodynamic memory and kinetic limits for rare-pulse prediction
+
+Technical manuscript draft — 3 December 2026. No submission or priority clearance. Consolidates existing results from research/interface-continuation-20261130 at 4297651e97fd1d16d901fa054b6b9196c32ddfa5. [Sharp coefficient](../03_Theory/Sharp%20pulse%20asymptotics.md), [general task region](../03_Theory/Access-constrained%20computational%20equivalence.md), [finite-order and kinetic proofs](../03_Theory/Exact%20memory%20order%20and%20kinetic%20frontiers.md). No new numbered claims.
+
+## Abstract
+
+A physical memory that receives rare samples of an autonomous changing source must spend resources both on obtaining observations and retaining them. For a finite continuous-time Markov source, independently timed Poisson observations and a source-independent background memory, we characterize the leading small-power performance region under resolved reciprocal-channel thermodynamic accounting. For convex locally flat posterior benefits the exact coefficient is determined by the ideal age-dependent response integral and a logarithmic recording cost. With a fixed memory order, a scalar real source eigenmode admits an exact posterior-partition variational formula, valid over all memory topologies. For squared posterior benefit the relative coefficient is 1−1/K for K memory states. An independent kinetic exit ceiling Γ gives relative coefficient 2Γ/(2Γ+r), where r is the source-mode decay rate. These are distinct limits, not predictions of finite-budget performance. The proof uses stationary entropy contraction, a posterior-cut bound and matching reciprocal constructions. An ideal charged repeated-interaction implementation supplies a second accounting interpretation. We distinguish these results from held-sensor dynamics, classical finite-memory inference and unpriced age-of-information estimation.
+
+## 1. Scope and notation
+
+Let X have fixed irreducible finite generator Q, prior π. Independent Poisson attempts at rate f>0 produce marks o with probability O(x,o); ρ_o=Σ_x π_x O(x,o)>0, ν_o(x)=π_x O(x,o)/ρ_o. At an attempt apply a state-dependent row-stochastic memory kernel K_o; between attempts memory evolves by source-independent W. Each memory generator and kernel has reciprocal support on used state-changing edges. Each individual architecture is finite; rates may diverge across a family. The stationary joint mass U (source rows) need not be unique; discard zero-mass labels. Put p=1^T U, J[x,j]=Σ_i,o U[x,i] O(x,o) K_o(i,j), u=1^T J. Charge all resolved-channel memory medium heat P_m at θ=k_BT and fixed positive acquisition f E_s. Budget B bounds P=f E_s+P_m. Exclude intrinsic source maintenance, fabrication, preparation of stationary components, physical decoder, and costs of triggering/handling the mark beyond declared acquisition. Distinguish this model from a sample-and-hold sensor with source-dependent rates between samples; see the separate [held-sensor manuscript](Rare-observation%20prediction%20without%20rate%20caps.md).
+
+For a finite family of posterior benefits g_l, assume nonnegative continuous convex g_l with g_l(π)=0, global Hölder exponent β>1/2, and local bound g_l(ν)=O(||ν−π||_1^(1+α)) with α>0 on the convex hull of propagated observation posteriors ν_o exp(tQ). Set G_l=Σ_i p_i g_l(U[:,i]/p_i). Includes squared posterior means and predictive mutual information at fixed horizon. A prior-tied zero-one decision may not satisfy local flatness and is excluded from the logarithmic theorem. Let R(B) denote the downward closure in the nonnegative orthant of ln(P_ref/B)G/B, with P≤B and fixed positive reference P_ref. Limits are of closures in Hausdorff distance as B↓0. This is a supremum over parameter-dependent architectures, not a limit of one fixed generator.
+
+## 2. Common proof: cost and statistical response
+
+Resolved pulse flow F(x,o,i,j)=U[x,i] O(x,o) K_o(i,j), with reversal swapping memory labels and including null updates, is a probability distribution. Marginalization maps F,F^rev to J,U and then u,p. The stationary information balance and nonnegative partial entropy productions imply
+
+    f D(u||p) ≤ f D(J||U) ≤ f D(F||F^rev) ≤ P_m/θ.
+
+In particular P_m≥0. This is not a lower bound on pulse medium heat alone; background and learning terms matter. The general arrival-KL principle is anteceded by Strasberg et al., PRX 7,021003 (2017), §IV.B, Eqs. 95–107.
+
+Stationarity gives the exact age integral
+
+    U = ∫_0^∞ f exp(−ft) exp(tQ^T) J exp(tW) dt,
+    p exp(tW) ≤ exp(ft) p.
+
+Finite-source mixing gives ||U−π⊗p||_1=O(f) uniformly over memory parameters. Apply the same pulse rule to π⊗p to obtain J0=Σ_o ρ_o ν_o^T (pK_o), then transport only its memory marginal to u with a maximal coupling T. The comparator Jbar=J0 T has the same marginals as J and ||J−Jbar||_1=O(f). All columns of J−Jbar sum to zero; applying source mixing once more in the age integral gives ||U−Ubar||_1=O(f²), with identical p. Ubar is a garbling of the ideal latest observation plus age experiment, not a free physical age readout. The score error is O(f^(2β))=o(f/L), L=ln(r0/f), by Hölder continuity and Jensen.
+
+For t0=L^(−s), s>1/α, high-posterior states have total stationary mass O(f L^s); the remaining states contribute o(f/L). The arrival states H={u_i/p_i>exp(L)/L^(s+3)} have mass at most P_m/[θ f (L−(s+3)ln L−1)] by binary KL. At ages t≤L/g where g is a source mixing rate, low-arrival mass reaching the high-posterior states is O(L^(-3)) by the stationary semigroup inequality. For larger t, source mixing bounds the benefit by O(exp(−(1+α)gt)). Jensen in the age and observation mixture thus gives, simultaneously for all l,
+
+    G_l ≤ f Σ_o a_o I_l(o)+o(f/L),
+    I_l(o)=∫_0^∞ g_l(ν_o exp(tQ)) dt,
+    a_o≥0, Σ_o a_o ≤ P_m/[θ f (L−(s+3)ln L−1)].
+
+Here a_o=ρ_o(p K_o T)(H). All remainders are uniform in memory parameters. With P≤B, f≤B/E_s, L≥ln(r0 E_s/B), this proves R*⊆down conv({0}∪{I(o)/θ}) in the sense of the upper limit.
+
+For the matching lower inclusion use a blank state and finitely many rare age stages per accepted observation. At attempts reset to blank or a selected first stage, with observation-dependent acceptance and small fixed positive uniform noise δ. Forward background rates d_j and reciprocal internal reverse δ d_j; last-to-blank exit d_last with reverse fδ. At fixed design and δ>0 take f↓0. Rare masses are O(f) by the inverse transient subgenerator, and P/[θ f L]→accepted postpulse rare mass α_δ. This follows because net rare-to-blank current f(α_δ−p(R)) pays ln(d_last/(fδ)), whereas internal and pulse contributions are O(f). Then take δ↓0: stage mass per unit f becomes acceptance probability divided by d_j, and the posterior at stage j is ν_o times successive source resolvents d_j(d_j I−Q)^(-1). Increasing the number of stages and taking a fine common clock gives the response integral by the age-stage approximation. The acceptance proportions realize arbitrary convex weights, with unaccepted observations discarded. Choose finite parameters before taking f small for each tolerance; continuity of power at small f and P≥f E_s ensure budget coverage. Compactness and finite tolerance nets yield the claimed limit
+
+    lim R(B) = down conv({0} ∪ {I(o)/θ}).
+
+For a fair binary mode with exact samples and predictive mutual information, Φ(s)=[(1+s)ln(1+s)+(1−s)ln(1−s)]/2, q=e^(−rτ), the coefficient is θ^(-1)∫_0^∞ Φ(q exp(−rt)) dt. At τ=0 it is (ln2−π²/24)/(rθ). The ideal response constant is prior art (Gorle–Weissman, arXiv:2610.27737v2, §12.3.1 Eqs. 214–219); the contribution is the exact charged-memory optimum, not the number. The recent PDF was not retrievable in this session; prior repository full-text checks supply the section references.
+
+## 3. Fixed memory order: topology-uniform posterior partition (FM1)
+
+Take real nonconstant h with Qh=−rh, r>0; πh=0. For a scalar convex locally flat score g(m) of m_i=E[h|M=i], set a_+=max_o ν_o h, a_−=−min_o ν_o h. Define F^σ(z)=g(σ z)/z on z>0, F^σ(0)=0; it is nondecreasing by convexity. With at most K memory labels the exact scalar limiting coefficient is
+
+    (1/(rθ)) max over σ=± and a_σ=z_0≥z_1≥…≥z_(K−1)≥0
+        Σ_(j=1)^(K−1) (z_(j−1)−z_j) F^σ(z_j).
+
+For multiple scalar-mode scores, the limiting down-set uses the same partition for all coordinates, at most K−1 total nodes across the two signs, and nonnegative recording weights with sum≤1. It need not be convex at fixed K (mixing consumes memory labels).
+
+Proof core: let b=h^T U, v=h^T J. Exact stationary identities pW=f(p−u), (r+f)b=bW+fv. For a sign and threshold z>0, let S={i:σm_i≥z}. Inflow from outside S has signed posterior below z, outflow from inside has posterior at least z. Thus (σ b W)(S)≤z(pW)(S), and
+
+    r σ b(S) ≤ f[σv(S)−z u(S)] ≤ f[(a_σ−z)u(S)+O(f)].
+
+The last error is uniform because the independent prepulse comparator has arrival posteriors in the observation hull and ||J−J0||_1=O(f). States beyond access extremum have only O(f²) total signed mass; omit them. Cut at threshold ||h||∞ L^(−s), s>1/α. At least one label is outside the two high-posterior sets because their mass tends to zero; low scores are o(f/L). Let h_σ be arrival mass into each high set; KL bounds h_++h_−≤P_m/[θ f(L−(s+2)ln L−1)]+L^(-2). Sort high posterior magnitudes z_j decreasing. The cumulative signed mass B_j obeys r B_j≤f[(a_σ−z_j)h_σ+O(f)]. Abel summation against decreasing F^σ(z_j) yields exactly the stated lower Riemann sum times f h_σ/r, plus a uniform O(f²) error. Ties are covered by using the larger threshold cut; telescoping controls error independently of state count. Normalize by the budget as in §2. The full details and vector allocation are in the [finite-order proof](../03_Theory/Exact%20memory%20order%20and%20kinetic%20frontiers.md) §§2–3.
+
+For each strict partition choose d_j=r z_j/(z_(j−1)−z_j). The reciprocal chain in §2 tends, after f↓0 then δ↓0, to the intended posterior z_j and rare occupancy per unit f equal to accepted mass/d_j. Hence the exact sum is attainable as a coefficient supremum, with K−1 stages plus blank. Degenerate partitions follow by continuity. No topology restriction was used in the converse.
+
+Squared score: a=max(a_+,a_−), g(m)=m². Since F(z)=z, adding the final endpoint zero gives K intervals. The gap from a²/2 is one half the sum of squared interval lengths, minimized by equal lengths. Therefore
+
+    C_K = (a²/(2rθ))(1−1/K).
+
+For binary mutual information the deficit is Θ(1/K), by the derivative lower bound F'(z)≥q²/2 and the uniform-partition upper bound; K=2 achieves about 46.5% of the unrestricted ideal coefficient at η=q=1. That decimal is not interval certified. The main mathematical contribution is the stationary posterior-cut/entropy bound and matching global realization, not a new Riemann-sum identity or generic finite-memory quantizer.
+
+## 4. Kinetic ceiling independent of memory order
+
+For −W_ii≤Γ, fixed Γ>0, and the general benefits of §1, let H_Γ=Γ(ΓI−Q)^(-1). The exact limiting region is
+
+    down conv({0} ∪ {(1/(θΓ)) Σ_(j≥1) g(ν_o H_Γ^j) : o}).
+
+In the formula g is the vector of scores. A physical total memory exit cap including pulse events has the same limit, by strict slack before taking f↓0.
+
+Proof core: uniformize W using R=I+W/Γ, a_f=f/(Γ+f), t_f=Γ/(Γ+f), H_f=(Γ+f)((Γ+f)I−Q)^(-1). Exact stationary expansion
+
+    U = Σ_(n≥0) a_f t_f^n (H_f^T)^(n+1) J R^n,
+    p = Σ_(n≥0) a_f t_f^n u R^n, p R^n≤t_f^(−n) p.
+
+Replace J by the same matched-marginal comparator. In the high-output / high-arrival decomposition from §2 the low-arrival mass reaching high outputs after n steps is O(L^(-3)t_f^(−n)); t_f^(−n) cancels the geometric count weight. Score of the propagated posterior decays geometrically by fixed source mixing and local flatness. Thus the low-arrival sum is o(f/L); on high arrivals Jensen and the common KL weight yield the exact coefficient with H_f and t_f, converging by dominated geometric bounds to H_Γ. This uses uniformization as a proof representation, not an actual decoder clock. Lower: choose reciprocal stage chains at d<Γ with sufficiently small δ to preserve total rate slack, take f↓0 then approach δ=0 and d=Γ and increase finite stage count. See [full proof](../03_Theory/Exact%20memory%20order%20and%20kinetic%20frontiers.md) §4.
+
+For the squared real eigenmode score, H_Γ h=Γ/(Γ+r) h; the geometric sum gives
+
+    C_Γ = (a²/(2rθ)) 2Γ/(2Γ+r).
+
+At positive a, reaching fraction 1−ε of the unrestricted squared coefficient needs K≥1/ε and Γ/r≥(1−ε)/(2ε). The existing equal partition with d_j=r(K−j) gives simultaneous sufficiency at K=ceil(1/ε), Γ≥r(K−1) in the coefficient limit. For binding constraints otherwise, only the existing joint sandwich is claimed, not the exact joint optimum. These are asymptotic coefficients, not state or rate recommendations for a particular power budget.
+
+## 5. Physical meaning and limits
+
+The age and count representations are statistical upper-bound instruments; the actual memory must pay to record a rare event. The known ideal age integral divided by θ is the coefficient, not an assertion of free clock or decoder. The proof works equally for the ideal charged external collision model in [Conditioned collision thermodynamics](../03_Theory/Conditioned%20collision%20thermodynamics%20and%20convex%20posterior%20flow.md) when its conditional unit-free-energy boundary and no-correlation-recovery assumptions hold. Swapping a rare-stage memory with freshly prepared units realizes the matching construction at leading cost θ D(k_o||μ); unit preparation is ideal quasistatic. This model does not price an autonomous timer, unit factory, control, or hardware size. It does not justify identifying abstract effective rate ratios with microscopic heat.
+
+Convergence: L must dominate acquisition cost and fixed stage regularization/affinity terms. Prior numerical examples attain only a fraction of the sharp coefficient even at f/r≈10^(-9) and below. Observed L^(-1/2) convergence for a family is not a theorem for the optimal finite-power value. The coefficient deficit laws are physically informative obstructions, not validated design prescriptions. The unrestricted-affinity finite-power/second-order problem FM1(ii) is open. Do not add a new specialization just to avoid that gap.
+
+The companion local versus global driving results give additional resource-dependent order laws, not these exact coefficients. They are best placed after the core is reviewed, as a dedicated paper or section depending on overlap and length. See publication claim register.
+
+## 6. Originality and verification gates
+
+- Hellman–Cover, Learning with finite memory (1970), doi:10.1214/aoms/1177696958, Lemma 2, Corollary 1, Theorems 4–5: ordered-state cuts and nearest-neighbor extremal constructions are direct antecedents. Their static i.i.d. hypothesis likelihood ratios are not local heat caps. Cite at the posterior-cut proof.
+- Leighton–Rivest (1986), doi:10.1109/TIT.1986.1057250, §§IV–V: topology-uniform finite-state estimation and inverse-state MSE for a fixed Bernoulli parameter; not a power-normalized predictive benefit for a changing source.
+- Monte–Said (2014), doi:10.1007/s00199-013-0771-1, and Chatterjee–Guryev–Hu (2022), doi:10.1016/j.jet.2022.105556: changing-environment finite-state decision models and posterior partition conditions; no reciprocal heat budget in those comparisons.
+- Strasberg et al. (2017), doi:10.1103/PhysRevX.7.021003: prior Poisson repeated-interaction arrival-KL and explicit free energy accounting.
+- Dobrynin–Stroujkova (2026), arXiv:2611.20248: held-sensor logarithmic cost and rare record mechanism, different access boundary. Gorle–Weissman (2026), arXiv:2610.27737: unpriced ideal Poisson prediction. Final version/full text to confirm.
+- Classical uniformization, phase-type distributions, Blackwell comparison and age-of-information are established tools. No novelty for those alone.
+
+The [ten-paper follow-up](../05_Research_Journal/Ten-paper%20primary-text%20follow-up%202026-12-02.md) specifies prior theorem-level source reading. [Report F](../07_Reviews/2026-12-02%20Repository-wide%20assessment/reports/F%20-%20Rare%20observations%20and%20pulse%20memories.md) and [finite-memory review](../05_Research_Journal/Review%20of%20finite-memory%20and%20kinetic%20frontiers%202026-12-02.md) document prior agent derivations and checks. This session reconstructed the cut, Abel and uniformized age steps from the existing proofs but did not run the full reviewer suite. Before publication: independent human review of uniform remainder and attainment limit order; primary source comparison including modern age/inference and finite-memory work; pin executable reproducibility; provide honest finite-budget sandwich or clearly label scope. The principal paper should foreground FM1 and the kinetic limit, not generic abstraction or a universal theory.
