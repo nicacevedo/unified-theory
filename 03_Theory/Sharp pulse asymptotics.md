@@ -13,7 +13,7 @@ Then
 
     lim_{P↓0} G*_τ(P) ln(P_ref/P)/P = I_τ/θ.
 
-In particular I_0=(ln 2−π²/24)/r. This is a supremum asymptotic: for each prescribed coefficient tolerance a fixed finite architecture suffices for all sufficiently small budgets, with rates/affinities permitted to depend on f as specified below. We do not show attainment by one fixed-size architecture of the exact limiting coefficient, or a uniform bound on its size as tolerance tends to zero.
+In particular I_0=(ln 2−π²/24)/r. The ideal (unpriced) age-information response constant is prior art: Gorle and Weissman, arXiv:2610.27737v2, §12.3.1, Eqs. (214)–(219), as documented in the [originality audit](../05_Research_Journal/Scientific%20originality%20audit%202026-12-02.md). The candidate contribution is its equality to the optimized charged-memory coefficient after division by θ, not discovery of the number. The reciprocal constructions require large ln(r/f) relative to affinity, stage-count and acquisition-cost terms. Prior finite-power numerical examples show slow convergence, around L^(-1/2) in the tested family, with very rare f/r (roughly 10^(-9) or smaller in relevant examples); this is not a universal proven onset or rate. No practical finite-budget performance guarantee follows from the limiting equality. This is a supremum asymptotic: for each prescribed coefficient tolerance a fixed finite architecture suffices for all sufficiently small budgets, with rates/affinities permitted to depend on f as specified below. We do not show attainment by one fixed-size architecture of the exact limiting coefficient, or a uniform bound on its size as tolerance tends to zero.
 
 ### Upper bound: age-resolved entropy contraction
 
