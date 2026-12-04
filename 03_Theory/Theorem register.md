@@ -198,7 +198,7 @@ The fdcc216 second-agent review verified S11–S22 as scoped, not external peer 
 
 | Result | Evidence and scope |
 | --- | --- |
-| Constructive stationary flux reduction (0237898) | [Reduction note](Constructive%20resource-preserving%20reduction.md): no greater ideal upstream mean work/activity and projected path/context error bound; standard aggregation/KL ingredients, author proof and finite checks |
+| Constructive stationary flux reduction (0237898) | [Reduction note](Constructive%20resource-preserving%20reduction.md): no greater ideal upstream mean work/activity and projected path/context error bound; corrected 3 Dec: flux-matched rates also uniquely minimize forward projected-path KL at fixed positive horizon on supported rows; standard aggregation/KL ingredients, author proof and finite checks |
 | Loaded vs insulated thermal readers (a1016b1) | [Classical realization and physical loading](Classical%20realization%20and%20physical%20loading.md) A: matched posterior and fixed attempt rates, loaded activity strictly smaller, opposite work rankings certified; not unrestricted optima |
 | Scalar readout resource state complexity (a1016b1) | Same B: worst-case Theta(1/epsilon) states for normalized symmetric thermal probe work over all rates, reversible fair-bit targets, prepared upper class, general stationary Markov lower competitors; not fixed bandwidth or task-accuracy necessity |
 
@@ -254,3 +254,7 @@ Review (2 December 2026, [note](../05_Research_Journal/Review%20of%20bounded-bia
 ## Ten-paper literature follow-up (2 December 2026)
 
 [Primary-text review](../05_Research_Journal/Ten-paper%20primary-text%20follow-up%202026-12-02.md) confirms direct historical cut/chain/partition antecedents and identifies Strasberg et al. 2017 Eq 107 as direct arrival-KL antecedent. [Conditioned collision extension](../03_Theory/Conditioned%20collision%20thermodynamics%20and%20convex%20posterior%20flow.md) derives a conditioned classical free-energy accounting identity extending sharp pulse coefficient upper/lower results to an ideal externally clocked unit model; physical clock/control/preparation caveats and independent referee pending. Also derives finite-f sensor-aware convex task bound. 48 exact convex-score and 24 collision-model checks (logs numerical) passed locally. No claim of new generic entropy law or closure of actual hardware implementation. Prioritize external review and manuscript consolidation; full originality still open.
+
+## Publication consolidation (3 December 2026)
+
+[Held-sensor manuscript](../06_Manuscripts/Rare-observation%20prediction%20without%20rate%20caps.md) consolidates RO1–RO4 and supplies a direct three-state lower-order limit for the existing rare-state topology. [Pulse manuscript](../06_Manuscripts/Exact%20thermodynamic%20memory%20and%20kinetic%20limits.md) consolidates the sharp coefficient, FM1(i) and kinetic region with the prior-art and asymptotic restrictions. Neither is externally refereed or originality-cleared. No new numbered result. [Publication claim register](../05_Research_Journal/Publication%20consolidation%202026-12-03.md).
