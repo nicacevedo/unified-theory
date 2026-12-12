@@ -1,0 +1,23 @@
+  activity=1.129787141 EP=41.439867 speed_bound=0.54919384 activity_uncertainty<=3.22e-89
+original  loaded=False d=0.1 H=3.2 logical=0.2678530738 reuse=0.299522414 hold=0.0003210082329 M=36.8414 Espan=13.8155 meanW=41.4949 peakH=3.2000003e+10 bound=0 hold_bound=0 TV_uncertainty<=5.28e-89
+  activity=1.2717512 EP=20.900234 speed_bound=0.22912792 activity_uncertainty<=2.51e-90
+amplitude loaded=False d=0.1 H=3.2 logical=0.3073377898 reuse=0.3215517204 hold=0.01948519705 M=20.9825 Espan=10.4913 meanW=20.9456 peakH=1.3824038e+08 bound=0.68613889 hold_bound=0.18405556 TV_uncertainty<=4.13e-91
+  activity=1.157554836 EP=29.42388 speed_bound=0.23246171 activity_uncertainty<=1.49e-92
+kinetic   loaded=False d=0.1 H=3.2 logical=0.3349875032 reuse=0.3514173392 hold=0.003711995448 M=27.7849 Espan=8.18869 meanW=29.4836 peakH=13824384 bound=0.87894475 hold_bound=0.17424444 TV_uncertainty<=2.58e-92
+  activity=1.014798941 EP=74.758445 speed_bound=3.551556 activity_uncertainty<=2.89e-80
+original  loaded=False d=0.01 H=5.02 logical=0.0296968038 reuse=0.03622515791 hold=5.020102161e-08 M=73.6827 Espan=27.631 meanW=74.7696 peakH=5.02e+20 bound=0 hold_bound=0 TV_uncertainty<=5.67e-80
+  activity=1.028335443 EP=32.715012 speed_bound=3.1160392 activity_uncertainty<=6.9e-85
+amplitude loaded=False d=0.01 H=5.02 logical=0.03774641751 reuse=0.04380834742 hold=0.0001989984704 M=36.8414 Espan=18.4207 meanW=32.7184 peakH=1.004e+14 bound=0.06260001 hold_bound=0.01414042 TV_uncertainty<=1.35e-86
+  activity=1.019090956 EP=45.554614 speed_bound=3.2002359 activity_uncertainty<=5.34e-89
+kinetic   loaded=False d=0.01 H=5.02 logical=0.04011462349 reuse=0.04638334043 hold=2.020840575e-05 M=49.2706 Espan=13.8155 meanW=45.5583 peakH=1.004e+12 bound=0.0847012 hold_bound=0.014042201 TV_uncertainty<=1.06e-88
+  activity=1.001497999 EP=110.68694 speed_bound=6.0585094 activity_uncertainty<=3.05e-71
+original  loaded=False d=0.001 H=7.002 logical=0.002996996439 reuse=0.003906129775 hold=7.002001004e-12 M=110.524 Espan=41.4465 meanW=110.69 peakH=7.002e+30 bound=0 hold_bound=0 TV_uncertainty<=6.09e-71
+  activity=1.002879916 EP=45.165823 speed_bound=5.6411092 activity_uncertainty<=2.22e-79
+amplitude loaded=False d=0.001 H=7.002 logical=0.003884991561 reuse=0.004786143889 hold=1.998718574e-06 M=52.0028 Espan=26.0014 meanW=45.1664 peakH=3.8426976e+19 bound=0.0061529592 hold_bound=0.0012870003 TV_uncertainty<=4.43e-82
+  activity=1.001960097 EP=62.93341 speed_bound=5.7543137 activity_uncertainty<=2.17e-85
+kinetic   loaded=False d=0.001 H=7.002 logical=0.004062591062 reuse=0.004968547777 hold=1.430029365e-07 M=69.7101 Espan=19.0936 meanW=62.934 peakH=3.8426976e+16 bound=0.0083948624 hold_bound=0.0012860103 TV_uncertainty<=4.33e-85
+  activity=1.003109638 activity_uncertainty<=1.09e-78
+amplitude loaded=True  d=0.001 H=7.002 logical=0.003919988594 reuse=0.004821123172 hold=2.979439552e-06 M=53.3891 Espan=26.0014 meanW=46.5554 peakH=7.6853952e+19 bound=0.0061539592 hold_bound=0.0022882863 TV_uncertainty<=2.07e-81
+  activity=1.001957888 activity_uncertainty<=1.48e-84
+kinetic   loaded=True  d=0.001 H=7.002 logical=0.004074366805 reuse=0.004980521225 hold=1.781488799e-07 M=71.0964 Espan=19.0936 meanW=64.324 peakH=7.6853952e+16 bound=0.0093948625 hold_bound=0.0012860105 TV_uncertainty<=2.02e-84
+PASS all rational probability certificates and resource-bound checks
