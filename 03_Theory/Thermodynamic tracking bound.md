@@ -17,7 +17,7 @@ The later linear-response proposition has also received an independent read-only
 
 | Module | Contents | Status |
 | --- | --- | --- |
-| this note | model class, current-target theorem, corollaries, work decomposition, analog-versus-binary regimes | theorem proved; independently refereed |
+| this note | model class, current-target theorem, corollaries, work decomposition, analog-versus-binary regimes | theorem proved; author-side check by a second AI agent (not human peer review) |
 | [Tracking and activity frontiers](Tracking%20and%20activity%20frontiers.md) | kinetic and joint work–activity bounds, gated-memory attainment, one-time decision equivalence, finite-action convex benchmark, rate caps | derived by Codex; audit recorded in the [theorem register](Theorem%20register.md) |
 | [Weak-coupling retention](Weak-coupling%20retention.md) | past targets at weak coupling: passive proposition and driven extension | leading order; see register |
 | [Nonlinear retention conjecture](Nonlinear%20retention%20conjecture.md) | all-coupling conjectures, proved special cases, numerical evidence, failed proof routes | open |

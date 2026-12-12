@@ -90,7 +90,13 @@ def common_readout_lower():
     subst={u:(1-t)*(1+q)/(4*t*q),v:(1-t)*(1-q)/(4*q)}
     HH=s.factor((1-(1+2*B1+B3)/4).subs(subst));D=s.factor(s.denom(HH));N=s.factor(s.numer(HH));Nbar=s.cancel(N/(1-t));assert s.denom(Nbar)==1
     expected=44*(3*t+1)*s.cancel((21*u+41*v+420).subs(subst)*4*t*q)*s.cancel((21*u*u+42*u*v+881*u+881*v+9240).subs(subst)*16*t*t*q*q)
-    assert s.cancel(D-expected)==0  # positive for interior t,q
+    assert s.cancel(D-expected)==0
+    # Strict positivity on 0<t,q<1 by positive-orthant homogenization.
+    for expr in (D,D*(1+3*t),Nbar):
+        poly=s.Poly(expr,t,q); m,n=poly.degree(t),poly.degree(q)
+        lifted=s.Poly(sum(c*u**i*v**j*(1+u)**(m-i)*(1+v)**(n-j)
+                          for (i,j),c in poly.terms()),u,v)
+        assert lifted.coeffs() and all(c>0 for c in lifted.coeffs())
     R=lambda x:s.Rational(x.numerator,x.denominator)
     K=19*log_bounds_inv(F(1,77),16)[0];kap=F(1071,100)
     base=s.Poly(2*(q+q**3/3+q**5/5)*D*(1+3*t)+R(K)*(1+3*t)**2*Nbar-R(kap)*(1-t)*D,t,q)

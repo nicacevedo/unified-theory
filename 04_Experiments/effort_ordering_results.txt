@@ -1,0 +1,3 @@
+CERTIFIED chemical coarse-minus-singletons work enclosure: -0.0002688427764922814 -0.0002688427764922813
+two-pulse chemical witness: coarse 0.3461230453021106 fine 0.3463918880786029 common means [1.0912236067554657, 1.0056552881860117]
+PASS 200 switched nonlinear-work comparisons: max residual 1.1796119636642288e-16 max curvature error/bound 0.18077871866580478

@@ -265,3 +265,8 @@ See [Consolidated operational theory](../00_Research_Vision/Consolidated%20opera
 ## Chemical weighted-sum cross-substrate test (12 December)
 
 [Chemical weighted sums](Chemical%20weighted%20sums.md): exact count-process closure under proportional reciprocal dilute particle exchange, same mean response as RC benchmark but different noise and chemical effort. For constant inputs the refinement work difference is a conditional arithmetic-mean/log-mean covariance. Guaranteed nonnegative saving for all inputs holds exactly when each strictly split coarse group is split entirely into singletons; otherwise a Jensen counterexample exists arbitrarily close to equilibrium. Uniform Poisson precision and joint reset bounds. Author proofs and exact rational structural tests plus 750 floating work comparisons; not a hardware comparison, full lifecycle optimum or novelty-cleared theorem.
+
+
+## Cross-substrate operational consolidation (12 December)
+
+[Operational foundations and research road](../00_Research_Vision/Operational%20foundations%20and%20research%20road%202026-12-12.md): unified scope and evidence map, sharp universal work-ordering criterion in matched linear transport (continuous effort affine with nonnegative slope iff every nested refinement and every permitted piecewise constant waveform has nonnegative source-work saving; two-source counterexample otherwise), time-dependent slope sufficient condition and near-affine quartic bound. Exact rational chemical witness plus 200 floating checks. Author derivation, established constituent mathematics, no universal physical ranking or novelty clearance.
