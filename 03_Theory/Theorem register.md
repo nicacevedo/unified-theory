@@ -260,3 +260,8 @@ See [Consolidated operational theory](../00_Research_Vision/Consolidated%20opera
 ## Task-specific precision and physical compensation (12 December)
 
 [Task-specific precision, temporal access and physical compensation](Task-specific%20precision%2C%20temporal%20access%20and%20physical%20compensation.md): established Gaussian optimal-recovery machinery supplies nearly matching physical scaling bounds and inverse-square divergence near nontrivial ambiguity boundary; finite Gaussian precision cannot meet the boundary itself. RC temporal response rank equals distinct load/capacitance ratios, one-sample bounded local attenuation restores endpoint identifiability, finite calibration and grounded-reset accounting in matched example. Rational prior transfer/gap certificate, floating primal/dual, rank and resource comparisons; author proof and known statistical/observability ingredients, no global resource optimum, hardware validation or novelty claim.
+
+
+## Chemical weighted-sum cross-substrate test (12 December)
+
+[Chemical weighted sums](Chemical%20weighted%20sums.md): exact count-process closure under proportional reciprocal dilute particle exchange, same mean response as RC benchmark but different noise and chemical effort. For constant inputs the refinement work difference is a conditional arithmetic-mean/log-mean covariance. Guaranteed nonnegative saving for all inputs holds exactly when each strictly split coarse group is split entirely into singletons; otherwise a Jensen counterexample exists arbitrarily close to equilibrium. Uniform Poisson precision and joint reset bounds. Author proofs and exact rational structural tests plus 750 floating work comparisons; not a hardware comparison, full lifecycle optimum or novelty-cleared theorem.

@@ -1,0 +1,14 @@
+PASS exact rational aggregate rates and reference detailed balance (500 count configurations)
+PASS 250 randomized constant-input systems, 750 comparisons; max work residual 1.1546319456101628e-14 max output mean discrepancy 7.105427357601002e-15 min singleton refinement saving 8.346248269786027e-05
+Witness x= [0.25, 3.0, 1.0, 1.0] J= 6.241971549401319 analytic coarse-minus-intermediate work= -0.140289321212252
+central mean work/kBT 9.869956360388528 common means [1.2565526264952842, 1.1813112998013107]
+intermediate mean work/kBT 10.010245681600779 common means [1.2565526264952842, 1.1813112998013107]
+singleton mean work/kBT 4.678436846605678 common means [1.256552626495284, 1.1813112998013107]
+Near-equilibrium reversals: t, exact analytic saving/J, saving/(J*t^4)
+0.2 -2.5901653516565317e-05 -0.016188533447853322
+0.1 -1.5762735678951198e-06 -0.015762735678951194
+0.05 -9.787026799076421e-08 -0.015659242878522273
+0.01 -1.5626367288419213e-10 -0.015626367288419214
+0.001 -1.5625013671885092e-14 -0.01562501367188509
+Poisson service: gain 0.5801961593641942 scale 4753 reset duration 167 joint reset bound 9.80125630582429e-05
+PASS all checks (exact rational structural checks; floating mean and probability calculations)
