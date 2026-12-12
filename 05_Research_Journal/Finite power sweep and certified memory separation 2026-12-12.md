@@ -1,5 +1,7 @@
 # Finite-power pulse memory: certified separation and resource diagnostics — 12 December 2026
 
+**Continuation notice (12 December 2026):** the [three-state follow-up](Three%20state%20finite%20power%20separation%202026-12-12.md) now certifies separation with three labels, for both squared posterior and zero-horizon mutual information, at the same budget with an effective total memory exit ceiling below 2r. The older statements below that minimum separating order and mutual-information separation were unresolved describe the earlier research stage. The full global finite-power frontier and physical pulse implementation costs remain open.
+
 Author-side proof and numerical work; not independent peer review. Baseline B c7360d04527341b86acf4e2c89397b50106f5044; A c54d41cfa5e8b1e9a1c360d0e78671cd2fdcec8b, main b51591f, interface 4297651 verified remotely before work. Read AGENTS, Exact memory order and kinetic frontiers, Access-constrained computational equivalence (arrival entropy proof), Sharp pulse asymptotics, existing finite-memory check, A's Operational foundations and research road and Consolidated operational theory dated Dec 12, and A's Dec 11 literature review. This extends FM1(ii) at finite budget, not a new universal theory or a replacement for the prior asymptotic proofs.
 
 ## 1. Model and objective
