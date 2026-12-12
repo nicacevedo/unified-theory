@@ -255,3 +255,8 @@ See [Consolidated operational theory](../00_Research_Vision/Consolidated%20opera
 ## Imperfect physical interfaces (12 December)
 
 [Imperfect physical interfaces and task identifiability](Imperfect%20physical%20interfaces%20and%20task%20identifiability.md): conserved-total conductance mismatch admits a projected diffusion path-TV bound; changing projected quadratic variation can make ideal continuous path laws singular. Exact minimax error floor for finite linear measurements on a bounded cube via LP duality; noise suppression alone cannot remove measurement ambiguity. Energy-form perturbation bound and conditional overhead threshold for mean work advantage. Author proofs using established methods; 250 floating circuit/LP checks and symbolic covariance identity; not a fabrication-yield certificate or novelty-cleared theorem.
+
+
+## Task-specific precision and physical compensation (12 December)
+
+[Task-specific precision, temporal access and physical compensation](Task-specific%20precision%2C%20temporal%20access%20and%20physical%20compensation.md): established Gaussian optimal-recovery machinery supplies nearly matching physical scaling bounds and inverse-square divergence near nontrivial ambiguity boundary; finite Gaussian precision cannot meet the boundary itself. RC temporal response rank equals distinct load/capacitance ratios, one-sample bounded local attenuation restores endpoint identifiability, finite calibration and grounded-reset accounting in matched example. Rational prior transfer/gap certificate, floating primal/dual, rank and resource comparisons; author proof and known statistical/observability ingredients, no global resource optimum, hardware validation or novelty claim.

@@ -1,0 +1,21 @@
+PASS exact rational prior certificate for both transfer coefficients on |eta|<=.2; lower bound 0.24661789434191753
+PASS 120 Gaussian distinguishability primal/dual checks; max residual 6.040139309826387e-07
+PASS 80 repeated-ratio temporal rank checks
+central one sample: sufficient scale 985.4950885443184 mean work 4168.686214275831
+central two samples: first time 4.25 sufficient scale 820.7147633947814 mean work 3471.6584179735537
+eta=0.00 one_scale=[803.84,985.495] two_t=4.25 two_scale=820.715 two_work=2190.94 unbiased_two_variance=nan attenuation=[1. 1.] atten_scale=985.495 atten_work=2630.83
+eta=0.01 one_scale=[919.346,1127.1] two_t=4.25 two_scale=941.13 two_work=2512.37 unbiased_two_variance=711.147 attenuation=[0.98567714 1.        ] atten_scale=999.888 atten_work=2631.21
+eta=0.05 one_scale=[1764.19,2162.87] two_t=4.35 two_scale=1833.54 two_work=4893.59 unbiased_two_variance=786.183 attenuation=[0.93033317 1.        ] atten_scale=1061.21 atten_work=2640.33
+eta=0.10 one_scale=[6614.9,8109.77] two_t=4.60 two_scale=7175.95 two_work=19138.7 unbiased_two_variance=1038.25 attenuation=[0.86508246 1.        ] atten_scale=1147.52 atten_work=2669.26
+eta=0.20 one_scale=[inf,inf] two_t=2.40 two_scale=200852 two_work=534181 unbiased_two_variance=302.721 attenuation=[0.7452779 1.       ] atten_scale=1362.25 atten_work=2791.6
+  finite calibration: rho 0.01 alpha 0.001 scale 1826 reps per basis 546 upper mean operation work 3803.640426179052 calibration work 5303168.134735091 break_even_ops 14528
+  reset hybrid bound 0.0003246498982325124 for 31092 resets of duration 85.0
+  central feasible rounded scale 986.0 failure bound with resets 0.009981801113322879 nominal mean work 4170.822011246508
+  reset-aware cost bounds: per-op residual 3.451777392161168e-06 central residual 5.611141315685689e-09 fine operation upper 3803.6958031351155 calibration upper 5303168.138504432 break_even_ops 14530
+eta=0.40 one_scale=[inf,inf] two_t=2.40 two_scale=259355 two_work=681877 unbiased_two_variance=390.895 attenuation=[0.53553811 1.        ] atten_scale=2095.22 atten_work=3413.47
+eta=0.80 one_scale=[inf,inf] two_t=2.50 two_scale=1.34796e+06 two_work=3.36876e+06 unbiased_two_variance=2031.62 attenuation=[0.17326786 1.        ] atten_scale=13161.9 atten_work=14552.8
+near symmetry eta 0.01 unbiased two-sample variance 280.12438151708136 decoder [-22.66222681  12.36343068]
+near symmetry eta 0.001 unbiased two-sample variance 280.07161775845856 decoder [-22.65998373  12.36236258]
+near symmetry eta 0.0001 unbiased two-sample variance 280.07109019291573 decoder [-22.6599613  12.3623519]
+near symmetry eta 1e-05 unbiased two-sample variance 280.0710848686364 decoder [-22.65996108  12.36235179]
+PASS all checks (floating computations, not physical measurements)
