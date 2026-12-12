@@ -1,0 +1,12 @@
+PASS exact rational/symbolic drift, noise projection and equilibrium covariance
+PASS 100 switched input/load examples, 800 nested refinement comparisons; max projected joint covariance/mean discrepancy 2.7755575615628914e-16 minimum work saving 1.435305917521501e-09
+one balanced input: output mean 0.0 variance 0.5000000000000697 mean work 12.0 work variance 24.0
+aligned two balanced input: output mean -8.908014324136766e-18 variance 0.5000000000000859 mean work 5.758028450598679 work variance 11.516056901197269
+mixed two balanced input: output mean 0.0 variance 0.5000000000000628 mean work 12.0 work variance 24.0
+four balanced input: output mean -6.3723124554231655e-18 variance 0.5000000000000558 mean work 5.758028450598681 work variance 11.516056901197715
+one nonzero input: output mean 0.2900980796820971 variance 0.4999999999999238 mean work 4.230042607755081 work variance 8.460085215510055
+two nonzero input: output mean 0.29009807968209717 variance 0.5000000000000598 mean work 2.6695497204047482 work variance 5.339099440809542
+four nonzero input: output mean 0.290098079682097 variance 0.5000000000000442 mean work 2.669549720404749 work variance 5.3390994408095285
+one reset TV after 20 units 0.0004711558899990198 total source work 4.230042607755081
+four reset TV after 20 units 0.0004711558968681917 total source work 2.669549720404749
+PASS all checks; floating moment comparisons, no interval or experimental certification
