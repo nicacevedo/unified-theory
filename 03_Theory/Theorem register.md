@@ -250,3 +250,8 @@ See [Consolidated operational theory](../00_Research_Vision/Consolidated%20opera
 ## Continuous weighted-sum benchmark (12 December)
 
 [Loaded electrical weighted sums](Loaded%20electrical%20weighted%20sums.md): exact common-mode response closure under proportional reciprocal electrical loading; nested partition refinement reduces expected net source work and its Gaussian variance by twice thermal energy times the mean saving; affine expected-work frontier for equal-weight independent equal-variance inputs within the partition family; uniform joint reset bound. Author proofs, exact symbolic identities and 800 floating refinement comparisons. Classical linear RC model, deterministic drive and ideal source/readout boundaries, not a general hardware comparison or originality-cleared result.
+
+
+## Imperfect physical interfaces (12 December)
+
+[Imperfect physical interfaces and task identifiability](Imperfect%20physical%20interfaces%20and%20task%20identifiability.md): conserved-total conductance mismatch admits a projected diffusion path-TV bound; changing projected quadratic variation can make ideal continuous path laws singular. Exact minimax error floor for finite linear measurements on a bounded cube via LP duality; noise suppression alone cannot remove measurement ambiguity. Energy-form perturbation bound and conditional overhead threshold for mean work advantage. Author proofs using established methods; 250 floating circuit/LP checks and symbolic covariance identity; not a fabrication-yield certificate or novelty-cleared theorem.

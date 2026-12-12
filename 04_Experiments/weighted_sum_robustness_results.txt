@@ -1,0 +1,9 @@
+PASS exact projected covariance inverse identity
+PASS 250 random circuits and LP duality checks; max work error/bound 0.13129683251748442 max endpoint TV/path bound 0.06934010661381214 max scalar bias/eta 0.9042025859320976
+eta=0.001 gain=0.580196100 scalar_bias=0.000721288 ambiguity=0.000720768 worst_failure=0.0094794318 actual_work_saving=1560.064988 certified_overhead_margin=1554.486881
+eta=0.010 gain=0.580190257 scalar_bias=0.007213088 ambiguity=0.007161432 worst_failure=0.010732893 actual_work_saving=1556.236186 certified_overhead_margin=1499.886827
+eta=0.050 gain=0.580048528 scalar_bias=0.036090574 ambiguity=0.034833416 worst_failure=0.048881827 actual_work_saving=1539.699281 certified_overhead_margin=1244.703414
+eta=0.100 gain=0.579604800 scalar_bias=0.072338646 ambiguity=0.067458770 worst_failure=0.23669037 actual_work_saving=1520.106249 certified_overhead_margin=893.826221
+eta=0.200 gain=0.577817351 scalar_bias=0.145949305 ambiguity=0.127361049 worst_failure=0.88245831 actual_work_saving=1484.374907 certified_overhead_margin=60.492887
+nominal gain 0.580196159364194 central work 4.230042607755079 fine work 2.6695497204047487 saving 1.5604928873503305
+PASS all checks
