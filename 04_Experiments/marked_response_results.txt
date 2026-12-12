@@ -1,0 +1,8 @@
+hidden zero-count probabilities at H=1: [0.36787944117144233, 0.41889666008359716] gap 0.05101721891215483
+total zero-count probabilities at H=1, unloaded: [0.1353352832366127, 0.15410346922013735]
+PASS exact marked generator identity, physical field extraction and symmetry
+loaded count endpoint d= 0.001 TV= 1.389965082232375e-07 path bound= 0.0013591395550885343
+loaded count endpoint d= 0.01 TV= 1.3898648456282809e-05 path bound= 0.013590050001381008
+loaded count endpoint d= 0.05 TV= 0.00034685824247262956 path bound= 0.0677871530971975
+loaded count endpoint d= 0.2 TV= 0.005395844207076692 path bound= 0.26095505553206827
+PASS resource-marked approximation examples (floating endpoint comparisons, not path estimates)

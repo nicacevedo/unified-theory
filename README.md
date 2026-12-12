@@ -1,6 +1,6 @@
 # Physical computation research
 
-A theory-first research project. The current aim and scope are in [the research statement](00_Research_Vision/Research%20statement.md).
+A theory-first research project. The current aim and scope are in [the research statement](00_Research_Vision/Research%20statement.md). For the foundations branch's current synthesis, model boundaries, evidence status and next research gates, start with the [12 December operational consolidation](00_Research_Vision/Consolidated%20operational%20theory%202026-12-12.md) and [snapshot/reproducibility audit](07_Reviews/2026-12-12%20Foundations%20consolidation/README.md). These are scoped author-side revisions, not a completed universal theory or human peer review.
 
 - `00_Research_Vision/`: motivation and research direction.
 - `01_Literature/`: source-based reading notes.

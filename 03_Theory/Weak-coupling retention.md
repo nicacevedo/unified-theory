@@ -13,7 +13,7 @@ The proof needs the current target. For a strictly past target X_{t−h}, a devi
 **Setup.**
 
 - Take a finite-state passive device (w ≡ 0). Any energy can be written E(z,x) = E₀(z) − xφ(z), so consider the weak-coupling family E₀(z) − εxφ(z) with ε → 0.
-- The rates are k_x(z→z') = κ_{zz'}(εx) exp{−[E(z',x)−E(z,x)]/(2θ)}. Here κ is symmetric, positive and differentiable, so the kinetic prefactors may depend on the coupling.
+- The rates are k_x(z→z') = κ_{zz'}(εx) exp{−[E(z',x)−E(z,x)]/(2θ)}. Here κ is symmetric, positive and differentiable, so the kinetic prefactors may depend on the coupling, but their input dependence must vanish as O(ε). The following spectral proof does not cover O(1) input-dependent barrier modulation at ε=0 (see Report B, 2 December).
 - Let L₀ be the ε = 0 generator. It is reversible with respect to p₀ ∝ e^{−E₀/θ}; assume it is irreducible.
 - Let L₀ have nonzero eigenvalues −λ_k, with p₀-orthonormal eigenfunctions v_k, and set c_k = ⟨φ,v_k⟩_{p₀}. Write q(λ) = λ/(λ+r) and f_h(λ) = λ∫₀^∞ e^{−λs−r|h−s|}ds; this is the kernel of the shared baseline.
 

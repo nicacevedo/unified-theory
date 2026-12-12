@@ -27,7 +27,7 @@ All statements in this module use the following definitions. They are repeated h
 
 | Label | Statement | Status |
 | --- | --- | --- |
-| **A. Retention inequality** | J_h/4 ≤ G(rh)·b for every admissible device and h ≥ 0. | Conjecture. Proved at h = 0, at b = 0, at weak coupling, for the direct single bit, for equal-rate two-state devices, and for unequal-rate two-state devices on two regions (case 4″). |
+| **A. Retention inequality** | J_h/4 ≤ G(rh)·b for every admissible device and h ≥ 0. | Conjecture. Proved at h = 0, at b = 0, at weak coupling with O(ε) input-dependent kinetic modulation, for the direct single bit, for equal-rate two-state devices, and for unequal-rate two-state devices on two regions (case 4″). |
 | **B. Tracking dominance** | C_h ≤ F⁻¹(b): at work b, the best delayed-estimation capacity does not exceed the best current-target capacity. | Conjecture for general devices. A implies B. Proved for the single bit and the RC element. |
 | **C. Passive optimality** | At every (h, b), driven devices cannot exceed the best *passive* C_h (or J_h). | Proved only to leading order at weak coupling with an equilibrium base. **A does not imply C**: a universal bound valid for both classes says nothing about whether passive devices reach it at finite coupling. |
 
@@ -109,7 +109,7 @@ where the inequality is the posterior Jensen step used throughout. At h = 0, J�
 **Proved cases.**
 1. *h = 0.* This is the subsystem second law, with G(0) = 1.
 2. *b = 0.* Zero total entropy production makes the stationary joint chain reversible. The signal is then independent of Z_t at every time, so J_h = 0 (observation by the read-only Codex consultation of 28 November). This case is contained in the equilibrium bipartite corollary of [Bo, Del Giudice and Celani (2015)](../01_Literature/Bo%20et%20al%202015.md), p. 6.
-3. *Weak coupling.* The [linear-response proposition](Weak-coupling%20retention.md) gives the passive case; its [driven-device extension](Weak-coupling%20retention.md#driven-devices-at-weak-coupling-around-equilibrium-derived-by-claude-28-november-evening-proof-corrected-after-a-codex-audit-28-november-late) gives the case with an equilibrium base. In both, J_h/4 = C_h + O(m⁴).
+3. *Weak coupling with input-dependent kinetic modulation vanishing as O(ε).* The [linear-response proposition](Weak-coupling%20retention.md) gives the passive case; its [driven-device extension](Weak-coupling%20retention.md#driven-devices-at-weak-coupling-around-equilibrium-derived-by-claude-28-november-evening-proof-corrected-after-a-codex-audit-28-november-late) gives the case with an equilibrium base. In both, J_h/4 = C_h + O(m⁴).
 4. *Direct single bit, every coupling and every h.* Its posterior magnitude is constant, so J_h/4 = F(η²f_h²). Because F(v)/v is increasing, F(η²f_h²) ≤ f_h²F(η²) = (f_h²/q)·qη atanh η ≤ G(rh)·b.
 4′. *Every two-state device with equal conditional relaxation rates, any bias, any coupling, any h* (proved by Codex, 28 November late, as a time-boxed proof target; checked by Claude by hand and numerically). Every two-state device is passive when energies may depend on x, because each fixed x has a single device edge. Write the rates of + → − and − → + at input x as α_x and β_x, and suppose α₊+β₊ = α₋+β₋ = λ. Put q = λ/(λ+r), p = (β₊+β₋)/(2λ) and e = (β₊−β₋)/(2λ), with |e| < min(p, 1−p). Given the full input history,
 
@@ -154,7 +154,7 @@ This is a statement about **individual devices**. It does not contradict the con
 
 **Targeted cluster search (29 November 2026).** See the [falsification experiment](../04_Experiments/Retention%20falsification%20search.md). It covered 820 optimized configurations: passive and driven devices on complete, ring, ladder and cascade graphs with up to 12 states, at rh ≤ 4 and b ≤ 3. It was followed by equal-effort and hard-work-floor comparisons and larger rings.
 - *Question A.* No violation was found. The 40 largest ratios, all at b ≈ 0.03, recompute at 50 digits to at most 0.99686752. Away from weak coupling the ceiling falls steeply, for example to 0.26–0.68 at b ≥ 3.
-- *Question C.* Unexpectedly, at high work driven devices beat every passive device found. At (rh, b) = (0.5, 3) the values are 0.5585 against at most 0.5235; at (1, 3), 0.4455 against at most 0.413.
+- *Question C (historical search; withdrawn as evidence of a fuel advantage after the 29 November cap-free recheck).* At high work driven devices beat the restricted passive parameterization in this search. At (rh, b) = (0.5, 3) the values are 0.5585 against at most 0.5235; at (1, 3), 0.4455 against at most 0.413.
 - *Mechanism.* The driven winners act as input-steered counters: the two input values drive the ring in opposite directions, with cycle affinities of about 8–15.
 - *Status.* This is numerical evidence that C fails at fixed state count. It is not a separation over passive devices of unbounded size.
 - **Correction (29 Nov, late).** The evidence was an artefact of the passive parameterization (energy span ≤ 20 k_BT). Certified passive devices reach R = 0.5812 at (0.5, 3) and 0.4391 at (1, 3), at or above every driven value. Question C is open again, with no numerical evidence against it ([passive versus driven](Passive%20versus%20driven%20separation.md)).
