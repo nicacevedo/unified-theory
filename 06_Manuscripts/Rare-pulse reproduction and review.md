@@ -64,3 +64,17 @@ python 04_Experiments/plot_rare_pulse_review.py --out figures
 ```
 
 The script executes the unchanged primary rational certificate and verifies that the reconstructed exact per-cell square-score maxima equal the certificate's original values. It writes two vector PDFs and PNG previews. Figure 1 explains the equal posterior partition and the two separate asymptotic coefficients (order-only and kinetic-only); the 90% thresholds are separate necessary conditions, not an attained joint frontier. Figure 2 displays the entire two-label posterior-bias domain, the rational cell upper bounds and illustrative floating-point evaluation of the analytical envelope, and the unchanged three-label witnesses on a zero-baseline scale. Horizontal witness lines do not depend on the two-label bias parameter; the shaded region is not an attainable set. Neither figure supplies additional proof, a new numerical optimization, or a new theorem. The old design-search sweep is deliberately not plotted as a frontier.
+
+
+## Optional external-data and experimental-feasibility audit (13 December UTC)
+
+See [external data validation and experimental feasibility](../05_Research_Journal/External%20data%20validation%20and%20experimental%20feasibility%202026-12-13.md). External synthetic benchmark dwell records and one repository-labelled biological current trace were directly analyzed. Three published benchmark generator configurations and 200 randomized joint models were checked numerically. These checks support implementation of the shared age/arrival identities and illustrate the importance of testing statistical assumptions; they do not prove the theorems or establish experimental thermodynamic validity.
+
+```sh
+python 04_Experiments/validate_external_pulse_models.py
+python 04_Experiments/estimate_pulse_detection_effort.py 04_Experiments/check_reduced_certificate.py
+# Optional, network required, Node >=18:
+node 04_Experiments/analyze_public_pulse_traces.js
+```
+
+The first two Python scripts were run with committed-source hashes checked. The trace-statistics routines were run on pinned connector contents; the network wrapper was not run. The detection-effort calculation uses an exact stationary Poisson-equation variance and an illustrative asymptotic-normal confidence half-width, not a finite-sample guarantee. Real-data archives beyond the two accessible trace projects could not be downloaded in the research runtime. No empirical measurements of the actual certified pulse devices or their complete cost have been obtained. Primary mathematical scope, certificate and review PDF remain unchanged.
