@@ -53,3 +53,14 @@ These are optional, older checks; they are not all required to reproduce the pri
 | Held-sensor contrast | Introduction and §3 example | C and D | Does the pulse access contract differ even under the same effective rate ceiling? |
 
 Critical antecedents: Dobrynin–Stroujkova arXiv:2611.20248v1 S8/S9/S11, Gorle–Weissman arXiv:2610.27737v2 §12.3.1, Strasberg et al. 2017 Eq.107 (preprint version), Hellman–Cover and Leighton–Rivest. The [attribution review](../05_Research_Journal/Attribution%20and%20second-agent%20review%20disposition%202026-12-12.md) and previous originality notes document source-reading depth. A reviewer must separately assess originality, not infer it from the certificate. External expert review and target-journal editorial/typesetting decisions remain outstanding. The reviewer-provided local commits are not recovered by this branch.
+
+
+## Optional explanatory figures
+
+From the repository root, with NumPy 2.3.5 and Matplotlib 3.10.8 (tested CPython 3.13.5), run:
+
+```sh
+python 04_Experiments/plot_rare_pulse_review.py --out figures
+```
+
+The script executes the unchanged primary rational certificate and verifies that the reconstructed exact per-cell square-score maxima equal the certificate's original values. It writes two vector PDFs and PNG previews. Figure 1 explains the equal posterior partition and the two separate asymptotic coefficients (order-only and kinetic-only); the 90% thresholds are separate necessary conditions, not an attained joint frontier. Figure 2 displays the entire two-label posterior-bias domain, the rational cell upper bounds and illustrative floating-point evaluation of the analytical envelope, and the unchanged three-label witnesses on a zero-baseline scale. Horizontal witness lines do not depend on the two-label bias parameter; the shaded region is not an attainable set. Neither figure supplies additional proof, a new numerical optimization, or a new theorem. The old design-search sweep is deliberately not plotted as a frontier.
