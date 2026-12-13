@@ -1,4 +1,6 @@
-// Node >=18; optional network reproduction of public trace diagnostics.
+// Node >=18; pinned network or offline reproduction of public trace diagnostics.
+const fs = require("node:fs/promises");
+const pathUtil = require("node:path");
 // Statistical routines executed on GitHub connector file contents; this HTTP wrapper
 // was not executed in the restricted research runtime. No third-party packages.
 // Descriptive diagnostics, not formal goodness-of-fit p-values.
@@ -22,4 +24,26 @@ const inputs=[
     "1c8f61500b04691074869028805cbb13fe474f76"
   ]
 ];
-(async()=>{for(let i=0;i<inputs.length;i++){const [repo,path,sha]=inputs[i];const r=await fetch("https://api.github.com/repos/"+repo+"/git/blobs/"+sha,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub "+r.status);const blob=await r.json();const b=Buffer.from(blob.content,"base64");const hash=crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");if(hash!==sha)throw Error("blob mismatch");console.log(repo,path,JSON.stringify(i<2?dwellStats(b.toString("utf8")):traceStats(b.toString("utf8")),null,2))}})().catch(e=>{console.error(e);process.exitCode=1});
+function verifyBlob(b,sha){
+  const hash=crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+  if(hash!==sha)throw Error("blob mismatch: "+sha);
+  return b;
+}
+async function loadBlob(repo,sha,offlineDir){
+  if(offlineDir)return verifyBlob(await fs.readFile(pathUtil.join(offlineDir,sha)),sha);
+  const r=await fetch("https://api.github.com/repos/"+repo+"/git/blobs/"+sha,{headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw Error("GitHub "+r.status);
+  const blob=await r.json();
+  return verifyBlob(Buffer.from(blob.content,"base64"),sha);
+}
+async function main(){
+  const args=process.argv.slice(2);
+  if(args.length!==0 && (args.length!==2 || args[0]!=="--offline-dir"))throw Error("usage: node analyze_public_pulse_traces.js [--offline-dir DIRECTORY]");
+  const offlineDir=args.length?args[1]:null;
+  for(let i=0;i<inputs.length;i++){
+    const [repo,path,sha]=inputs[i];const b=await loadBlob(repo,sha,offlineDir);
+    console.log(repo,path,JSON.stringify(i<2?dwellStats(b.toString("utf8")):traceStats(b.toString("utf8")),null,2));
+  }
+}
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1});
+module.exports={loadBlob,verifyBlob,dwellStats,traceStats,inputs};

@@ -7,6 +7,7 @@
 \usepackage{graphicx}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
 \newcommand{\tht}{\theta}
 \newcommand{\RR}{\mathsf R}
 \newcommand{\CC}{\mathsf C}
@@ -19,7 +20,7 @@
 \setlength{\emergencystretch}{2em}
 \title{Exact thermodynamic memory and kinetic limits for rare-pulse prediction}
 \author{Authorship and affiliations to be confirmed before submission}
-\date{13 December 2026 --- final author-review version}
+\date{13 December 2026 --- revised author-review version}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,7 +44,22 @@ Fix thermal energy $\theta=k_BT$ and a positive acquisition cost $E_s$ for \emph
 \item[$\RR$ (resolved jumps).] Background and mark-resolved pulse channels have reciprocal support. Charge their medium heat by the specified log rate ratios, including the pulse ratios $(K_o)_{ij}/(K_o)_{ji}$. Parallel channels are resolved before summing.
 \item[$\CC$ (ideal collisions).] Each attempt uses a fresh finite unit, independent of memory conditional on source and mark, with law $k_o$. An instantaneous bijection of memory--unit labels, leaving the source and mark unchanged, induces $K_o$; there is no heat exchange during this transformation. Charge background driving, collision work and net unit free energy, with no recovery of correlations. For the converse allow optimistic outgoing conditional marginal credit; this is an accounting relaxation, not access to the hidden source. Attainment charges full incoming equilibrium-relative preparation and discards outgoing units. Unit spectra are fixed during an interaction; memory energies are source-independent and there is no residual interaction energy at its endpoints. Any separately charged nonnegative overhead only increases $P_m$.
 \end{description}
-Neither model prices source maintenance, permanent device preparation, clock, physical decoder, fabrication or control beyond the declared charges. A total effective exit ceiling bounds $-W_{ii}+f\sum_oO(x,o)[1-(K_o)_{ii}]$ for each $x,i$ in the statistical jump process, not microscopic intra-collision rates. The classes need not have nested feasible regions.
+Neither model prices source maintenance, permanent device preparation, clock, physical decoder, fabrication or control beyond the declared charges. A total effective exit ceiling bounds $-W_{ii}+f\sum_oO(x,o)[1-(K_o)_{ii}]$ for each $x,i$ in the statistical jump process, not microscopic intra-collision rates. The classes need not have nested feasible regions. Table~\ref{tab:boundary} summarizes the accounting boundary.
+\begin{table}[htbp]
+\centering\small
+\caption{Declared resources and exclusions. ``Not separate'' means the model does not independently price that resource, not that its physical cost is zero.}\label{tab:boundary}
+\begin{tabular}{@{}p{.35\linewidth}p{.28\linewidth}p{.28\linewidth}@{}}\toprule
+Resource & $\RR$ & $\CC$\\\midrule
+Acquisition and background & Attempt cost; medium heat & Attempt cost; driving work\\
+Pulse transformation & Resolved medium heat & Collision work\\
+Fresh-unit preparation & Not separate & Free energy; no-credit attainment\\
+Persistent labels & Counted & Counted\\
+Effective exits & Capped where specified & Capped where specified\\
+Microscopic write speed & Not resolved & Not bounded\\
+Clock, controller, readout & Not fully priced & Not fully priced\\
+Source maintenance, fabrication, initial preparation & Excluded & Excluded\\\bottomrule
+\end{tabular}
+\end{table}
 
 For a finite vector of nonnegative convex benefits $g_l$ on source posteriors, put $G_l(U)=\sum_i p_i g_l(U_{:i}^T/p_i)$. For Theorems 1 and 3 assume $g_l(\pi)=0$, global H\"older exponent $1/2<\beta\le1$ on the full simplex, and local flatness $g_l(\nu)=O(\norm{\nu-\pi}^{1+\alpha})$, $\alpha>0$, near $\pi$ on the closed convex hull of $\pi$ and $\nu_o e^{tQ}$, $t\ge0$. Define the closed normalized feasible region as the closure of the nonnegative downward set of $\log(P_{\rm ref}/B)G/B$ for $P\le B<P_{\rm ref}$, with fixed positive reference power $P_{\rm ref}$. Limits below are Hausdorff limits. Logarithms are natural, and reference rates and powers make their arguments dimensionless.
 
@@ -121,5 +137,9 @@ $\CC$ noisy, overhead & $\ge5.12958$ & $\ge2.69238$ & $\le9.96689\,10^{-5}$\\\bo
 Squared-score margins over the certified upper bounds are about 1.49\%, 10.93\% and 6.11\%, respectively. These are modest certified separations, not optimality gaps or observed device performance. The all-horizon result is an elementary corollary, not a distinct principal contribution.
 
 \section{Discussion and limitations}
-The finite-order and kinetic restrictions are exact leading limits over varying designs, not guarantees that optimal coefficients are approached quickly. A prior numerical design sweep explored feasible candidates, not global optima; its slow convergence does not imply slow convergence of the optimum. Stationary ensemble benefit also does not guarantee a per-run recording deadline. A three-label collision witness uses three-label units, nine joint configurations during each collision, ideal reversible preparation and ideal instantaneous swaps. Neither model bounds controller or factory resources. Rank-one reset kernels are not exact finite-time Markov propagators on the memory labels alone; hidden-state realization requirements are known \cite{wolpert}. Joint order--kinetic--affinity frontiers, finite-duration implementations and lifecycle costs remain open. These issues should not be treated as solved by the present effective models. Appendix~\ref{validation} provides external synthetic benchmark examples, numerical consistency checks, a descriptive real-trace model-mismatch diagnostic, and an exact model-based variance calculation for planning a potential experiment. The tested fixed recording chains capture much of the ideal statistical response but remain far below the limiting power-normalized coefficient at the tested rates. The finite-budget witnesses have small residual cost allowances. These findings motivate explicit model and apparatus validation; they are not experimental confirmation of the frontiers. The main contribution is the exact characterization within the stated mathematical classes. In particular, the observation interface changes the attainable low-power order, whereas memory cardinality and kinetics constrain its leading coefficient within the pulse interface. These distinctions motivate measuring the complete observation and control apparatus before transferring the results to a physical device.
+The finite-order and kinetic restrictions are exact leading limits over varying designs, not guarantees that optimal coefficients are approached quickly. In particular, the rare-state leakage and Gibbs weights in the attaining families vary with $f$. They need not describe a fixed device with bounded energies or fixed background dynamics.
+
+\paragraph{Fixed irreducible background.} To make the distinction precise, hold a finite irreducible $W$ fixed, with stationary row $\mu$, while allowing the kernels to vary with $f$. Marginalizing \eqref{age} gives $p=\int_0^\infty fe^{-ft}u e^{tW}\,dt=\mu+O(f)$ uniformly over $u$, by exponential mixing of $W$. Thus $\min_i p_i$ stays bounded away from zero. By Lemma~\ref{comparator}, $\norm{U-\pi^Tp}=O(f)$ uniformly in the kernels. For a centered bounded real mode $h$, $b_h=h^TU$ therefore satisfies $\sum_i b_{h,i}^2/p_i=O(f^2)$. The current-source mutual information also has order at most $f^2$, since $D(U\Vert\pi^Tp)\le\sum_{xi}(U_{xi}-\pi_xp_i)^2/(\pi_xp_i)$; future-source information is no larger by data processing. With $f\le B/E_s$, these are $O(B^2)$ upper bounds (with constants depending on the fixed $W,Q$). This consequence does not cover reducible backgrounds or families whose mixing or minimum stationary mass degenerates, and does not prove that unbounded energy span is necessary for every logarithmic-order construction.
+
+ A prior numerical design sweep explored feasible candidates, not global optima; its slow convergence does not imply slow convergence of the optimum. Stationary ensemble benefit also does not guarantee a per-run recording deadline. A three-label collision witness uses three-label units, nine joint configurations during each collision, ideal reversible preparation and ideal instantaneous swaps. Neither model bounds controller or factory resources. Rank-one reset kernels are not exact finite-time Markov propagators on the memory labels alone; hidden-state realization requirements are known \cite{wolpert}. Joint order--kinetic--affinity frontiers, finite-duration implementations and lifecycle costs remain open. These issues should not be treated as solved by the present effective models. Appendix~\ref{validation} provides external synthetic benchmark examples, numerical consistency checks, a descriptive real-trace model-mismatch diagnostic, and an exact model-based variance calculation for planning a potential experiment. The tested fixed recording chains capture much of the ideal statistical response but remain far below the limiting power-normalized coefficient at the tested rates. The finite-budget witnesses have small residual cost allowances. These findings motivate explicit model and apparatus validation; they are not experimental confirmation of the frontiers. The main contribution is the exact characterization within the stated mathematical classes. In particular, the observation interface changes the attainable low-power order, whereas memory cardinality and kinetics constrain its leading coefficient within the pulse interface. These distinctions motivate measuring the complete observation and control apparatus before transferring the results to a physical device.
 
