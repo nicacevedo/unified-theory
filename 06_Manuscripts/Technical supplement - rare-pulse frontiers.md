@@ -8,7 +8,7 @@ Use row generators Q and W on finite source and memory labels, source stationary
 
 Define ell=−sum_(x,i) (Q^T U)_(x,i) ln(U[x,i]/(π_x p_i)). Since the source semigroup preserves π and acts on U at fixed p, contraction of relative entropy gives ell>=0. It is also the source contribution to joint Shannon entropy rate. For a resolved memory channel with flux A_ij at fixed x and mark, its partial entropy production is sum over ordered i≠j of A_ij ln(A_ij/A_ji) (equivalently sum over unordered pairs of (A_ij−A_ji)ln(A_ij/A_ji)); nonnegative. Split log flux ratio into probability ratio and rate ratio, with mark factors cancelling. The former is its joint Shannon entropy contribution. In class R, summing channels and using stationarity yields P_m/θ=ell+sigma_W+f D(F||F^rev), where F(x,o,i,j)=U[x,i]O(x,o)K_o(i,j) includes null outcomes and is a probability law; F^rev(x,o,i,j)=F(x,o,j,i). Marginalize onto x,j to obtain J and U, then j to obtain u and p. Data processing gives P_m/θ>=f D(J||U)>=f D(u||p). No source-maintenance heat is included, even for nonreversible Q.
 
-In class C, let w_xo=π_x O(x,o), q_x=U[x,·]/π_x, k_o fresh unit distribution, q'_xo=q_x K_o and a_xo outgoing unit marginal. At each attempt the conditional input q_x tensor k_o is transformed by a bijection of memory/unit labels, with source/mark fixed, so H(q')−H(q)+H(a)−H(k)=I(M':unit'|x,o). Instantaneous entropy derivative from attempts equals f sum w [H(q')−H(q)+D(q'||q)] by expanding −sum(q'−q) ln q. Source contributes ell; background contributes sigma_W−Qout_W/θ. Their sum vanishes at stationarity. With fixed source-independent memory energies, mean memory energy change is zero. Background work plus collision work minus outgoing-minus-incoming unit energy is Qout_W; the remaining unit resource cost is θ f sum w[H(a)−H(k)]. Thus for optimistic conditional marginal outgoing credit,
+In class C the conditional outgoing marginal credit is an optimistic relaxation for the converse, not a claim that a controller without source access can recover this free energy. In class C, let w_xo=π_x O(x,o), q_x=U[x,·]/π_x, k_o fresh unit distribution, q'_xo=q_x K_o and a_xo outgoing unit marginal. At each attempt the conditional input q_x tensor k_o is transformed by a bijection of memory/unit labels, with source/mark fixed, so H(q')−H(q)+H(a)−H(k)=I(M':unit'|x,o). Instantaneous entropy derivative from attempts equals f sum w [H(q')−H(q)+D(q'||q)] by expanding −sum(q'−q) ln q. Source contributes ell; background contributes sigma_W−Qout_W/θ. Their sum vanishes at stationarity. With fixed source-independent memory energies, mean memory energy change is zero. Background work plus collision work minus outgoing-minus-incoming unit energy is Qout_W; the remaining unit resource cost is θ f sum w[H(a)−H(k)]. Thus for optimistic conditional marginal outgoing credit,
 
     P_m/θ=ell+sigma_W+f sum_xo w_xo [D(q'_xo||q_x)+I(M':unit'|x,o)].
 
@@ -103,29 +103,29 @@ Reproduction values (decimals for display only, assertions rational):
 - R: 16,300 cells, U_C=4.788208631229613e−7, U_G=2.52718024681545e−7. Reset witness normalized power upper 9.996125287220671e−5; min endpoint gap 9.58593495925558e−11 nats.
 - C: 16,000 cells, U_C=5.082121300549519e−7, U_G=2.6727035170763143e−7. Perfect-access reset/swap with full preparation and no credit: power upper 9.975073631666203e−5; min gap 1.4022261561059383e−8 nats. Noisy alignment .99 plus overhead .7θ per attempt: power upper 9.966883798093308e−5; min gap 1.9678002635271243e−9 nats. Total effective exit <2r in all three. The noisy witness is compared to a converse even allowing perfect access and zero extra overhead. All parameter values in the script and prior notes; no new design search.
 
-This strengthens the previous zero-horizon statement without invoking the negative-determinant pulse kernel. The R reset remains an ideal jump model; C uses instantaneous reversible swap on memory+unit and ideal reversible preparation. No finite-duration physical control theorem is supplied.
+This is the finite-horizon corollary to the finite-budget separation, without invoking the negative-determinant pulse kernel. The R reset remains an ideal jump model; C uses instantaneous reversible swap on memory+unit and ideal reversible preparation. No finite-duration physical control theorem is supplied.
 
 ## G. Reduced finite-budget converse and standard-library certificate
 
 All of F's statistical and thermodynamic necessary inequalities remain valid. We can eliminate frequency analytically instead of covering (f,z) in two dimensions. Work in dimensionless units r=θ=1, budget b>0 and acquisition price s>0; x=f/r in physical units, x_max=b/s. Use w=pz for signed rare mass to avoid collision with b. From cp<=1/2, x>=2w/(1−z). From the prior cost bound, P_m/(rθ)>=w atanh(z)+x p(1+z) L_I(t)/2 for t>1, where here the unscaled functions from F are L_R(t)=(t−1)ln t and L_C(t)=t ln t−t+1, t=2z/[x(1−z²)]. At t<=1 retain only the source loss. Since x p(1+z)t/2=w/(1−z), define the rescaled functions
 
-    l_R(t)=(1−1/t)ln t,
-    l_C(t)=ln t−1+1/t
+    ψ_R(t)=(1−1/t)ln t,
+    ψ_C(t)=ln t−1+1/t
 
 for t>=1, zero for t<=1. These are continuous, nonnegative and nondecreasing: derivatives on t>1 are (ln t+t−1)/t² and (t−1)/t². Then total normalized power including acquisition satisfies
 
-    b>=s x+w atanh(z)+w l_I(t)/(1−z)
-     >= w[2s+(1−z)atanh(z)+l_I(t_0(z))]/(1−z),
+    b>=s x+w atanh(z)+w ψ_I(t)/(1−z)
+     >= w[2s+(1−z)atanh(z)+ψ_I(t_0(z))]/(1−z),
 
 where t_0(z)=2z/[x_max(1−z²)] because x<=x_max. The constraints also give p<=p_*(z)=min(1/2,x_max(1−z)/(2z)) and w<=x_max/[2(1+x_max)]. Thus
 
     C_2=w z/(1−p)
       <= min(x_max z/[2(1+x_max)(1−p_*(z))],
-             b z(1−z)/[(1−p_*(z))(2s+(1−z)atanh(z)+l_I(t_0(z)))]).
+             b z(1−z)/[(1−p_*(z))(2s+(1−z)atanh(z)+ψ_I(t_0(z)))]).
 
 This is valid for all positive b,s and all finite rate two-state memories in the corresponding boundary. It can be loose; no global optimum or improved asymptotic law asserted. Endpoint p=0 or z=0 gives zero. z=1 excluded by source flips; f=0 gives zero by statistical independence under the autonomous source. No small-x tail needs separate treatment.
 
-For each bias cell [l,h] with l<1, p_*(z)<=p_*(l) (p_*(0)=1/2), t_0 increasing, z(1−z) has its exact maximum at the endpoint closest to 1/2 or at 1/2 if contained, and (1−z)atanh(z)>=(1−h)atanh(l). The first term uses h. All denominators positive by s>0 and the nonnegative bounds; evaluate all logs on lower endpoints, so h=1 is harmless. For l_C use max(0,lower_log(t)−1+1/t), for l_R the prefactor is nonnegative. Log intervals from F with ten terms suffice. Bound G_0 by the cell square bound times R_0(h). Take the maxima over exactly 100 equal cells for each class. There is no adaptive subdivision or sampled frequency grid.
+For each bias cell [l,h] with l<1, p_*(z)<=p_*(l) (p_*(0)=1/2), t_0 increasing, z(1−z) has its exact maximum at the endpoint closest to 1/2 or at 1/2 if contained, and (1−z)atanh(z)>=(1−h)atanh(l). The first term uses h. All denominators positive by s>0 and the nonnegative bounds; evaluate all logs on lower endpoints, so h=1 is harmless. For ψ_C use max(0,lower_log(t)−1+1/t), for ψ_R the prefactor is nonnegative. Log intervals from F with ten terms suffice. Bound G_0 by the cell square bound times R_0(h). Take the maxima over exactly 100 equal cells for each class. There is no adaptive subdivision or sampled frequency grid.
 
 [check_reduced_certificate.py](../04_Experiments/check_reduced_certificate.py) uses Python standard library fractions.Fraction and a separately implemented exact Gauss-Jordan solve of the full six-state joint generator for the same three reset witnesses (not the previous SymPy resolvent solver). It verifies fair source marginal, positive normalized joint law, exact stationarity, thermal detailed balance in C, and full power upper bounds. Then apply the two positive-series endpoint tests from F. The output (approximate decimal display only) was:
 
@@ -140,4 +140,4 @@ For each bias cell [l,h] with l<1, p_*(z)<=p_*(l) (p_*(0)=1/2), t_0 increasing, 
 | C perfect |5.362566531770707e-7|2.817375771992702e-7|9.975073631666203e-5|2.6416185261088462e-8|
 | C noisy, overhead |5.129584529351311e-7|2.6923815197115854e-7|9.966883798093308e-5|1.476708514011868e-8|
 
-All assertions passed. Executed bytes matched remote blob e12453699ed7f0a32e70f40af2547d4b5bcf429d. The lower bound on the difference in predictive information is the last column (rounded down if quoted) times y=exp(−2rτ); strict for every finite horizon. All witnesses unchanged. The new cover strengthens the earlier universal bounds and reduces the total cell count from 32,300 to 200; it is a simpler proof of the same finite-budget theorem, not a separate optimality result. The earlier certificate is preserved as regression evidence. The term "separately implemented" refers to code and algebra, not an independent external referee.
+All assertions passed. Executed bytes matched remote blob e12453699ed7f0a32e70f40af2547d4b5bcf429d. The lower bound on the difference in predictive information is the last column (rounded down if quoted) times y=exp(−2rτ); strict for every finite horizon. All witnesses unchanged. The new cover tightens the earlier numerical upper bounds and reduces the primary certificate from 32,300 cells to 200 intervals. It is a simpler proof of the same finite-budget theorem, not a separate optimality result. The older script still requires SymPy. The rescaled functions ψ_I(t) in this section and main §5 are L_I(t)/t for t≥1 (L_I in F), and zero below 1. The earlier certificate is preserved as regression evidence. The term "separately implemented" refers to code and algebra, not an independent external referee.
