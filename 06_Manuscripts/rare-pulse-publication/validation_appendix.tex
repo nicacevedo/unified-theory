@@ -1,0 +1,32 @@
+\section{Numerical checks and experimental feasibility}\label{validation}
+These checks test the numerical implementation and illustrate applicability limits; they do not replace the analytical converses or establish the physical realization of either cost model.
+
+\paragraph{External stochastic benchmarks.} We used three supplied continuous-time generators from the single-molecule kinetic benchmark \cite{gotz}, as archived in the participant repository \cite{hiddenmarkury}. They have two, three and four source states, respectively; the third and fourth source states of the four-state case share a mark distribution, as do the first two. The simulated level-1 dwell tables contain 1059 and 1070 durations. Their inverse mean durations are $0.25053$ and $0.17385\,\mathrm{s}^{-1}$, versus the configured $0.25$ and $0.17\,\mathrm{s}^{-1}$. This is a descriptive check on simulated records, not a censoring-corrected inference or a test on experimental molecules. We discretized the supplied Gaussian donor-intensity parameters to define fresh instantaneous marks; this proxy omits frame integration, bleaching, blinking and trace heterogeneity.
+
+For each generator we evaluated a fixed 25-label recording chain (24 rare stages), with forward rate four times the slow spectral decay rate, reciprocal ratio and reset noise both $0.002$, and $E_s=20\theta$. At four acquisition frequencies from $10^{-4}$ to $10^{-10}\,\mathrm{s}^{-1}$ we computed stationary laws and both cost models. The mark was selected by maximizing the ideal integral for the full-posterior benefit $g(\nu)=\sum_x(\nu_x-\pi_x)^2/\pi_x$ (the same mark maximizes the KL integral for these three examples). Table~\ref{tab:external} compares the numerical results at the smallest frequency. The denominators of its two types of fractions are different. This is not an optimization of the finite-power region. In particular, good statistical retention does not imply proximity to the asymptotic thermodynamic coefficient at a finite power.
+\begin{table}[htbp]
+\centering\small
+\caption{External synthetic benchmark generators, chi-square benefit. $I_o$ is the selected-mark ideal integral in seconds, $S=G/(f\rho_o I_o)$, and $E=\theta G\log(P_{\rm ref}/P)/(P I_o)$, with $P_{\rm ref}=1\theta/\mathrm{s}$. Numerical values at $f=10^{-10}\,\mathrm{s}^{-1}$, not certified optimum values.}\label{tab:external}
+\begin{tabular}{rrrrr}\toprule
+Source states & $I_o$ & $S$ & $E$ (\(\RR\)) & $E$ (\(\CC\))\\\midrule
+2 & 1.73034 & .88609 & .07060 & .07376\\
+3 & 2.30252 & .88522 & .05754 & .05955\\
+4 & 17.42955 & .87707 & .05946 & .06164\\\bottomrule
+\end{tabular}
+\end{table}
+In 200 additional seeded random full joint generators (2--5 source states, 2--6 memory labels, positive state-dependent reciprocal pulse kernels), comparison of a direct stationary solve with the centered Sylvester form of \eqref{age} gave maximum entrywise $\ell_1$ discrepancy $2.22\times10^{-15}$ (rounded up). The largest observed comparator error divided by $f^2$ was about $0.01855$; the resolved pulse KL inequality had no observed violation. These floating-point checks test sampled instances only, not uniform constants or all collision implementations.
+
+\paragraph{Model misspecification.} A repository-labelled biological patch-clamp current record associated with Deep-Channel \cite{celik} contains 10001 observations. Median thresholding gives estimated centered lag-one correlation $0.9694$ and lag-100 correlation $0.1661$, rather than the first-order stationary binary Markov extrapolation $0.0447$. Other thresholds give still larger discrepancies. The file lacks verified ground-truth state labels; its physical conditions and sampling rate were not independently matched. This is a descriptive negative control, not a formal rejection test or a diagnosis of hidden states. A physical application requires independent tests of stationarity, dwell distributions, temporal correlations and conditional observation noise before treating a binary measurement as a two-state source. No measured memory power is inferred from these traces.
+
+\paragraph{Experimental precision.} For a known decoder $m_i=\mathbb E[Y\mid M=i]$ of a finite-budget witness, define $s(y,i)=2ym_i-m_i^2$. Its stationary expectation is $C$. Write $\mathcal L$ for the six-state joint generator in units $r=1$, $\varpi$ for its stationary row, and $v=s-C$. Solve the Poisson equation $-\mathcal L g=v$, $\varpi g=0$. For this irreducible finite chain, the stationary continuous-time average has long-time variance coefficient $\Sigma=2\sum_i\varpi_i v_i g_i$ (obtained by integrating its stationary covariance). If $\Delta=C-U_C$ is the gap to the certified two-label square bound, a nominal normal-approximation 95\% half-width equal to $\Delta$ requires normalized duration $rT\approx1.96^2\Sigma/\Delta^2$. The stationary law and Poisson equation were solved by exact rational arithmetic. The conversion to duration is an asymptotic planning estimate, not a finite-sample confidence or power guarantee and not a lower bound over all estimators. It assumes known decoder and power, stationarity, and error-free continuous observation.
+\begin{table}[htbp]
+\centering\small
+\caption{Illustrative measurement effort for the unchanged certified witnesses. Additional overhead allowances are rounded down from the unused certified budget divided by $f$; the last is in addition to the already charged $0.7\theta$. They assume unchanged dynamics, not reoptimization.}\label{tab:effort}
+\begin{tabular}{lrrr}\toprule
+Witness & $rT$ & Expected attempts $fT$ & Extra cost / $\theta$\\\midrule
+\(\RR\) & $1.09\,10^{11}$ & $3.30\,10^5$ & .0128\\
+\(\CC\) perfect & $2.17\,10^9$ & $7.23\,10^3$ & .0748\\
+\(\CC\) noisy & $6.70\,10^9$ & $2.18\,10^4$ & .1018\\\bottomrule
+\end{tabular}
+\end{table}
+The rare-state stationary masses are approximately $(2.37,2.61,2.54)\times10^{-6}$, respectively. The measurement effort in Table~\ref{tab:effort} and the small residual budget emphasize the distinction between an exact effective-model separation and a physical performance demonstration. More informative initial physical experiments would test the source and recording models at measurable rates, with all acquisition, write, reset, timing and readout costs independently calibrated. The external data and numerical tests here do not measure the thermodynamic cost of any of the certified witnesses.
