@@ -1,0 +1,55 @@
+# Rare-pulse paper: reproduction and review guide
+
+Review package, 12 December 2026. This is not a peer-review endorsement. Theorems 1–3 are author proofs; Theorem 4 has an exact certificate and additional agent verification. The all-horizon result is a corollary. Mathematical scope frozen pending substantive objections.
+
+## Primary reproduction (no third-party dependencies)
+
+From the repository root at this review branch, run:
+
+```sh
+python --version
+git hash-object 04_Experiments/check_reduced_certificate.py
+python -I -S 04_Experiments/check_reduced_certificate.py
+```
+
+Tested in CPython 3.13.5, with isolated mode and site imports disabled. Do not use -O or PYTHONOPTIMIZE. Verified expected blob e12453699ed7f0a32e70f40af2547d4b5bcf429d. No installation required for this script. It covers 100 bias intervals per model (not samples of devices), then solves three six-state stationary generators with exact rational arithmetic. Every decision inequality is rational; displayed floats are for readability. Expected output:
+
+```text
+R bias cells 100 upper C 4.7425056205587593e-07 upper G0 2.4933537200640423e-07
+C bias cells 100 upper C 4.834242826548937e-07 upper G0 2.5414564805176337e-07
+R eta 1.0 P upper 9.996125287220671e-05 square 4.813189992545167e-07 G0 lower 2.528138840311375e-07 uniform gap 3.4785120247332885e-09
+C eta 1.0 P upper 9.975073631666203e-05 square 5.362566531770707e-07 G0 lower 2.817375771992702e-07 uniform gap 2.6416185261088462e-08
+C eta 0.99 P upper 9.966883798093308e-05 square 5.129584529351311e-07 G0 lower 2.6923815197115854e-07 uniform gap 1.476708514011868e-08
+```
+
+A successful run verifies the coded inequalities, not the validity of their analytical premises. Supplement F–G proves the domain cover, endpoint handling and log intervals; review it independently. The R and C cost accounting must not be interchanged. The script's upper bounds use the optimistic conditional outgoing marginal credit in C; its witnesses charge full incoming preparation and take no credit. Its rate ceiling is for effective state-changing hazards.
+
+## Optional regression environment
+
+The file [requirements-rare-pulse-regression.txt](../04_Experiments/requirements-rare-pulse-regression.txt) pins the numerical library versions documented in the earlier December 12 reproduction audit. The same versions are installed in the present runtime. This is a scoped direct-dependency version list, not a complete platform/transitive lockfile or a claim of a fresh full-suite run.
+
+```sh
+python -m venv .venv-pulse
+. .venv-pulse/bin/activate
+python -m pip install -r 04_Experiments/requirements-rare-pulse-regression.txt
+python 04_Experiments/check_finite_power_separation.py
+python 04_Experiments/check_three_state_finite_power.py
+python 04_Experiments/check_collision_finite_power.py
+python 04_Experiments/check_prediction_horizons.py
+python 04_Experiments/sweep_finite_power.py /tmp/rare-pulse-sweep.json
+```
+
+These are optional, older checks; they are not all required to reproduce the primary Theorem 4 certificate. The sweep may take longer than the interactive execution limit; it is a grid of feasible candidates, not a global optimizer. The earlier 84-row sweep reproduction was in two parts. See the [consolidation audit](../05_Research_Journal/Pulse%20manuscript%20consolidation%20and%20collision%20certificate%202026-12-12.md) for tested hashes, variants and omissions. The present continuation reran only the reduced script plus three exact four-state joint-balance checks of the illustrative two-label construction; no fresh full-suite run. The local second-agent continuous envelope slack script was not accessible.
+
+## Review map and claim checklist
+
+| Claim | Manuscript | Supplement | Critical review question |
+|---|---|---|---|
+| Exact unrestricted region | §2, Theorem 1 | A–C | Are the cost inequality and uniform comparator valid over every admitted topology and size? |
+| Fixed persistent order | §3, Theorem 2 | D and C | Do cuts, label counting and shared weights match exactly, including degenerate partitions? |
+| Fixed kinetic cap | §4, Theorem 3 | E and C | Does uniformization yield an outer bound without granting a clock, and does strict slack suffice? |
+| Positive-budget separation | §5, Theorem 4 | F–G | Do the necessary inequalities cover arbitrary finite rates, and do witness power and score comparisons use the same accounting? |
+| All finite horizons | §5, corollary | F–G | Do both endpoint gaps remain positive for the same fixed witness? |
+| Held-sensor contrast | Introduction and §3 example | C and D | Does the pulse access contract differ even under the same effective rate ceiling? |
+
+Critical antecedents: Dobrynin–Stroujkova arXiv:2611.20248v1 S8/S9/S11, Gorle–Weissman arXiv:2610.27737v2 §12.3.1, Strasberg et al. 2017 Eq.107 (preprint version), Hellman–Cover and Leighton–Rivest. The [attribution review](../05_Research_Journal/Attribution%20and%20second-agent%20review%20disposition%202026-12-12.md) and previous originality notes document source-reading depth. A reviewer must separately assess originality, not infer it from the certificate. External expert review and target-journal editorial/typesetting decisions remain outstanding. The reviewer-provided local commits are not recovered by this branch.
