@@ -78,3 +78,7 @@ node 04_Experiments/analyze_public_pulse_traces.js
 ```
 
 The first two Python scripts were run with committed-source hashes checked. The trace-statistics routines were run on pinned connector contents; the network wrapper was not run. The detection-effort calculation uses an exact stationary Poisson-equation variance and an illustrative asymptotic-normal confidence half-width, not a finite-sample guarantee. Real-data archives beyond the two accessible trace projects could not be downloaded in the research runtime. No empirical measurements of the actual certified pulse devices or their complete cost have been obtained. Primary mathematical scope, certificate and review PDF remain unchanged.
+
+## Final author-review paper
+
+Use [publication source and build guide](rare-pulse-publication/README.md). The 13-page draft includes the latest audit qualifications and additional optional `python 04_Experiments/check_pulse_collision_comparator.py` checks. The earlier review artifacts remain historical versions. The primary exact certificate and both figures are unchanged. No qualified independent review, public release, author declarations or submission performed.
