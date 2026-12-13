@@ -1,0 +1,37 @@
+# Rare-pulse prediction — publication-format local review candidate
+
+13 December 2026. Source snapshot 69fcd15f51c27ead52484d81fe491ba69c70478a. Baseline scientific branch e3356c4f63e6f787346ec5479caad0f9efa91e4b. Journal-neutral local review, not submission or peer review. Theorems 1–3 remain author proofs awaiting qualified independent review; Theorem 4 has an exact computational certificate and additional agent verification. The all-horizon result is a corollary. No principal theorem, witness parameter or mathematical scope changed.
+
+## Build from repository root
+
+```sh
+python -I -S 04_Experiments/check_reduced_certificate.py
+python -I -S 04_Experiments/estimate_pulse_detection_effort.py 04_Experiments/check_reduced_certificate.py
+python 04_Experiments/validate_external_pulse_models.py
+python 04_Experiments/plot_rare_pulse_review.py --out 06_Manuscripts/rare-pulse-publication
+cd 06_Manuscripts/rare-pulse-publication
+pdflatex -interaction=nonstopmode -halt-on-error rare_pulse_paper.tex
+pdflatex -interaction=nonstopmode -halt-on-error rare_pulse_paper.tex
+```
+
+Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, pdfTeX 1.40.26 tested. Only standard library needed for primary certificate and detection-effort script. Plot and numerical dependencies are optional for the primary certificate; no full transitive lock. Do not disable assertions. Optional trace diagnostics: node 04_Experiments/analyze_public_pulse_traces.js from root (network required; HTTP wrapper not previously executed). Figure PDFs generated from the committed script, not checked-in binaries.
+
+## Final verification and provenance
+
+All five TeX files were retrieved again from GitHub and matched the exact locally compiled Git blob hashes:
+
+| File | Git blob |
+|---|---|
+| rare_pulse_paper.tex | bfdbd27c3c4efa91ee335d7b82e59fcc19fc533c |
+| paper_main.tex | 6b98f28c6e5f92d2a611d1d5a1d95e206bf6dbab |
+| paper_proofs.tex | 8b4c5a81ab9f1df696b3d89a8c3a6595f73c191c |
+| paper_backmatter.tex | 077c1af582005f070be9466ccd7ed83abfc173af |
+| validation_appendix.tex | 3b28d66a7fe374076c9621982fe92d9daba4d73d |
+
+Fresh exact certificate and Poisson-equation diagnostic reruns passed; external-generator numerical output and detection-effort output byte-identical to prior logs. Plot regeneration reruns certificate and exact cell maximum checks. Executed local script Git blobs match the previously verified repository blobs: e12453699ed7f0a32e70f40af2547d4b5bcf429d (certificate), 7d279b39509c11cca7a1e3510f0c758bb583aad8 (plot), 0359d8064a35dff296f7db103df52f9e670919f3 (models), e8967046c2b261f515ae2678a947de402c58ee70 (effort). No full historical suite rerun. Compiled twice after source split, 12 pages, no unresolved references or overfull warnings; rendered all pages and inspected layout. Final local PDF SHA-256 e0d9c6fc85a504236af459208873efddba10f462b7de3b83c34d7faa437a27ab. Standalone 19-file source/figures/scripts/logs/PDF review ZIP SHA-256 59e35ca3262d18f86fa81b2f563a857611cf61df59fa275137c4e3763697eb2d. Binary artifacts delivered in conversation rather than checked into Git. Rebuilds can have different PDF metadata timestamps; source and calculations are pinned.
+
+Added appendix E on external synthetic generators, a descriptive model-mismatch diagnostic using a repository-labelled biological trace, 200 randomized checks and exact stationary variance for experimental planning. It is supplementary evidence, not an experimental demonstration of thermodynamic optima. Discuss slow coefficient approach and modest physical overhead margins. Reconfirmed source metadata for Götz et al. (2022), Celik et al. (2020), and the pinned Dobrynin–Stroujkova v1 / Gorle–Weissman v2 records; no new full proof or priority audit. See [external-data audit](../../05_Research_Journal/External%20data%20validation%20and%20experimental%20feasibility%202026-12-13.md).
+
+## Local review gate
+
+Report each objection by theorem/equation/page, explicit assumption or missing step, counterexample where possible, severity (blocking / substantive / editorial), and minimum correction. Independently derive the R/C resource identities; uniform comparator and remainder; label partition and kinetic uniformization/attainment; reduced two-state bounds and rational cell cover; exact witness feasibility, horizon corollary, and variance diagnostic. Compare close primary sources theorem by theorem. Check the publication candidate against the [canonical manuscript](../Exact%20thermodynamic%20memory%20and%20kinetic%20limits.md) and [full supplement](../Technical%20supplement%20-%20rare-pulse%20frontiers.md). A passing script does not prove its analytical premises. Author-approved authorship, affiliations, contributions, funding, conflicts, AI-use disclosure as applicable, data/code licensing and public archiving, journal selection and formatting still outstanding. Do not add more results unless resolving a substantive defect. Preserve local reviewer commits 5ab119e and 2ceff4b before reconciliation; they have not been recovered. No merges, external contact or submission performed.
