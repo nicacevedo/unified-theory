@@ -96,7 +96,7 @@ For multiple scalar-mode scores, define c_l^σ(z)=(1/r)Σ_(j=1)^mσ (z_(j−1)�
     down { (w_+ c^+(z^+) + w_− c^−(z^−))/θ :
            m_++m_−≤K−1, w_±≥0, w_++w_−≤1 }.
 
-Each sign partition is shared across all task coordinates; an empty partition gives zero. This is a compact set, not asserted convex at fixed K (mixing consumes memory labels). For a scalar score all weight can be assigned to a best sign. If a=0, the coefficient is zero. K=1 gives zero benefit.
+Each sign partition is shared across all task coordinates; an empty partition gives zero. This is a compact set, not asserted convex at fixed K (mixing consumes memory labels). For a scalar score all weight can be assigned to a best sign. If a=max(a_+,a_−)=0, the coefficient is zero. K=1 gives zero benefit.
 
 Proof core: let b=h^T U, v=h^T J. Exact stationary identities pW=f(p−u), (r+f)b=bW+fv. For a sign and threshold z>0, let S={i:σm_i≥z}. Inflow from outside S has signed posterior below z, outflow from inside has posterior at least z. Thus (σ b W)(S)≤z(pW)(S), and
 
@@ -124,6 +124,8 @@ Hence C_square=w_1²/[p_1(1−p_1)], and the record posterior tends to η(1−2�
     η² d/[θ(r+d)²].
 
 For fixed finite horizon τ, the corresponding information coefficient is Φ(e^(−rτ)η d/(r+d))/(θ d). Both are strictly positive. Any fixed effective ceiling Γ>0 allows such a device by choosing 0<d<Γ and then sufficiently small f; max_i(−W_ii)+f<Γ. This demonstrates logarithmic order already with two pulse labels under a fixed effective rate cap. It is a specialization of the existing attainment proof, not a new theorem or a claim of finite-duration control. The held-sensor S8 theorem instead requires W_Z acting continuously without observation-triggered jumps; its two-label quadratic order is compatible with this example. For that model, S9's three-label construction changes the asymptotic order; in the pulse model additional labels improve coefficients within the same order. The paper's finite-budget separation in §5 is not the held-sensor hierarchy.
+
+A restricted service-level implication follows immediately. Fix a nonzero alignment, finite prediction horizon, positive acquisition price and a fixed held-sensor exit ceiling. Along the two-label pulse construction, G_τ=Θ(P/ln(P_ref/P)). No two-label memory-only held-sensor family in S8's class can retain a fixed positive fraction of this G_τ with total power at most a fixed multiple of P as P↓0: S8 would bound its benefit by O(P²), and the ratio to the pulse benefit tends to zero. This is an obstruction to such a resource-preserving substitution under the declared interfaces and accounting boundaries, not a statement about full physical simulation, unrestricted held-sensor rates, additional readable sensor states, or implementations with different apparatus costs. It uses an existing theorem and an existing attainment example, not a new independent result.
 
 ## 4. Kinetic ceiling independent of memory order
 
@@ -254,7 +256,7 @@ Stable source identifiers and versions are collected below. This is the review b
 - Hellman, M. E., and Cover, T. M. (1970). Learning with finite memory. *Annals of Mathematical Statistics* 41, 765–782. https://doi.org/10.1214/aoms/1177696958
 - Tsuji, H. (1974). Doctoral dissertation on interaction between nonstationary stochastic environments and automata (Japanese), Osaka University. https://hdl.handle.net/11094/727
 - Leighton, F. T., and Rivest, R. L. (1986). Estimating a probability using finite memory. *IEEE Transactions on Information Theory*. https://doi.org/10.1109/TIT.1986.1057250
-- Still, S., et al. (2012). Thermodynamics of prediction. *Physical Review Letters* 109, 120604. https://doi.org/10.1103/PhysRevLett.109.120604
+- Still, S., Sivak, D. A., Bell, A. J., and Crooks, G. E. (2012). Thermodynamics of prediction. *Physical Review Letters* 109, 120604. https://doi.org/10.1103/PhysRevLett.109.120604
 - Govern, C. C., and ten Wolde, P. R. (2014). Optimal resource allocation in cellular sensing systems. *PNAS*. https://doi.org/10.1073/pnas.1411524111
 - Horowitz, J. M., and Esposito, M. (2014). Thermodynamics with continuous information flow. *Physical Review X* 4, 031015. https://doi.org/10.1103/PhysRevX.4.031015
 - Monte, D., and Said, M. (2014). The value of (bounded) memory in a changing world. *Economic Theory* 56, 59–82. https://doi.org/10.1007/s00199-013-0771-1
@@ -266,7 +268,7 @@ Stable source identifiers and versions are collected below. This is the review b
 - Garner, A. J. P. (2021). The fundamental thermodynamic bounds on finite models. *Chaos* 31, 063131. https://doi.org/10.1063/5.0044741 ; https://arxiv.org/abs/1912.03217v3
 - Malaguti, G., and ten Wolde, P. R. (2021). Theory for the optimal detection of time-varying signals in cellular sensing systems. *eLife*. https://doi.org/10.7554/eLife.62574
 - Chatterjee, K., Guryev, K., and Hu, T.-W. (2022). Bounded memory in a changing world: Biases in behaviour and belief. *Journal of Economic Theory* 206, 105556. https://doi.org/10.1016/j.jet.2022.105556
-- Tjalma, A. J., et al. (2023). Trade-offs between cost and information in cellular prediction. *PNAS*. https://doi.org/10.1073/pnas.2303078120 ; preprint https://arxiv.org/abs/2301.03964
+- Tjalma, A. J., Galstyan, V., Goedhart, J., Slim, L., Becker, N. B., and ten Wolde, P. R. (2023). Trade-offs between cost and information in cellular prediction. *PNAS*. https://doi.org/10.1073/pnas.2303078120 ; preprint https://arxiv.org/abs/2301.03964v1
 - Nagase, R., and Sagawa, T. (2024). Thermodynamically optimal information gain in finite-time measurement. *Physical Review Research* 6, 033239. https://doi.org/10.1103/PhysRevResearch.6.033239
 - Gorle, A., and Weissman, T. (2026). Information, estimation, and prediction for discrete memoryless channels via Poissonization. arXiv:2610.27737v2, 21 October 2026. https://arxiv.org/abs/2610.27737v2
 - Dobrynin, A. V., and Stroujkova, A. (2026). Logarithmic thermodynamic cost of prediction from rare observations. arXiv:2611.20248v1, 15 November 2026. https://arxiv.org/abs/2611.20248v1
