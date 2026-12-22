@@ -6,3 +6,4 @@ import RarePulse.LogBridge
 import RarePulse.EnvelopeBridge
 import RarePulse.SeparationBridge
 import RarePulse.TwoLabelModel
+import RarePulse.SourceLoss

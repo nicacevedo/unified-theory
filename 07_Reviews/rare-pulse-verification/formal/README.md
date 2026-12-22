@@ -6,9 +6,10 @@ No change to manuscript. This package begins L0–L2 in the parent LEAN.md.
 declarations use only propext, Classical.choice and Quot.sound, and leanchecker
 replays every module. See [local-run-2026-12-22.md](local-run-2026-12-22.md).
 This verifies the listed statements only. Theorem 4 is **conditional**: for a
-stationary two-label memory the entrance and resolvent inequalities are derived, but
-the total-power inequality (`PowerBound`) is still a hypothesis, and the witness
-charge formulas are definitions. Theorems 1–3 are not formalized.
+stationary two-label memory the entrance and resolvent inequalities and
+the source-loss part of the power inequality are derived. The pulse-cost lower
+bound (`PulseBound`) and the accounting inequality 20x + ℓ + pulse charge ≤ b are
+still hypotheses, and the witness charge formulas are definitions. Theorems 1–3 are not formalized.
 Earlier failed attempts: [ci-attempt-1.md](ci-attempt-1.md) and GitHub run of
 4b77ab0 (two proof-script errors, repaired in 3307661 without changing a statement).
 
@@ -66,7 +67,8 @@ The original sharper certificate and precise numbers remain unchanged.
 | D2 information ratio | phi_upper, twoLabelInfo_le | Φ(m) ≤ m²R₀(z) for 0 ≤ m ≤ z < 1, from the power series and log 2 < 0.694; hence G₀ ≤ C·R₀(z) for a two-label fair-source law. |
 | D3 with real logarithms | phi_lower, realCost_le, infoG_ge | Charge formulas evaluated with Real.log are below the budget; I(Y;M) ≥ A₁+A₂ for the exact witness law. |
 | Theorem 4, conditional | separation, separation_reciprocal, separation_collision, separation_collision_noisy | Each witness exceeds every competitor satisfying `TwoLabelScalars` in squared score (by 2·gap) and in I(Y;M) at τ=0 (by gap). |
-| Theorem 4 for the model, conditional on power | model_converse, model_separation | Includes empty labels and zero bias. Only remaining premise on the competitor: `PowerBound`. |
+| Theorem 4 for the model, conditional on power | model_converse, model_separation | Includes empty labels and zero bias. Premise on the competitor: `PowerBound`, reduced further in the next row. |
+| Appendix A/D, source loss ℓ | labelLoss_eq, sourceLoss_nonneg, sourceLoss_ge, sourceLoss_closed, powerBound_of_pulse, model_separation_of_pulse | From the definition of ℓ: each occupied label contributes exactly (mass)(bias)atanh(bias), so ℓ ≥ w·atanh z with equality only if the other label contributes zero; the displayed closed form follows when both labels are occupied. Not proved here: that ℓ is the relative-entropy contraction rate, or that the physical charge decomposes as assumed in `powerBound_of_pulse`. |
 | D4 horizon | endpoint_gap, horizon_gap | Explicitly conditional on normalized witness/competitor series inequalities. Positivity for finite tau only. |
 | D1 and rest of Theorems 1–4 | None | Not formalized; existing mathematical proof and independent specialist audit remain necessary. |
 
@@ -114,7 +116,7 @@ directions, **conditional on** D1's analytical inequalities and the model
 charge identities. The rational-to-real
 log bridge, the continuous envelope and the conditional separation are now
 proved in Lean. The next formal target is
-`PowerBound`: source information loss ℓ ≥ w·atanh z, and the pulse-cost lower bounds
-for R (forward/reverse flow) and C (conditional KL), from explicit charge definitions.
+`PulseBound` for R (forward/reverse flow) and C (conditional KL), and the accounting
+inequality, from explicit charge definitions.
 The physical accounting stays a modelling premise. Nothing here
 implies novelty, empirical applicability or independent peer review.
