@@ -1,0 +1,7 @@
+PASS certified KT=20, epsilon=.005 threshold R in (2.4923, 2.4924); entropy target [1.95851777362585, 1.95851777362585]
+PASS 12 rational gate schedules, exact endpoint KL and pointwise reference-path rate envelope.
+PASS four-state witness-specific concentration chi = 1305319.5951925328 KT lower [6916002.77340887, 6916002.77340887]
+PASS chord envelope for 200 rational field multipliers.
+PASS finite-slew log work [-0.000286100309106871, -0.000276657794899243] midpoint error 4.721257103814019e-06 max slew 10.0 duration 0.67
+Terminal added-mode state y [-0.00341104634457173, -0.00341104634457173] not equal to zero: zero differential drive/effort afterward relaxes it without changing modeled D.
+PASS uniform gap threshold [0.310115243148776, 0.310115243148776]
