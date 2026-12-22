@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+lean --version
+lake --version
+python -I -S independent_certificate.py
+# Verify generated inputs are precisely the independently derived fractions.
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cp independent_certificate.py "$tmp/"
+mkdir "$tmp/RarePulse"
+python -I -S "$tmp/independent_certificate.py" --emit
+diff -u RarePulse/WitnessData.lean "$tmp/RarePulse/WitnessData.lean"
+lake build
+# Re-elaborate modules to produce their explicit transitive axiom reports.
+for file in Bridges Arithmetic WitnessData CellBridge; do
+  lake env lean "RarePulse/$file.lean" 2>&1 | tee "$tmp/$file.log"
+done
+python - "$tmp" <<'PY'
+import sys,re,pathlib
+p=pathlib.Path(sys.argv[1]); found=set()
+for log in p.glob("*.log"):
+    s=log.read_text()
+    if re.search(r"\b(sorryAx|ofReduceBool|_native|native_decide)\b", s):
+        raise SystemExit("forbidden proof dependency in "+str(log))
+    for name,body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s,re.S):
+        found.add(name)
+        unexpected=set(x.strip() for x in body.split(",") if x.strip())-{"propext","Classical.choice","Quot.sound"}
+        if unexpected: raise SystemExit(f"{name}: unexpected axioms {unexpected}")
+    found.update(re.findall(r"'([^']+)' does not depend on any axioms",s))
+required={"RarePulse."+n for n in (
+  "endpoint_gap","horizon_gap","partition_deficit","zero_end_deficit","partition_cauchy",
+  "logSeriesBounds","log_dyadic","log_reciprocal","log_two_bound","cellsR","cellsC",
+  "witness0_certificate","witness1_certificate","witness2_certificate","closed_cells",
+  "psiR_mono","psiC_mono","ratio_upper")}
+if required-found: raise SystemExit(f"Missing axiom reports: {required-found}")
+print("PASS: all required axiom reports present; only allowed axioms")
+PY
+lake env leanchecker RarePulse

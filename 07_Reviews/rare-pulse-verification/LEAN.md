@@ -1,8 +1,8 @@
-# Lean 4 formalization plan — proposed, not executed
+# Lean 4 formalization plan — initial implementation, compilation pending
 
 Recommendation: yes, use Lean selectively on this paper. Highest immediate value is in the finite-budget certificate and algebraic implications; the genuinely difficult universal statistical, thermodynamic and asymptotic arguments require much larger formalization. Neither a passing Lean file for a small identity nor a translated Python computation certifies the entire paper.
 
-Status at this handoff: Lean, Lake and elan were not installed in the review runtime. No Lean code has been compiled, no kernel proof has been produced, and no Lean version or mathlib commit is falsely pinned. The local agent should create a separate formalization project/worktree, follow the official setup instructions, select a compatible stable Lean/mathlib release, and record the exact resolved lean-toolchain, lakefile and lake-manifest.json before claiming reproducibility. Use the official [mathlib project guide](https://leanprover-community.github.io/install/project.html), [proof-validation reference](https://lean-lang.org/doc/reference/latest/ValidatingProofs/), and [axioms reference](https://lean-lang.org/doc/reference/latest/Axioms/). These were consulted for the plan, not for a proof.
+Status of the original handoff (historical): Lean, Lake and elan were not installed in the review runtime. No Lean code has been compiled, no kernel proof has been produced, and no Lean version or mathlib commit is falsely pinned. The local agent should create a separate formalization project/worktree, follow the official setup instructions, select a compatible stable Lean/mathlib release, and record the exact resolved lean-toolchain, lakefile and lake-manifest.json before claiming reproducibility. Use the official [mathlib project guide](https://leanprover-community.github.io/install/project.html), [proof-validation reference](https://lean-lang.org/doc/reference/latest/ValidatingProofs/), and [axioms reference](https://lean-lang.org/doc/reference/latest/Axioms/). These were consulted for the plan, not for a proof.
 
 ## Staged targets
 
@@ -24,3 +24,7 @@ Status at this handoff: Lean, Lake and elan were not installed in the review run
 - Stop at the smallest coherent independently checked target, commit the actual files and build log, and record blockers. No fabricated proof status. Continue author-independent proof and literature assessment in parallel. Lean cannot certify empirical applicability, physical implementation, originality or appropriateness of the model.
 
 Priority recommendation: L0–L2 first, then L3 and A1/threshold-cut lemmas. Existing exact Python certificates already provide substantial arithmetic confidence; the added value of Lean is machine-checked correspondence between analytical premises, domain coverage and the final claims. No manuscript revision authorized by this plan.
+
+## Implementation update (2026-12-22)
+
+See [formal/README.md](formal/README.md). A separate independent exact rational certificate has run successfully; the source of an initial Lean project, explicit pinned dependency manifest and axiom-checking runner are now supplied. Lean compilation and formal proof status remain pending until verified by actual tool output. The original paper and previous exact certificate are unchanged.
