@@ -1,0 +1,107 @@
+Reproducibility log — 2026-12-22. All inputs blob-hash checked; ref/path/SHA mapping in source_snapshot.json.
+Python 3.12.16
+v24.24.0
+SymPy 1.14.0 NumPy 2.3.5 SciPy 1.17.0
+
+--- inherited control; exit 0 ---
+PASS exact symbolic two-dimensional reduction
+PASS 5000 prefixes: max full/reduced discrepancy 6.394884621840902e-14 min computed margin 3.894266204691976e-52
+CERTIFIED unloaded delta 0.1 H 3.2 logical 0.26785307377463635 reuse 0.2995224140449611 hold 0.00032100823288214154 work/M [1.2615115983959688, 0.9911125875428138] reset uncertainty <= 1.2884975598e-90
+CERTIFIED unloaded delta 0.01 H 5.02 logical 0.029696803804220157 reuse 0.03622515791286581 hold 5.0201021613107e-08 work/M [1.0296013531539796, 0.9999010146171762] reset uncertainty <= 1.383505805539541e-81
+CERTIFIED unloaded delta 0.001 H 7.002 logical 0.0029969964390650014 reuse 0.0039061297753619187 hold 7.002001004050741e-12 work/M [1.0029960013353316, 0.9999990010014962] reset uncertainty <= 1.4855280471424564e-72
+CERTIFIED loaded delta 0.01 H 5.02 logical 0.02968069543141278 reuse 0.03620978058185482 hold 6.357283136571115e-08 work/M [1.029601334130858, 1.0296004065784876, 0.9999010146142556, 0.9999010144221256] reset uncertainty <= 3.228180212928532e-81
+CERTIFIED loaded delta 0.001 H 7.002 logical 0.0029968304135660575 reuse 0.0039059652258641047 hold 8.724120753185355e-12 work/M [1.0029960013333417, 1.0029960003408156, 0.9999990010014962, 0.9999990010014942] reset uncertainty <= 3.466232109999065e-72
+CERTIFIED gated 3-state delta 0.1 logical 0.010000994161947854 reuse 0.010000994161947854 hold 5.999995275009096e-08 endpoint uncertainty <= 1.53e-97
+CERTIFIED gated 3-state delta 0.01 logical 0.00010000000099994991 reuse 0.00010000000099994991 hold 5.999999999995497e-16 endpoint uncertainty <= 1.96602e-95
+CERTIFIED gated 3-state delta 0.001 logical 1.000000000001e-06 reuse 1.000000000001e-06 hold 6e-24 endpoint uncertainty <= 1.2582906e-93
+
+--- inherited effort; exit 0 ---
+CERTIFIED chemical coarse-minus-singletons work enclosure: -0.0002688427764922814 -0.0002688427764922813
+two-pulse chemical witness: coarse 0.3461230453021106 fine 0.3463918880786029 common means [1.0912236067554657, 1.0056552881860117]
+PASS 200 switched nonlinear-work comparisons: max residual 1.1796119636642288e-16 max curvature error/bound 0.18077871866580478
+
+--- inherited frontier; exit 0 ---
+  activity=1.129787141 EP=41.439867 speed_bound=0.54919384 activity_uncertainty<=3.22e-89
+original  loaded=False d=0.1 H=3.2 logical=0.2678530738 reuse=0.299522414 hold=0.0003210082329 M=36.8414 Espan=13.8155 meanW=41.4949 peakH=3.2000003e+10 bound=0 hold_bound=0 TV_uncertainty<=5.28e-89
+  activity=1.2717512 EP=20.900234 speed_bound=0.22912792 activity_uncertainty<=2.51e-90
+amplitude loaded=False d=0.1 H=3.2 logical=0.3073377898 reuse=0.3215517204 hold=0.01948519705 M=20.9825 Espan=10.4913 meanW=20.9456 peakH=1.3824038e+08 bound=0.68613889 hold_bound=0.18405556 TV_uncertainty<=4.13e-91
+  activity=1.157554836 EP=29.42388 speed_bound=0.23246171 activity_uncertainty<=1.49e-92
+kinetic   loaded=False d=0.1 H=3.2 logical=0.3349875032 reuse=0.3514173392 hold=0.003711995448 M=27.7849 Espan=8.18869 meanW=29.4836 peakH=13824384 bound=0.87894475 hold_bound=0.17424444 TV_uncertainty<=2.58e-92
+  activity=1.014798941 EP=74.758445 speed_bound=3.551556 activity_uncertainty<=2.89e-80
+original  loaded=False d=0.01 H=5.02 logical=0.0296968038 reuse=0.03622515791 hold=5.020102161e-08 M=73.6827 Espan=27.631 meanW=74.7696 peakH=5.02e+20 bound=0 hold_bound=0 TV_uncertainty<=5.67e-80
+  activity=1.028335443 EP=32.715012 speed_bound=3.1160392 activity_uncertainty<=6.9e-85
+amplitude loaded=False d=0.01 H=5.02 logical=0.03774641751 reuse=0.04380834742 hold=0.0001989984704 M=36.8414 Espan=18.4207 meanW=32.7184 peakH=1.004e+14 bound=0.06260001 hold_bound=0.01414042 TV_uncertainty<=1.35e-86
+  activity=1.019090956 EP=45.554614 speed_bound=3.2002359 activity_uncertainty<=5.34e-89
+kinetic   loaded=False d=0.01 H=5.02 logical=0.04011462349 reuse=0.04638334043 hold=2.020840575e-05 M=49.2706 Espan=13.8155 meanW=45.5583 peakH=1.004e+12 bound=0.0847012 hold_bound=0.014042201 TV_uncertainty<=1.06e-88
+  activity=1.001497999 EP=110.68694 speed_bound=6.0585094 activity_uncertainty<=3.05e-71
+original  loaded=False d=0.001 H=7.002 logical=0.002996996439 reuse=0.003906129775 hold=7.002001004e-12 M=110.524 Espan=41.4465 meanW=110.69 peakH=7.002e+30 bound=0 hold_bound=0 TV_uncertainty<=6.09e-71
+  activity=1.002879916 EP=45.165823 speed_bound=5.6411092 activity_uncertainty<=2.22e-79
+amplitude loaded=False d=0.001 H=7.002 logical=0.003884991561 reuse=0.004786143889 hold=1.998718574e-06 M=52.0028 Espan=26.0014 meanW=45.1664 peakH=3.8426976e+19 bound=0.0061529592 hold_bound=0.0012870003 TV_uncertainty<=4.43e-82
+  activity=1.001960097 EP=62.93341 speed_bound=5.7543137 activity_uncertainty<=2.17e-85
+kinetic   loaded=False d=0.001 H=7.002 logical=0.004062591062 reuse=0.004968547777 hold=1.430029365e-07 M=69.7101 Espan=19.0936 meanW=62.934 peakH=3.8426976e+16 bound=0.0083948624 hold_bound=0.0012860103 TV_uncertainty<=4.33e-85
+  activity=1.003109638 activity_uncertainty<=1.09e-78
+amplitude loaded=True  d=0.001 H=7.002 logical=0.003919988594 reuse=0.004821123172 hold=2.979439552e-06 M=53.3891 Espan=26.0014 meanW=46.5554 peakH=7.6853952e+19 bound=0.0061539592 hold_bound=0.0022882863 TV_uncertainty<=2.07e-81
+  activity=1.001957888 activity_uncertainty<=1.48e-84
+kinetic   loaded=True  d=0.001 H=7.002 logical=0.004074366805 reuse=0.004980521225 hold=1.781488799e-07 M=71.0964 Espan=19.0936 meanW=64.324 peakH=7.6853952e+16 bound=0.0093948625 hold_bound=0.0012860105 TV_uncertainty<=2.02e-84
+PASS all rational probability certificates and resource-bound checks
+
+--- inherited rare; exit 0 ---
+{
+  "stationaryModels": 88,
+  "exactTwoStateModels": 48,
+  "perfectSensorModels": 48,
+  "maxTwoStateBiasOverBound": 0.9999999877916521,
+  "maxJointCapacityOverBound": 0.021273010561177242,
+  "maxEntropyResidual": 0
+}
+
+--- inherited pulse; exit 0 ---
+24 exact full-chain and resolvent comparisons; flux identities passed
+3 positive-reverse-rate coefficient limits checked numerically
+16 exact directed-block formula checks passed
+q= 0.5 Riemann sums= [0.0599749745039639, 0.06287024492193931, 0.06363856441583726, 0.06383359821703452] integral= 0.06389887617045381
+q= 1.0 Riemann sums= [0.2594205336157826, 0.2757521769191106, 0.28032747004240294, 0.28151355382682963] integral= 0.28191366384163874
+opposite-parity uniform coupling checked exactly
+
+--- inherited finite; exit 0 ---
+48 exact stationary models; posterior cut checks: 168
+20 exact directed moment and optimal square-score partition checks
+3 exact reciprocal access-witness checks
+K= 2 f=1e-8 normalized square benefit 0.0447556 limit 0.25
+K= 2 f=1e-20 normalized square benefit 0.09575602 limit 0.25
+K= 2 f=1e-60 normalized square benefit 0.16536959 limit 0.25
+K= 4 f=1e-8 normalized square benefit 0.05119328 limit 0.375
+K= 4 f=1e-20 normalized square benefit 0.11756431 limit 0.375
+K= 4 f=1e-60 normalized square benefit 0.22179129 limit 0.375
+K= 8 f=1e-8 normalized square benefit 0.04038237 limit 0.4375
+K= 8 f=1e-20 normalized square benefit 0.1008574 limit 0.4375
+K= 8 f=1e-60 normalized square benefit 0.21404149 limit 0.4375
+All checks passed; finite-power examples are not optimizations.
+24 exact uniformization mixture/remainder checks
+18 exact rate-capped stage checks
+
+--- inherited finite_ind; exit 0 ---
+Test 1 (posterior-cut + Abel, exact at every f): 3993 random memories, violations=0, max rel excess=-4.02e-12
+         vs optimal partition of same order: violations=0, max rel excess=-5.18e-05
+Test 2 (rate-capped count-mixture bound): violations=0, max C_M/bound=0.8348
+  K=2: squared partition optimum=0.25 vs (1-1/K)/2=0.250000
+  K=3: squared partition optimum=0.33333333333333337 vs (1-1/K)/2=0.333333
+  K=5: squared partition optimum=0.4 vs (1-1/K)/2=0.400000
+
+  K=2 log coefficient 0.131161335 fraction 0.465253558
+  K=5 log partition optimum 0.218217 (my directed-chain rate optimum last review: 0.218217)
+
+--- separate exact checker: exit 0 ---
+PASS symbolic three-state common-multiplier signed-density reduction; positivity proof in report.
+fixed_reactivity_4: K*T=1.08967174023e+14, reuse<=0.00470001093597, logical<=0.00470001093597, hold_reset<=8.85628396817e-06, hold_path<=8.85925843654e-06
+  field_max upper 59.748304784142924 base span [14.0829090730337, 14.0829090730337] fair mean modeled field work [54.3057138046592, 54.3057138046592] conditional works [49.1434731199253, 49.1434731199253] [59.4679544893932, 59.4679544893932] endpoint TV numerical err <= 4.22628007872e-53
+independently_gated_3: K*T=1200.00000005, reuse<=0.00250001560464, logical<=0.00250001560464, hold_reset<=2.34374997219e-10, hold_path<=2.34374999973e-10
+  field_max upper 11.982929094215963 base span [5.99146454710798, 5.99146454710798] fair mean modeled field work [11.9530094045468, 11.9530094045468] conditional works [11.953121371092, 11.953121371092] [11.9528974380016, 11.9528974380016] endpoint TV numerical err <= 2.51904e-60
+PASS finite rounded four-state certificate; >349x lower K*T than reported kinetic example at common .005 tolerances; no global optimum or hardware cost ranking.
+gap 0.1 D [-0.000152624627835893, -0.000152624627835893]
+gap 0.3 D [5.5225890127141e-05, 5.5225890127141e-05]
+PASS exact nonlinear-work sign [-0.000268842776492281, -0.000268842776492281] finite-slew witness upper -0.00021550944315894805 max slope 200000.0
+S9 independent perturbation check eta= 1.0 p_B/f= 0.0933333324514762 c_B/f= 0.05468749943688966 P_m/(f log(1/e))= [0.749999992072842, 0.749999992072842]
+S9 independent perturbation check eta= 0.6 p_B/f= 0.09333333291814286 c_B/f= 0.032812499662133794 P_m/(f log(1/e))= [0.749999996097842, 0.749999996097842]
+PASS 24 independent full-generator rational models, extreme reciprocal rates; max ratios RO1, RO2 [0.248544233474313, 2.3514157932063913e-05]; all logs interval enclosed.
+PASS 12 rational independent-gate schedules: path-domination contrast bound and common-gate comparison.
