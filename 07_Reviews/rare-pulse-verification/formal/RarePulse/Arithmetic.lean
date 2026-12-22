@@ -12,7 +12,7 @@ def upperG (collision : Bool) : ℚ := if collision then 254146/10^12 else 24933
 /-- Ten-term atanh polynomial; the wider Mathlib tail omits the factor 21. -/
 def logSeries (y : ℚ) : ℚ × ℚ :=
   let u := (y-1)/(y+1)
-  let s := 2 * (List.range 10).foldl (fun a j => a + u^(2*j+1)/(2*(j:ℚ)+1)) 0
+  let s := 2 * (∑ j ∈ Finset.range 10, u^((2*j+1):ℕ)/(2*(j:ℚ)+1))
   (s, s + 2*u^21/(1-u^2))
 
 /-- Dyadic reduction, with explicit exhaustion sentinel; all checked
@@ -38,7 +38,7 @@ def logBounds (x : ℚ) : ℚ × ℚ :=
   let (k,y) := reduced 64 t
   let (l,h) := logSeries y
   let (a,b) := logSeries 2
-  if x < 1 then (-(h+k*b), -(l+k*a)) else (l+k*a,h+k*b)
+  if x < 1 then (-(h+(k:ℚ)*b), -(l+(k:ℚ)*a)) else (l+(k:ℚ)*a,h+(k:ℚ)*b)
 
 def cell (collision : Bool) (i : Fin 100) : ℚ × ℚ :=
   let l : ℚ := (i.val:ℚ)/100
@@ -60,15 +60,19 @@ def cellOK (collision : Bool) (i : Fin 100) : Prop :=
 
 instance (c : Bool) (i : Fin 100) : Decidable (cellOK c i) := by unfold cellOK; infer_instance
 
-theorem log_two_bound : logDomain 2 ∧ (logBounds 2).2 < 694/1000 := by decide +kernel
+macro "rat_cert" : tactic =>
+  `(tactic| norm_num [logDomain, logBounds, reduced, logSeries, Finset.sum_range_succ,
+    max_def, min_def, budget, xmax, upperC, upperG, cell, cellOK])
+
+theorem log_two_bound : logDomain 2 ∧ (logBounds 2).2 < 694/1000 := by rat_cert
 
 theorem cellsR : ∀ i : Fin 100, cellOK false i := by
   intro i
-  fin_cases i <;> decide +kernel
+  fin_cases i <;> rat_cert
 
 theorem cellsC : ∀ i : Fin 100, cellOK true i := by
   intro i
-  fin_cases i <;> decide +kernel
+  fin_cases i <;> rat_cert
 
 structure Params where
   x : ℚ

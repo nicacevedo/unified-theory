@@ -118,7 +118,8 @@ def emit(us):
            'import RarePulse.Arithmetic','namespace RarePulse','set_option maxRecDepth 20000','set_option maxHeartbeats 0']
     for j,U in enumerate(us):
         lines.append(f'def u{j} : Fin 2 → Fin 3 → ℚ := !['+','.join('!['+','.join(map(lit,row))+']' for row in U)+']')
-        lines.append(f'theorem witness{j}_certificate : witnessOK params{j} u{j} {lit(GAPS[j])} := by decide +kernel')
+        lines.append(f'theorem witness{j}_certificate : witnessOK params{j} u{j} {lit(GAPS[j])} := by')
+        lines.append(f'  norm_num [witnessOK, Fin.forall_fin_succ, Fin.forall_fin_zero, params{j}, u{j}, W, K, Arr, sum3, marginal, signed, mu, muRaw, costUpper, background, jump, fluxUpper, a1, a2, logDomain, logBounds, reduced, logSeries, Finset.sum_range_succ, max_def, min_def, budget, upperC, upperG]')
         lines.append(f'#print axioms witness{j}_certificate')
     lines.append('end RarePulse')
     Path(__file__).with_name('RarePulse').joinpath('WitnessData.lean').write_text('\n'.join(lines)+'\n')

@@ -75,19 +75,15 @@ theorem partition_cauchy (a : ℝ) (ends : List ℝ) :
     simp only [lastEnd, squareSum, List.length_cons, Nat.cast_add, Nat.cast_one]
     have h := ih b
     have hn : 0 ≤ (bs.length : ℝ) := Nat.cast_nonneg _
-    have hs : 0 ≤ squareSum b bs := by
-      clear h ih
-      induction bs generalizing b with
-      | nil => simp [squareSum]
-      | cons c cs hc => exact add_nonneg (sq_nonneg _) (hc c)
     -- For n=0 the remaining displacement is zero; for n>0 multiply
     -- the target by n, use n*S >= displacement² and a square.
     by_cases hz : bs.length = 0
-    · have hn' : bs = [] := List.length_eq_zero.mp hz
+    · have hn' : bs = [] := by cases bs <;> simp_all
       subst bs
       simp [lastEnd, squareSum]
     · have hp : 0 < (bs.length : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hz
-      apply (mul_le_mul_left₀ hp).mp
+      by_contra! hbad
+      have hpos := mul_pos hp (sub_pos.mpr hbad)
       have hmul := mul_le_mul_of_nonneg_left h (show 0 ≤ (bs.length : ℝ) + 1 by linarith)
       nlinarith [sq_nonneg ((bs.length : ℝ) * (a - b) - (b - lastEnd b bs))]
 

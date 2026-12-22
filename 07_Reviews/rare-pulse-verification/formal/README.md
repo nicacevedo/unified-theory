@@ -3,8 +3,7 @@
 Frozen manuscript: 59f2919eb8e9f5b65879e6e4cf15bafbf2c0c21f.
 No change to manuscript. This package begins L0–L2 in the parent LEAN.md.
 **Status:** independent Python reconstruction executed successfully; Lean source
-is a candidate formalization, not yet a compiled proof. Do not cite it as a
-kernel verification until the build, declaration audit and checker succeed.
+is a candidate formalization, not yet a completed compiled proof. Initial GitHub Actions attempt reached the Lean kernel and reported clean axiom sets for seven elementary declarations, but the complete build failed (see ci-attempt-1.md). Do not cite it as a kernel verification of the certificate until the complete build, declaration audit and checker succeed.
 
 ## Reproduce
 
@@ -20,7 +19,7 @@ bash verify.sh
 Lean v4.34.0 is selected for compatibility with mathlib commit
 5ed2965256430c3649e86755f9576b54eca72435. The manifest is assembled from
 that commit's upstream lake-manifest.json and pins all transitive revisions;
-it has not yet been resolved by Lake in this environment. Do not silently
+it was successfully resolved in the first GitHub Actions attempt. Do not silently
 update it. This toolchain predates lake check --paranoid; the runner uses
 leanchecker, and explicit transitive axiom checks. The project must compile
 without placeholders, native evaluation axioms, or strengthened hypotheses.
@@ -51,17 +50,17 @@ The original sharper certificate and precise numbers remain unchanged.
 | Manuscript location | Candidate declaration(s) | Limitation / required follow-up |
 | --- | --- | --- |
 | Appendix C partition deficit and Cauchy | partition_deficit, zero_end_deficit, partition_cauchy (namespace RarePulse) | Algebraic finite list only, not order converse/attainment. |
-| D2 Taylor lower/upper, dyadic scaling, reciprocal | logSeriesBounds, log_dyadic, log_reciprocal | Existing real mathlib series lemma plus algebra; weaker valid tail. Still needs cast bridge and proof connecting every logBounds evaluation to real log. |
-| D2 continuous domain | closed_cells, psiR_mono, psiC_mono, ratio_upper | Domain and individual monotonic/ratio facts; continuous envelope assembly (p*, t0, product maximum, R0 and both numerator/denominator directions) still open in Lean. |
+| D2 Taylor lower/upper, dyadic scaling, reciprocal | logSeriesBounds, log_dyadic, log_reciprocal, rational_series_sound, dyadic_interval_sound, rational_log_sound, flux_bound | Candidate real-cast/dyadic soundness bridge included; weaker valid tail. Compilation pending for the new declarations. |
+| D2 continuous domain | closed_cells, psiR_mono, psiC_mono, ratio_upper, pstar_anti, tzero_mono, quadratic_cell, ratio0_mono, two_branch_envelope | Domain and individual monotonic/ratio facts, plus abstract envelope combination. Complete substitution of concrete cell computations into the real envelope remains open in Lean. |
 | D2 finite rational inequalities | log_two_bound, cellsR, cellsC | Exact rational cell formula and domain certificate; not by themselves the real-valued universal converse. |
-| D3 witnesses | witness0_certificate, witness1_certificate, witness2_certificate | Stationarity, row sums, reciprocal support, Gibbs balance, exit cap, log-domain checks, rational upper charge and moments. Physical/log-bound interpretation and cast bridge still open. |
+| D3 witnesses | witness0_certificate, witness1_certificate, witness2_certificate | Stationarity, row sums, reciprocal support, Gibbs balance, exit cap, log-domain checks, rational upper charge and moments. Physical charge interpretation and complete substitution of the real logarithm bounds into the witness inequality still open. |
 | D4 horizon | endpoint_gap, horizon_gap | Explicitly conditional on normalized witness/competitor series inequalities. Positivity for finite tau only. |
 | D1 and rest of Theorems 1–4 | None | Not formalized; existing mathematical proof and independent specialist audit remain necessary. |
 
 The Lean declarations are under the RarePulse namespace (not sub-namespaces
-named by the files). No axiom footprint has yet been observed. verify.sh
+named by the files). The first attempt reported the standard axioms on seven of the elementary declarations; the partition Cauchy declaration failed to elaborate. verify.sh
 requires the named reports and allows only propext, Classical.choice,
-Quot.sound; Lean kernel reduction is requested, not native_decide. If build
+Quot.sound; Arithmetic proofs now request norm_num, which constructs proof terms rather than using native_decide. If build
 fails, retain the failed log, repair the formalization, and rerun. Do not
 change the scientific premises merely to make the code pass.
 
@@ -99,7 +98,7 @@ takes the larger endpoint. No floating-point quantity is an input.
 
 These observations independently check D2–D4 arithmetic and monotone
 directions, **conditional on** D1's analytical inequalities and the model
-charge identities. The next formal proof should establish the rational-to-real
+charge identities. The next formal proof should validate the candidate rational-to-real
 log interval bridge, assemble the entire continuous envelope, then discharge
 D1, series bounds, and the physical-accounting hypotheses. Nothing here
 implies novelty, empirical applicability or independent peer review.
