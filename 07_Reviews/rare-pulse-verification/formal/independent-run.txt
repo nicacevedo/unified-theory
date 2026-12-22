@@ -1,0 +1,6 @@
+R: 100 cells; C<=4.74251e-07, G0<=2.49336e-07
+C: 100 cells; C<=4.83425e-07, G0<=2.54146e-07
+witness 0: Pupper=9.99612528834e-05 C=4.81318999255e-07 G0lower=2.52813884031e-07 gap>=3.47e-09
+witness 1: Pupper=9.97507363262e-05 C=5.36256653177e-07 G0lower=2.81737577199e-07 gap>=2.64e-08
+witness 2: Pupper=9.96688379903e-05 C=5.12958452935e-07 G0lower=2.69238151971e-07 gap>=1.47e-08
+PASS: independent exact arithmetic (conditional on analytical envelope/log bounds).

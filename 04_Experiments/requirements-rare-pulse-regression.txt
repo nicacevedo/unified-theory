@@ -1,0 +1,5 @@
+# Optional historical regression scripts only. Primary reduced certificate needs no packages.
+# Direct versions from December 12 reproduction audit; not a full platform lock.
+numpy==2.3.5
+scipy==1.17.0
+sympy==1.14.0

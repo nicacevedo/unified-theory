@@ -1,0 +1,4 @@
+collision cases 180 permutation-kernel sets with nonreciprocal support 28
+maximum comparator error / explicit bound 0.0029711608686874657 maximum marginal error 4.440892098500626e-16
+maximum conditional entropy identity residual 6.572520305780927e-14 maximum energy identity residual 1.7053025658242404e-13 minimum conditional-arrival KL slack/attempt 0.002724781914856863
+12 external tree Gibbs checks; max relative error 1.7763568394002505e-15 smallest Gibbs mass 4.66033777777752e-76 fixed first-stage bias term 149.1505943621326

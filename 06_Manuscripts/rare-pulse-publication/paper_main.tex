@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact thermodynamic memory and kinetic limits for rare-pulse prediction},pdfsubject={Final author-review manuscript},pdfkeywords={stochastic thermodynamics, predictive information, finite memory, Poisson observations}}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tht}{\theta}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\dn}{\operatorname{down}}
+\newcommand{\cv}{\operatorname{conv}}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\MI}{\operatorname{I}}
+\newcommand{\diag}{\operatorname{diag}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{Exact thermodynamic memory and kinetic limits for rare-pulse prediction}
+\author{Authorship and affiliations to be confirmed before submission}
+\date{13 December 2026 --- revised author-review version}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study stationary prediction of a finite autonomous Markov source by a finite memory updated at independent Poisson observation attempts. We derive exact small-power benefit regions under two distinct resource boundaries: resolved reciprocal jump channels and ideal repeated interactions with charged fresh-unit preparation. The unrestricted coefficient is determined by the ideal age-dependent response. For a real source eigenmode, the fixed-order region is given by a posterior partition; for squared posterior benefit, $K$ persistent labels retain a fraction $1-1/K$ of the positive unrestricted coefficient. Independently, a fixed background exit ceiling $\Gamma$ retains a fraction $2\Gamma/(2\Gamma+r)$, where $r$ is the mode decay rate. These are separate frontiers. At one positive budget, exact rational certificates separate three-label from two-label memories in both cost models, with modest margins; a corollary covers every finite prediction horizon. Unlike held-sensor memories, two pulse labels already attain logarithmic order under bounded effective rates. We do not price the complete physical apparatus or solve the joint finite-budget optimum.
+\end{abstract}
+
+\section{Problem and scope}
+A useful record of a changing environment requires both access to observations and a mechanism for preserving their predictive value. Prior work relates predictive representations to dissipation \cite{still,garner}, including statistical sufficiency for future-pattern generation, multiple sensing resources to prediction \cite{govern,tjalma}, and finite-state inference to ordered-state restrictions \cite{hellman,leighton,monte,chatterjee}. Dobrynin and Stroujkova \cite{dobrynin} establish logarithmic recording costs and, in their Supplement S8--S9, a quadratic versus logarithmic scaling hierarchy for two- versus three-state held-sensor memories under a fixed exit ceiling. Their S11 excludes synchronized observation-triggered pulses. Here an update is permitted at every acquisition attempt, including repeated marks, and inter-attempt memory dynamics are source-independent. The held-sensor hierarchy is prior art, not the claim of this paper. The recent Petkov preprint \cite{petkov} studies posterior-covering bounds for rare source switches rather than rare acquisition; we cite it as a methods comparison only. We quantify the optimum within the distinct pulse interface, using the ideal Poisson filtering response studied by Gorle and Weissman \cite{gorle} and established information-flow and repeated-interaction thermodynamics \cite{horowitz,strasberg}.
+
+Let $Q$ be a fixed irreducible row generator on a finite source alphabet, with stationary row $\pi$. Attempts at rate $f>0$ form an exogenous Poisson process. At each attempt, a mark $o$ in a fixed finite alphabet is freshly drawn conditional on the current source $x$, with law $O(x,o)$, independently of the past and preattempt memory given $x$. Write $\rho_o=\sum_x\pi_xO(x,o)>0$ and $\nu_o(x)=\pi_xO(x,o)/\rho_o$; omit impossible marks. A finite persistent memory evolves by a source-independent row generator $W$ between attempts and by a stochastic kernel $K_o$ at an attempt. Source transitions are autonomous; no feedback, timestamp readout, hidden persistent controller or free age information is allowed. Readout is from the current memory alone. Each design has finite rates; the architecture may vary with budget. Every persistent label counts toward size, even in disconnected components. All claims concern stationary laws, not transient preparation.
+
+Let $U$ be the joint stationary probability array (source rows), $J$ its postattempt law, $p=\mathbf 1^T U$, $u=\mathbf 1^T J$. Then
+\begin{align}
+ J_{xj}&=\sum_{i,o}U_{xi}O(x,o)(K_o)_{ij},\notag\\
+ Q^TU+UW+f(J-U)&=0. \label{stat}
+\end{align}
+The source marginals of $U$ and $J$ are $\pi$. Zero-mass memory labels may be removed in proofs but still count in the design. On occupied labels all source probabilities are positive by finite rates and source irreducibility.
+
+Fix thermal energy $\theta=k_BT$ and a positive acquisition cost $E_s$ for \emph{every} attempt. Total stationary power is $P=fE_s+P_m\le B$. The background generator has reciprocal support in both models. Two separate cost models are admitted.
+\begin{description}
+\item[$\RR$ (resolved jumps).] Background and mark-resolved pulse channels have reciprocal support. Charge their medium heat by the specified log rate ratios, including the pulse ratios $(K_o)_{ij}/(K_o)_{ji}$. Parallel channels are resolved before summing.
+\item[$\CC$ (ideal collisions).] Each attempt uses a fresh finite unit, independent of memory conditional on source and mark, with law $k_o$. An instantaneous bijection of memory--unit labels, leaving the source and mark unchanged, induces $K_o$; there is no heat exchange during this transformation. Charge background driving, collision work and net unit free energy, with no recovery of correlations. For the converse allow optimistic outgoing conditional marginal credit; this is an accounting relaxation, not access to the hidden source. Attainment charges full incoming equilibrium-relative preparation and discards outgoing units. Unit spectra are fixed during an interaction; memory energies are source-independent and there is no residual interaction energy at its endpoints. Any separately charged nonnegative overhead only increases $P_m$.
+\end{description}
+Neither model prices source maintenance, permanent device preparation, clock, physical decoder, fabrication or control beyond the declared charges. A total effective exit ceiling bounds $-W_{ii}+f\sum_oO(x,o)[1-(K_o)_{ii}]$ for each $x,i$ in the statistical jump process, not microscopic intra-collision rates. The classes need not have nested feasible regions. Table~\ref{tab:boundary} summarizes the accounting boundary.
+\begin{table}[htbp]
+\centering\small
+\caption{Declared resources and exclusions. ``Not separate'' means the model does not independently price that resource, not that its physical cost is zero.}\label{tab:boundary}
+\begin{tabular}{@{}p{.35\linewidth}p{.28\linewidth}p{.28\linewidth}@{}}\toprule
+Resource & $\RR$ & $\CC$\\\midrule
+Acquisition and background & Attempt cost; medium heat & Attempt cost; driving work\\
+Pulse transformation & Resolved medium heat & Collision work\\
+Fresh-unit preparation & Not separate & Free energy; no-credit attainment\\
+Persistent labels & Counted & Counted\\
+Effective exits & Capped where specified & Capped where specified\\
+Microscopic write speed & Not resolved & Not bounded\\
+Clock, controller, readout & Not fully priced & Not fully priced\\
+Source maintenance, fabrication, initial preparation & Excluded & Excluded\\\bottomrule
+\end{tabular}
+\end{table}
+
+For a finite vector of nonnegative convex benefits $g_l$ on source posteriors, put $G_l(U)=\sum_i p_i g_l(U_{:i}^T/p_i)$. For Theorems 1 and 3 assume $g_l(\pi)=0$, global H\"older exponent $1/2<\beta\le1$ on the full simplex, and local flatness $g_l(\nu)=O(\norm{\nu-\pi}^{1+\alpha})$, $\alpha>0$, near $\pi$ on the closed convex hull of $\pi$ and $\nu_o e^{tQ}$, $t\ge0$. Define the closed normalized feasible region as the closure of the nonnegative downward set of $\log(P_{\rm ref}/B)G/B$ for $P\le B<P_{\rm ref}$, with fixed positive reference power $P_{\rm ref}$. Limits below are Hausdorff limits. Logarithms are natural, and reference rates and powers make their arguments dimensionless.
+
+\section{Principal frontiers}
+\begin{theorem}[Unrestricted region]\label{unrestricted}
+In each cost model separately, over all finite persistent orders and finite rates, the normalized feasible region converges as $B\downarrow0$ to
+\begin{equation}
+ \dn\cv\bigl(\{0\}\cup\{I(o)/\theta:o\}\bigr),\qquad
+ I_l(o)=\int_0^\infty g_l(\nu_o e^{tQ})\,dt. \label{uregion}
+\end{equation}
+\end{theorem}
+The ideal age-dependent response is a statistical benchmark, not a physically supplied free clock. The coefficient in \eqref{uregion} is the optimum of the charged memory class. For the fair binary source with exact sign marks and decay $r$, let $\Phi(v)=[(1+v)\log(1+v)+(1-v)\log(1-v)]/2$ and $q=e^{-r\tau}$. Predictive information has ideal integral $\int_0^\infty\Phi(qe^{-rt})dt$, equal at $\tau=0$ to $(\log 2-\pi^2/24)/r$ (cf. \cite[Sec. 12.3.1]{gorle}). The thermodynamic coefficient is that integral divided by $\theta$.
+
+\begin{theorem}[Fixed persistent order]\label{order}
+Fix $K\ge1$ and a real nonconstant source eigenfunction $h$ with $Qh=-rh$, $r>0$. Use scalar-mode benefits $g_l(m)$ that are continuous, convex, nonnegative on $[\min h,\max h]$, vanish at zero and are $O(|m|^{1+\alpha})$ near zero for some $\alpha>0$. Put $a_\sigma=\max_o\sigma\nu_oh$ for $\sigma=\pm1$ and $F_l^\sigma(z)=g_l(\sigma z)/z$ for $z>0$, extended by zero. For at most $K$ labels the limiting region in either model is
+\begin{equation}
+ \dn\left\{\frac{w_+c^++w_-c^-}{\theta}:\ m_++m_-\le K-1,\ w_\pm\ge0,\ \sum_\sigma w_\sigma\le1\right\}, \label{kregion}
+\end{equation}
+where $m_\sigma$ are nonnegative integers and each $c^\sigma$ is generated by a shared partition $a_\sigma=z_0\ge z_1\ge\cdots\ge z_{m_\sigma}\ge0$ with
+\begin{equation}
+ c_l^\sigma=\frac1r\sum_{j=1}^{m_\sigma}(z_{j-1}-z_j)F_l^\sigma(z_j).
+\end{equation}
+Empty partitions give zero. The set is compact, not asserted convex. For $g(m)=m^2$ and $a=\max a_\sigma$ the exact coefficient is
+\begin{equation} \mathcal C_K=\frac{a^2}{2r\theta}(1-1/K). \label{kcoeff}\end{equation}
+\end{theorem}
+\begin{theorem}[Kinetic ceiling]\label{kinetic}
+With unrestricted finite order, the hypotheses of Theorem \ref{unrestricted}, and $-W_{ii}\le\Gamma$ fixed, $\Gamma>0$, the limiting region in either model is
+\begin{equation}
+ \dn\cv\left(\{0\}\cup\left\{\frac1{\theta\Gamma}\sum_{j\ge1}g(\nu_o H_\Gamma^j):o\right\}\right),\quad
+ H_\Gamma=\Gamma(\Gamma I-Q)^{-1}. \label{gregion}
+\end{equation}
+The same limit holds for the total effective exit ceiling including pulses. For a squared real-mode benefit the coefficient is $\mathcal C_\Gamma=\frac{a^2}{2r\theta}\frac{2\Gamma}{2\Gamma+r}$.
+\end{theorem}
+Figure~\ref{fig:frontiers} illustrates these separate limits. Their minimum is a joint upper bound, not generally an attained joint optimum. At positive $a$ and $0<\epsilon<1$, retaining fraction $1-\epsilon$ requires $K\ge1/\epsilon$ and $\Gamma/r\ge(1-\epsilon)/(2\epsilon)$; an equal partition gives joint sufficiency at $K=\lceil1/\epsilon\rceil$, $\Gamma\ge r(K-1)$ in the coefficient limit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{frontiers.pdf}
+\caption{Exact leading squared-score coefficients, normalized by the unrestricted value $a^2/(2r\theta)$ for $a>0$. (a) The equal posterior partition for $K=4$ retains three quarters of the ideal integral area; the fourth interval has zero lower rectangle. (b) Fixed order alone retains $1-1/K$. (c) Fixed kinetic ceiling alone retains $2\Gamma/(2\Gamma+r)$. For 90\% retention, the separate necessary thresholds are $K\ge10$ and $\Gamma/r\ge4.5$; these are not a joint sufficiency claim. The equal-partition construction supplies joint sufficiency at $K=10$, $\Gamma/r\ge9$ in the coefficient limit. No finite-power convergence is implied.}\label{fig:frontiers}
+\end{figure}
+
+\subsection{A two-label illustration and the held-sensor contrast}
+For a fair binary source with decay $r$ and sign alignment $\eta>0$, let $W_{10}=d$, $W_{01}=f\delta$, $k_+(1)=1-\delta$, $k_-(1)=\delta$, with $0<\delta<1/2$ and reset rows. Equation \eqref{stat} gives the rare mass and signed mass
+\[p_1=\frac{f(1/2+\delta)}{d+f(1+\delta)},\qquad
+ w_1=\frac{f\eta(1-2\delta)}{2(r+d+f(1+\delta))}.\]
+At fixed $d,\delta$, both cost models have $P/[\theta f\log(r_0/f)]\to1/2$ by the construction in Appendix \ref{attain}. Taking $f\downarrow0$ before $\delta\downarrow0$ yields coefficient $\eta^2d/[\theta(r+d)^2]$ for the squared score and $\Phi(q\eta d/(r+d))/(\theta d)$ for predictive information. Both are positive for finite horizons. Choose $0<d<\Gamma$ to meet a fixed effective rate ceiling for sufficiently small $f$. Thus two labels already attain logarithmic order, unlike the held-sensor result \cite[S8--S9]{dobrynin}. This is a specialization of Theorem \ref{order}'s attainment, not another theorem. In the capped held-sensor class at matched fixed source, acquisition price and observation quality, a two-label memory at power at most $cP$ has $O(P^2)$ information for any fixed $c>0$; its ratio to the pulse example tends to zero. This restricted obstruction to resource-preserving substitution does not imply full physical simulation impossibility or equal apparatus costs.
+
+\section{A finite-budget certificate}\label{finite}
+Use the fair binary source flipping at $r/2$, normalized budget $b=B/(r\theta)$, rate $x=f/r$, acquisition price $s=E_s/\theta$ and $x_{\max}=b/s$. Define $C=\mathbb E[\mathbb E(Y\mid M)^2]$ and $G_\tau=\MI(Y_{t+\tau};M_t)$.
+\begin{theorem}[Finite-budget separation]\label{finiteThm}
+At $b=10^{-4},s=20$ and perfect Poisson sign observations, in each cost model separately a three-label reset design with $P<B$ and total effective exit ceiling below $2r$ exceeds the supremum of $C$ and $G_0$ over all memories at the same budget with at most two persistent labels, with arbitrary finite rates. In $\CC$ a specified noisy witness (alignment $0.99$, additional $0.7\theta$ per attempt) also exceeds the corresponding bounds, even allowing perfect access and zero additional overhead in the converse.
+\end{theorem}
+\begin{corollary}\label{horizon}
+The same fixed witnesses separate predictive information at every finite horizon $\tau\ge0$. The certified lower bound on the absolute gap is a positive constant times $e^{-2r\tau}$.
+\end{corollary}
+Here alignment means $\eta=2\Pr(\text{correct mark})-1$. For two labels let $p\le1/2$ be the smaller mass, $z\in[0,1)$ its posterior magnitude, $w=pz$. For $z>0$ put
+\[p_*(z)=\min\{1/2,x_{\max}(1-z)/(2z)\},\quad t_0(z)=\frac{2z}{x_{\max}(1-z^2)}.\]
+Define $\psi_\RR(t)=(1-1/t)\log t$ and $\psi_\CC(t)=\log t-1+1/t$ for $t\ge1$, zero otherwise. Appendix \ref{certificate} proves the one-variable bound
+\begin{equation}
+ C\le\min\left\{\frac{x_{\max}z}{2(1+x_{\max})(1-p_*)},\ 
+ \frac{bz(1-z)}{(1-p_*)[2s+(1-z)\operatorname{atanh}z+\psi_{\mathcal I}(t_0(z))]}\right\}, \label{env}
+\end{equation}
+where $\mathcal I\in\{\RR,\CC\}$. A zero posterior gives zero score. This is an explicit outer bound at any positive $b,s$, not the exact optimum. The script uses 100 intervals in $z$ per model to certify upper bounds on $C$ and $G_0$ over the entire continuous domain.
+\begin{table}[ht]\centering
+\caption{Universal two-label bounds and three-label witness values. Scores are in units of $10^{-7}$ (information in nats); power is in units of $r\theta$. Bounds are rounded outward.}\label{table}
+\begin{tabular}{lrrr}\toprule
+Class or witness & $C$ & $G_0$ & $P/(r\theta)$\\\midrule
+$\RR$ upper & $\le4.74251$ & $\le2.49336$ & $\le10^{-4}$\\
+$\CC$ upper & $\le4.83425$ & $\le2.54146$ & $\le10^{-4}$\\\midrule
+$\RR$ reset & $\ge4.81318$ & $\ge2.52813$ & $\le9.99613\,10^{-5}$\\
+$\CC$ perfect & $\ge5.36256$ & $\ge2.81737$ & $\le9.97508\,10^{-5}$\\
+$\CC$ noisy, overhead & $\ge5.12958$ & $\ge2.69238$ & $\le9.96689\,10^{-5}$\\\bottomrule
+\end{tabular}
+\end{table}
+Squared-score margins over the certified upper bounds are about 1.49\%, 10.93\% and 6.11\%, respectively. These are modest certified separations, not optimality gaps or observed device performance. The all-horizon result is an elementary corollary, not a distinct principal contribution.
+
+\section{Discussion and limitations}
+The finite-order and kinetic restrictions are exact leading limits over varying designs, not guarantees that optimal coefficients are approached quickly. In particular, the rare-state leakage and Gibbs weights in the attaining families vary with $f$. They need not describe a fixed device with bounded energies or fixed background dynamics.
+
+\paragraph{Fixed irreducible background.} To make the distinction precise, hold a finite irreducible $W$ fixed, with stationary row $\mu$, while allowing the kernels to vary with $f$. Marginalizing \eqref{age} gives $p=\int_0^\infty fe^{-ft}u e^{tW}\,dt=\mu+O(f)$ uniformly over $u$, by exponential mixing of $W$. Thus $\min_i p_i$ stays bounded away from zero. By Lemma~\ref{comparator}, $\norm{U-\pi^Tp}=O(f)$ uniformly in the kernels. For a centered bounded real mode $h$, $b_h=h^TU$ therefore satisfies $\sum_i b_{h,i}^2/p_i=O(f^2)$. The current-source mutual information also has order at most $f^2$, since $D(U\Vert\pi^Tp)\le\sum_{xi}(U_{xi}-\pi_xp_i)^2/(\pi_xp_i)$; future-source information is no larger by data processing. With $f\le B/E_s$, these are $O(B^2)$ upper bounds (with constants depending on the fixed $W,Q$). This consequence does not cover reducible backgrounds or families whose mixing or minimum stationary mass degenerates, and does not prove that unbounded energy span is necessary for every logarithmic-order construction.
+
+ A prior numerical design sweep explored feasible candidates, not global optima; its slow convergence does not imply slow convergence of the optimum. Stationary ensemble benefit also does not guarantee a per-run recording deadline. A three-label collision witness uses three-label units, nine joint configurations during each collision, ideal reversible preparation and ideal instantaneous swaps. Neither model bounds controller or factory resources. Rank-one reset kernels are not exact finite-time Markov propagators on the memory labels alone; hidden-state realization requirements are known \cite{wolpert}. Joint order--kinetic--affinity frontiers, finite-duration implementations and lifecycle costs remain open. These issues should not be treated as solved by the present effective models. Appendix~\ref{validation} provides external synthetic benchmark examples, numerical consistency checks, a descriptive real-trace model-mismatch diagnostic, and an exact model-based variance calculation for planning a potential experiment. The tested fixed recording chains capture much of the ideal statistical response but remain far below the limiting power-normalized coefficient at the tested rates. The finite-budget witnesses have small residual cost allowances. These findings motivate explicit model and apparatus validation; they are not experimental confirmation of the frontiers. The main contribution is the exact characterization within the stated mathematical classes. In particular, the observation interface changes the attainable low-power order, whereas memory cardinality and kinetics constrain its leading coefficient within the pulse interface. These distinctions motivate measuring the complete observation and control apparatus before transferring the results to a physical device.
+

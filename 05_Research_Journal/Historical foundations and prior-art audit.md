@@ -140,7 +140,7 @@ Ashby and Conant already connect regulation, necessary variety and simple intern
 | K8 | Information thermodynamics + Schnakenberg currents + modern Dechant transport | Stationary inverse task optimization, exact realization/constraints; novelty not cleared |
 | S16–S19 | Resolvents, stochastic realization, thermal copying | Explicit physical resource probes and operational equivalence |
 | S23–S27 | Heller, automata, k-wise independence/noise, bisimulation | Physical accuracy/resource scaling and admissible temporal witnesses |
-| Constructive reduction (0237898) | Lumpability, path KL, coarse-grained entropy | Combined physical replacement and downstream resource/error guarantee |
+| Constructive reduction (0237898) | Lumpability, path KL, coarse-grained entropy | Combined physical replacement and downstream resource/error guarantee. Corrected 3 Dec 2026: flux matching also minimizes exact forward projected-path KL over homogeneous macro CTMCs with common initial macro law, not merely the lift-based upper bound (standard Markov likelihood projection; see revised reduction note). |
 | Loaded vs insulated (a1016b1) | Retroactivity, dissipative interconnection | Exact matched task/resource comparison within declared thermal model |
 | State-complexity theorem (a1016b1) | Spectral theory, Loewner rank and low-rank approximation | Matching worst-case order in normalized physical resource-probe tolerance, with bounded root activity/rate, but exponentially broad time range |
 
