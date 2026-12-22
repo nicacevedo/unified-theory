@@ -1,0 +1,202 @@
+[
+  {
+    "index": 0,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "00_Research_Vision/Operational foundations and research road 2026-12-12.md",
+    "sha": "808434732d3f30fd8b272a41440648fd8ebdb8bf",
+    "local": "audit_inputs/0_Operational foundations and research road 2026-12-12.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/00_Research_Vision/Operational%20foundations%20and%20research%20road%202026-12-12.md"
+  },
+  {
+    "index": 1,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "03_Theory/Restricted physical control and reusable computation.md",
+    "sha": "c37f35933d84d17036aae912e1ffd23ca49dcebf",
+    "local": "audit_inputs/1_Restricted physical control and reusable computation.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/03_Theory/Restricted%20physical%20control%20and%20reusable%20computation.md"
+  },
+  {
+    "index": 2,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "03_Theory/Computational resource frontiers.md",
+    "sha": "791beab811a497ba63c82025ab3195766ab3dd9b",
+    "local": "audit_inputs/2_Computational resource frontiers.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/03_Theory/Computational%20resource%20frontiers.md"
+  },
+  {
+    "index": 3,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "03_Theory/Loaded electrical weighted sums.md",
+    "sha": "ee2db232c941c6f37410b87a21bc7ce673062c21",
+    "local": "audit_inputs/3_Loaded electrical weighted sums.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/03_Theory/Loaded%20electrical%20weighted%20sums.md"
+  },
+  {
+    "index": 4,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "03_Theory/Chemical weighted sums.md",
+    "sha": "34e6de336a5d39599f4b48439abe5887add2efd5",
+    "local": "audit_inputs/4_Chemical weighted sums.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/03_Theory/Chemical%20weighted%20sums.md"
+  },
+  {
+    "index": 5,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "03_Theory/Physical response and compositional reduction.md",
+    "sha": "6fa26b45c1ed77198f2831987d5b45cf1338efb8",
+    "local": "audit_inputs/5_Physical response and compositional reduction.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/03_Theory/Physical%20response%20and%20compositional%20reduction.md"
+  },
+  {
+    "index": 6,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "05_Research_Journal/Physical response literature review 2026-12-11.md",
+    "sha": "1a6c8914af4f51d82f915e4e7b863beff628a05c",
+    "local": "audit_inputs/6_Physical response literature review 2026-12-11.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/05_Research_Journal/Physical%20response%20literature%20review%202026-12-11.md"
+  },
+  {
+    "index": 7,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "04_Experiments/check_effort_ordering.py",
+    "sha": "48ef089d358daf9b32d5ab59a6912da531528197",
+    "local": "audit_inputs/7_check_effort_ordering.py",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/04_Experiments/check_effort_ordering.py"
+  },
+  {
+    "index": 8,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "04_Experiments/check_minimal_reusable_control.py",
+    "sha": "0615d733102c4b54c49eedf77c7d530009e27b99",
+    "local": "audit_inputs/8_check_minimal_reusable_control.py",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/04_Experiments/check_minimal_reusable_control.py"
+  },
+  {
+    "index": 9,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "04_Experiments/check_resource_frontier.py",
+    "sha": "38a50dd0d3b3d702a2097e62b73eeda7ba257bef",
+    "local": "audit_inputs/9_check_resource_frontier.py",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/04_Experiments/check_resource_frontier.py"
+  },
+  {
+    "index": 10,
+    "ref": "conversation-a/foundations-2026-12-02",
+    "path": "07_Reviews/2026-12-12 Foundations second consolidation/README.md",
+    "sha": "c32eb4c1be21ab71858061eb757cf3971bf1aac1",
+    "local": "audit_inputs/10_README.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-a/foundations-2026-12-02/07_Reviews/2026-12-12%20Foundations%20second%20consolidation/README.md"
+  },
+  {
+    "index": 11,
+    "ref": "main",
+    "path": "03_Theory/Rare observations without rate caps.md",
+    "sha": "5e82c213d3519c09c5ae8e1943c5d2ce6c781757",
+    "local": "audit_inputs/11_Rare observations without rate caps.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/main/03_Theory/Rare%20observations%20without%20rate%20caps.md"
+  },
+  {
+    "index": 12,
+    "ref": "main",
+    "path": "04_Experiments/check_rare_observation_extensions.js",
+    "sha": "1182c4659bdd77081437c14c4c597d84663f8d6c",
+    "local": "audit_inputs/12_check_rare_observation_extensions.js",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/main/04_Experiments/check_rare_observation_extensions.js"
+  },
+  {
+    "index": 13,
+    "ref": "research/interface-continuation-20261130",
+    "path": "03_Theory/Exact memory order and kinetic frontiers.md",
+    "sha": "436cef734f109625626f30e173d60db5b9c10c74",
+    "local": "audit_inputs/13_Exact memory order and kinetic frontiers.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/research/interface-continuation-20261130/03_Theory/Exact%20memory%20order%20and%20kinetic%20frontiers.md"
+  },
+  {
+    "index": 14,
+    "ref": "research/interface-continuation-20261130",
+    "path": "03_Theory/Sharp pulse asymptotics.md",
+    "sha": "0437cbb8d24891950dde997278cecf36ca2cb177",
+    "local": "audit_inputs/14_Sharp pulse asymptotics.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/research/interface-continuation-20261130/03_Theory/Sharp%20pulse%20asymptotics.md"
+  },
+  {
+    "index": 15,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "README.md",
+    "sha": "066d107cb54f08f7bf1538644fdc8d9bb2e0345f",
+    "local": "audit_inputs/15_README.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/README.md"
+  },
+  {
+    "index": 16,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "03_Theory/Exact memory order and kinetic frontiers.md",
+    "sha": "436cef734f109625626f30e173d60db5b9c10c74",
+    "local": "audit_inputs/16_Exact memory order and kinetic frontiers.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/03_Theory/Exact%20memory%20order%20and%20kinetic%20frontiers.md"
+  },
+  {
+    "index": 17,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "03_Theory/Sharp pulse asymptotics.md",
+    "sha": "5be362abfebe93179c4e63ed2c0f3d26e28b725b",
+    "local": "audit_inputs/17_Sharp pulse asymptotics.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/03_Theory/Sharp%20pulse%20asymptotics.md"
+  },
+  {
+    "index": 18,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "03_Theory/Access-constrained computational equivalence.md",
+    "sha": "c3c6ab0acc9aa31f96d9bb91fca513c8e79c4bda",
+    "local": "audit_inputs/18_Access-constrained computational equivalence.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/03_Theory/Access-constrained%20computational%20equivalence.md"
+  },
+  {
+    "index": 19,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "04_Experiments/check_pulse_sharp.py",
+    "sha": "13b838c438e0c8ae27fb865f6f74a7baadcb5fea",
+    "local": "audit_inputs/19_check_pulse_sharp.py",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/04_Experiments/check_pulse_sharp.py"
+  },
+  {
+    "index": 20,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "04_Experiments/check_finite_memory_frontier.py",
+    "sha": "a37d565c002960ba0e4bdb9fd888e5e0cd6faed3",
+    "local": "audit_inputs/20_check_finite_memory_frontier.py",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/04_Experiments/check_finite_memory_frontier.py"
+  },
+  {
+    "index": 21,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "04_Experiments/check_finite_memory_independent.py",
+    "sha": "8e91503b0573e500af296f7fe720081e97f5f17d",
+    "local": "audit_inputs/21_check_finite_memory_independent.py",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/04_Experiments/check_finite_memory_independent.py"
+  },
+  {
+    "index": 22,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "05_Research_Journal/Scientific originality audit 2026-12-02.md",
+    "sha": "e44180d5e018b6bbaea5ccd29e444cd1362cff03",
+    "local": "audit_inputs/22_Scientific originality audit 2026-12-02.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/05_Research_Journal/Scientific%20originality%20audit%202026-12-02.md"
+  },
+  {
+    "index": 23,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "05_Research_Journal/Review of finite-memory and kinetic frontiers 2026-12-02.md",
+    "sha": "de373c1562aef09c3cd61aa1ffbb4a6abb567121",
+    "local": "audit_inputs/23_Review of finite-memory and kinetic frontiers 2026-12-02.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/05_Research_Journal/Review%20of%20finite-memory%20and%20kinetic%20frontiers%202026-12-02.md"
+  },
+  {
+    "index": 24,
+    "ref": "conversation-b/attribution-review-2026-12-12",
+    "path": "03_Theory/Bounded transition bias and joint resource frontier.md",
+    "sha": "6b2a1f04b3eaaf9565a80689ac7b40f1507c6fb5",
+    "local": "audit_inputs/24_Bounded transition bias and joint resource frontier.md",
+    "url": "https://github.com/nicacevedo/unified-theory/blob/conversation-b/attribution-review-2026-12-12/03_Theory/Bounded%20transition%20bias%20and%20joint%20resource%20frontier.md"
+  }
+]
