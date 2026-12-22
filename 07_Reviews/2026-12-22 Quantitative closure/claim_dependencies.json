@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-22",
+  "base_commit": "59618e32f9616033fb16e9980a5de1aac95cd550",
+  "status_legend": {"R":"analytical reconstruction in declared model", "C":"rational finite case or inequality certificate", "P":"partial/open", "L":"targeted literature comparison; not priority clearance"},
+  "claims": [
+    {"id":"RO1","depends_on":["held-sensor-stationary-balance","auxiliary-resolvent","scalar-comparison"],"status":["R","C","L"],"closure":"human review and priority search"},
+    {"id":"RO2","depends_on":["held-sensor-stationary-balance","channel-entropy-accounting","clipped-divergence","frozen-resolvent"],"status":["R","C","L"],"closure":"human review and priority search"},
+    {"id":"CT-GATE-KL","depends_on":["CT-N3","path-KL-change-of-measure","binary-data-processing"],"status":["R","C","L"],"closure":"independent review, sharpen or approach by sufficiency"},
+    {"id":"CT-CONC","depends_on":["reversibility","singleton-reflected-survival","escape-cap","conditional-equilibrium"],"status":["R","C"],"closure":"find architecture-level necessity for concentration or new low-concentration construction"},
+    {"id":"CT-FIELD","depends_on":["fixed-reactivity","pathwise-hold","reflected-path-Jensen"],"status":["R"],"closure":"consolidated earlier result, not new"},
+    {"id":"CO-GAP-ALL","depends_on":["CO-GAP","two-pulse-positive-slopes","arbitrarily-short-admissible-pulse"],"status":["R","C"],"closure":"independent review and waveform-class extension"},
+    {"id":"CO-SLEW-10","depends_on":["CO-AFF-matched-model","piecewise-linear-response","midpoint-error-enclosure"],"status":["R","C"],"closure":"bandwidth/load/complete energy accounting and fair benchmark"},
+    {"id":"SUB-1","depends_on":["uniform-joint-interface-kernel","context-filtration","resource-moment-control"],"status":["P"],"closure":"physically derived load and cost guarantees"},
+    {"id":"FM1","depends_on":["rare-pulse-access","posterior-cut","partition"],"status":["P"],"closure":"finite-budget upper/lower and convergence evidence"}
+  ]
+}
