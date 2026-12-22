@@ -13,7 +13,8 @@ python -I -S "$tmp/independent_certificate.py" --emit
 diff -u RarePulse/WitnessData.lean "$tmp/RarePulse/WitnessData.lean"
 lake build
 # Re-elaborate modules to produce their explicit transitive axiom reports.
-for file in Bridges Arithmetic WitnessData CellBridge LogBridge; do
+modules=(Bridges Arithmetic WitnessData CellBridge LogBridge EnvelopeBridge SeparationBridge)
+for file in "${modules[@]}"; do
   lake env lean "RarePulse/$file.lean" 2>&1 | tee "$tmp/$file.log"
 done
 python - "$tmp" <<'PY'
@@ -34,8 +35,16 @@ required={"RarePulse."+n for n in (
   "witness0_certificate","witness1_certificate","witness2_certificate","closed_cells",
   "psiR_mono","psiC_mono","ratio_upper","rational_series_sound",
   "dyadic_interval_sound","rational_log_sound","flux_bound",
-  "pstar_anti","tzero_mono","quadratic_cell","ratio0_mono","two_branch_envelope")}
+  "pstar_anti","tzero_mono","quadratic_cell","ratio0_mono","two_branch_envelope",
+  "envelope_bounds","score_le_env","two_label_converse","phi_lower","phi_upper",
+  "twoLabelInfo_le","realCost_le","infoG_ge","separation","separation_reciprocal",
+  "separation_collision","separation_collision_noisy")}
 if required-found: raise SystemExit(f"Missing axiom reports: {required-found}")
 print("PASS: all required axiom reports present; only allowed axioms")
 PY
-lake env leanchecker RarePulse
+# Replay one module at a time: replaying the whole prefix in one process
+# exceeded 13 GB and was killed on a 16 GB machine.
+for file in "${modules[@]}"; do
+  lake env leanchecker "RarePulse.$file"
+  echo "PASS: leanchecker RarePulse.$file"
+done

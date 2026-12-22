@@ -2,8 +2,14 @@
 
 Frozen manuscript: 59f2919eb8e9f5b65879e6e4cf15bafbf2c0c21f.
 No change to manuscript. This package begins L0–L2 in the parent LEAN.md.
-**Status:** independent Python reconstruction executed successfully; Lean source
-is a candidate formalization, not yet a completed compiled proof. Initial GitHub Actions attempt reached the Lean kernel and reported clean axiom sets for seven elementary declarations, but the complete build failed (see ci-attempt-1.md). Do not cite it as a kernel verification of the certificate until the complete build, declaration audit and checker succeed.
+**Status (2026-12-22):** the complete project builds with Lean v4.34.0, the listed
+declarations use only propext, Classical.choice and Quot.sound, and leanchecker
+replays every module. See [local-run-2026-12-22.md](local-run-2026-12-22.md).
+This verifies the listed statements only. Theorem 4 is **conditional**: the
+two-label scalar inequalities (`TwoLabelScalars`) are hypotheses, not derived from
+a CTMC, and the charge formulas are definitions. Theorems 1–3 are not formalized.
+Earlier failed attempts: [ci-attempt-1.md](ci-attempt-1.md) and GitHub run of
+4b77ab0 (two proof-script errors, repaired in 3307661 without changing a statement).
 
 ## Reproduce
 
@@ -50,15 +56,19 @@ The original sharper certificate and precise numbers remain unchanged.
 | Manuscript location | Candidate declaration(s) | Limitation / required follow-up |
 | --- | --- | --- |
 | Appendix C partition deficit and Cauchy | partition_deficit, zero_end_deficit, partition_cauchy (namespace RarePulse) | Algebraic finite list only, not order converse/attainment. |
-| D2 Taylor lower/upper, dyadic scaling, reciprocal | logSeriesBounds, log_dyadic, log_reciprocal, rational_series_sound, dyadic_interval_sound, rational_log_sound, flux_bound | Candidate real-cast/dyadic soundness bridge included; weaker valid tail. Compilation pending for the new declarations. |
-| D2 continuous domain | closed_cells, psiR_mono, psiC_mono, ratio_upper, pstar_anti, tzero_mono, quadratic_cell, ratio0_mono, two_branch_envelope | Domain and individual monotonic/ratio facts, plus abstract envelope combination. Complete substitution of concrete cell computations into the real envelope remains open in Lean. |
+| D2 Taylor lower/upper, dyadic scaling, reciprocal | logSeriesBounds, log_dyadic, log_reciprocal, rational_series_sound, dyadic_interval_sound, rational_log_sound, flux_bound | Candidate real-cast/dyadic soundness bridge included; weaker valid tail. |
+| D2 continuous domain | closed_cells, psiR_mono, psiC_mono, ratio_upper, pstar_anti, tzero_mono, quadratic_cell, ratio0_mono, two_branch_envelope | Domain and individual monotonic/ratio facts, plus abstract envelope combination. Used by envelope_bounds below. |
 | D2 finite rational inequalities | log_two_bound, cellsR, cellsC | Exact rational cell formula and domain certificate; not by themselves the real-valued universal converse. |
-| D3 witnesses | witness0_certificate, witness1_certificate, witness2_certificate | Stationarity, row sums, reciprocal support, Gibbs balance, exit cap, log-domain checks, rational upper charge and moments. Physical charge interpretation and complete substitution of the real logarithm bounds into the witness inequality still open. |
+| D3 witnesses | witness0_certificate, witness1_certificate, witness2_certificate | Stationarity, row sums, reciprocal support, Gibbs balance, exit cap, log-domain checks, rational upper charge and moments. Real-logarithm version: realCost_le below. Physical charge interpretation remains a premise. |
+| D2, Eq. (env), continuous domain | envelope_bounds, score_le_env, two_label_converse | env < U_C and env·R₀ < U_G for every real 0 ≤ z < 1. The scalar inequalities in `TwoLabelScalars` (entrance, resolvent, total power, 0<z<1, 0<p≤1/2) imply C ≤ env. Those inequalities are assumptions about the competitor. z = 0 gives zero score and is not covered by the structure. |
+| D2 information ratio | phi_upper, twoLabelInfo_le | Φ(m) ≤ m²R₀(z) for 0 ≤ m ≤ z < 1, from the power series and log 2 < 0.694; hence G₀ ≤ C·R₀(z) for a two-label fair-source law. |
+| D3 with real logarithms | phi_lower, realCost_le, infoG_ge | Charge formulas evaluated with Real.log are below the budget; I(Y;M) ≥ A₁+A₂ for the exact witness law. |
+| Theorem 4, conditional | separation, separation_reciprocal, separation_collision, separation_collision_noisy | Each witness exceeds every competitor satisfying `TwoLabelScalars` in squared score (by 2·gap) and in I(Y;M) at τ=0 (by gap). |
 | D4 horizon | endpoint_gap, horizon_gap | Explicitly conditional on normalized witness/competitor series inequalities. Positivity for finite tau only. |
 | D1 and rest of Theorems 1–4 | None | Not formalized; existing mathematical proof and independent specialist audit remain necessary. |
 
 The Lean declarations are under the RarePulse namespace (not sub-namespaces
-named by the files). The first attempt reported the standard axioms on seven of the elementary declarations; the partition Cauchy declaration failed to elaborate. verify.sh
+named by the files). verify.sh
 requires the named reports and allows only propext, Classical.choice,
 Quot.sound; Arithmetic proofs now request norm_num, which constructs proof terms rather than using native_decide. If build
 fails, retain the failed log, repair the formalization, and rerun. Do not
@@ -98,7 +108,9 @@ takes the larger endpoint. No floating-point quantity is an input.
 
 These observations independently check D2–D4 arithmetic and monotone
 directions, **conditional on** D1's analytical inequalities and the model
-charge identities. The next formal proof should validate the candidate rational-to-real
-log interval bridge, assemble the entire continuous envelope, then discharge
-D1, series bounds, and the physical-accounting hypotheses. Nothing here
+charge identities. The rational-to-real
+log bridge, the continuous envelope and the conditional separation are now
+proved in Lean. The next formal target is to derive `TwoLabelScalars` from the
+stationary equations and charge definitions of a two-label memory (D1); the
+physical accounting stays a modelling premise. Nothing here
 implies novelty, empirical applicability or independent peer review.
