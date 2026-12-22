@@ -5,3 +5,4 @@ import RarePulse.CellBridge
 import RarePulse.LogBridge
 import RarePulse.EnvelopeBridge
 import RarePulse.SeparationBridge
+import RarePulse.TwoLabelModel

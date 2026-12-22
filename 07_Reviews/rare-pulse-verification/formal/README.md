@@ -5,9 +5,10 @@ No change to manuscript. This package begins L0–L2 in the parent LEAN.md.
 **Status (2026-12-22):** the complete project builds with Lean v4.34.0, the listed
 declarations use only propext, Classical.choice and Quot.sound, and leanchecker
 replays every module. See [local-run-2026-12-22.md](local-run-2026-12-22.md).
-This verifies the listed statements only. Theorem 4 is **conditional**: the
-two-label scalar inequalities (`TwoLabelScalars`) are hypotheses, not derived from
-a CTMC, and the charge formulas are definitions. Theorems 1–3 are not formalized.
+This verifies the listed statements only. Theorem 4 is **conditional**: for a
+stationary two-label memory the entrance and resolvent inequalities are derived, but
+the total-power inequality (`PowerBound`) is still a hypothesis, and the witness
+charge formulas are definitions. Theorems 1–3 are not formalized.
 Earlier failed attempts: [ci-attempt-1.md](ci-attempt-1.md) and GitHub run of
 4b77ab0 (two proof-script errors, repaired in 3307661 without changing a statement).
 
@@ -60,10 +61,12 @@ The original sharper certificate and precise numbers remain unchanged.
 | D2 continuous domain | closed_cells, psiR_mono, psiC_mono, ratio_upper, pstar_anti, tzero_mono, quadratic_cell, ratio0_mono, two_branch_envelope | Domain and individual monotonic/ratio facts, plus abstract envelope combination. Used by envelope_bounds below. |
 | D2 finite rational inequalities | log_two_bound, cellsR, cellsC | Exact rational cell formula and domain certificate; not by themselves the real-valued universal converse. |
 | D3 witnesses | witness0_certificate, witness1_certificate, witness2_certificate | Stationarity, row sums, reciprocal support, Gibbs balance, exit cap, log-domain checks, rational upper charge and moments. Real-logarithm version: realCost_le below. Physical charge interpretation remains a premise. |
-| D2, Eq. (env), continuous domain | envelope_bounds, score_le_env, two_label_converse | env < U_C and env·R₀ < U_G for every real 0 ≤ z < 1. The scalar inequalities in `TwoLabelScalars` (entrance, resolvent, total power, 0<z<1, 0<p≤1/2) imply C ≤ env. Those inequalities are assumptions about the competitor. z = 0 gives zero score and is not covered by the structure. |
+| D2, Eq. (env), continuous domain | envelope_bounds, score_le_env, two_label_converse | env < U_C and env·R₀ < U_G for every real 0 ≤ z < 1. The scalar inequalities in `TwoLabelScalars` (entrance, resolvent, total power, 0<z<1, 0<p≤1/2) imply C ≤ env. Those inequalities are assumptions here; all but power are derived from the model in the next row. z = 0 is handled there. |
+| D1, stationary two-label model | postLaw_source, bias_lt_one, entrance_bound, resolvent_bound, model_figures, model_info, reset_model, reset_attains | `TwoLabelModel` is Eq. (stat) for the fair source at r=1 with any finite mark alphabet, mark law, per-mark kernels and generator. Gives z<1, 2w/(1-z) ≤ x and w ≤ x/[2(1+x)], and identifies C and I(Y;M) of the joint law with the scalar expressions. The bounds hold for every occupied label; the mass ≤ 1/2 condition is not needed. The reset example shows the model is satisfiable and the resolvent bound is attained; it carries no power claim. |
 | D2 information ratio | phi_upper, twoLabelInfo_le | Φ(m) ≤ m²R₀(z) for 0 ≤ m ≤ z < 1, from the power series and log 2 < 0.694; hence G₀ ≤ C·R₀(z) for a two-label fair-source law. |
 | D3 with real logarithms | phi_lower, realCost_le, infoG_ge | Charge formulas evaluated with Real.log are below the budget; I(Y;M) ≥ A₁+A₂ for the exact witness law. |
 | Theorem 4, conditional | separation, separation_reciprocal, separation_collision, separation_collision_noisy | Each witness exceeds every competitor satisfying `TwoLabelScalars` in squared score (by 2·gap) and in I(Y;M) at τ=0 (by gap). |
+| Theorem 4 for the model, conditional on power | model_converse, model_separation | Includes empty labels and zero bias. Only remaining premise on the competitor: `PowerBound`. |
 | D4 horizon | endpoint_gap, horizon_gap | Explicitly conditional on normalized witness/competitor series inequalities. Positivity for finite tau only. |
 | D1 and rest of Theorems 1–4 | None | Not formalized; existing mathematical proof and independent specialist audit remain necessary. |
 
@@ -110,7 +113,8 @@ These observations independently check D2–D4 arithmetic and monotone
 directions, **conditional on** D1's analytical inequalities and the model
 charge identities. The rational-to-real
 log bridge, the continuous envelope and the conditional separation are now
-proved in Lean. The next formal target is to derive `TwoLabelScalars` from the
-stationary equations and charge definitions of a two-label memory (D1); the
-physical accounting stays a modelling premise. Nothing here
+proved in Lean. The next formal target is
+`PowerBound`: source information loss ℓ ≥ w·atanh z, and the pulse-cost lower bounds
+for R (forward/reverse flow) and C (conditional KL), from explicit charge definitions.
+The physical accounting stays a modelling premise. Nothing here
 implies novelty, empirical applicability or independent peer review.

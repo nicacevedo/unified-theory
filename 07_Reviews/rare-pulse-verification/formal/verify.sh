@@ -13,7 +13,7 @@ python -I -S "$tmp/independent_certificate.py" --emit
 diff -u RarePulse/WitnessData.lean "$tmp/RarePulse/WitnessData.lean"
 lake build
 # Re-elaborate modules to produce their explicit transitive axiom reports.
-modules=(Bridges Arithmetic WitnessData CellBridge LogBridge EnvelopeBridge SeparationBridge)
+modules=(Bridges Arithmetic WitnessData CellBridge LogBridge EnvelopeBridge SeparationBridge TwoLabelModel)
 for file in "${modules[@]}"; do
   lake env lean "RarePulse/$file.lean" 2>&1 | tee "$tmp/$file.log"
 done
@@ -38,7 +38,9 @@ required={"RarePulse."+n for n in (
   "pstar_anti","tzero_mono","quadratic_cell","ratio0_mono","two_branch_envelope",
   "envelope_bounds","score_le_env","two_label_converse","phi_lower","phi_upper",
   "twoLabelInfo_le","realCost_le","infoG_ge","separation","separation_reciprocal",
-  "separation_collision","separation_collision_noisy")}
+  "separation_collision","separation_collision_noisy",
+  "postLaw_source","bias_lt_one","entrance_bound","resolvent_bound","model_figures",
+  "model_info","model_converse","model_separation","reset_model","reset_attains")}
 if required-found: raise SystemExit(f"Missing axiom reports: {required-found}")
 print("PASS: all required axiom reports present; only allowed axioms")
 PY
