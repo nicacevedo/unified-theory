@@ -87,7 +87,7 @@ noncomputable def tzero (x z : ℝ) : ℝ := 2*z/(x*(1-z^2))
 theorem pstar_anti (x a b : ℝ) (hx : 0 ≤ x) (ha : 0 ≤ a) (hab : a ≤ b) :
     pstar x b ≤ pstar x a := by
   by_cases hza : a = 0
-  · rw [pstar, if_pos hza]
+  · rw [show pstar x a = 1/2 from if_pos hza]
     unfold pstar
     split
     · rfl

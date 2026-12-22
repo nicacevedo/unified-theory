@@ -25,6 +25,8 @@ theorem dyadic_interval_sound (k : ℕ) (y t : ℚ)
   have htv : (t:ℝ) = (2:ℝ)^k*(y:ℝ) := by exact_mod_cast ht
   have h := rational_series_sound y hy
   have h₂ := rational_series_sound 2 (by norm_num)
+  -- Identify the cast rational 2 with the real literal used by log_dyadic.
+  rw [show ((2:ℚ):ℝ) = 2 by norm_num] at h₂
   have hk : 0 ≤ (k:ℝ) := Nat.cast_nonneg _
   have hl := mul_le_mul_of_nonneg_left h₂.1 hk
   have hh := mul_le_mul_of_nonneg_left h₂.2 hk
